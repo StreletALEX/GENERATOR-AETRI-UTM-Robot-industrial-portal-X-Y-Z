@@ -33,18 +33,6 @@ function getInputs(v) {
     U_retea: 400,
     trans_X: 'CD', trans_Y: 'CD', trans_Z: 'SB',
   };
-  if (v == 12) return {
-    varianta: 12, mp: 30, mg: 8,
-    SX: 2.5, tX: 3.5, mX: 120, F0X: 100,
-    SY: 1, tY: 1.8, mY: 45, F0Y: 50,
-    hZ: 0.6, tZ: 1.4, mZ: 40, F0Z: 70,
-    alpha: 1, mu: 0.01, tp: 0.8, aadm: 2, ds: 0.5, Lh: 25000, Tamb: 25,
-    U_retea: 400,
-    trans_X: 'CD', trans_Y: 'CD', trans_Z: 'SB',
-    // overrides (user's own calculations)
-    belt_Y: 'AT10-32', belt_X: 'AT10-75',
-    motZ: 'SM-08-075', motY: 'SM-10-150', motX: 'SM-18-450',
-  };
   // fallback: data-driven variants stored in variants.json
   try {
     const store = require('fs').readFileSync(require('path').join(__dirname, 'variants.json'), 'utf8');
@@ -54,6 +42,7 @@ function getInputs(v) {
   if (v == 14) return {"varianta":14,"mp":15,"mg":5,"SX":2,"tX":2.4,"mX":90,"F0X":80,"SY":1,"tY":1.6,"mY":30,"F0Y":40,"hZ":0.5,"tZ":1.1,"mZ":28,"F0Z":55,"alpha":0.5,"mu":0.01,"tp":0.6,"aadm":3,"ds":0.2,"Lh":22000,"Tamb":25,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB"};
   if (v == 16) return {"mp":6,"mg":2,"SX":1.5,"tX":2,"mX":50,"F0X":50,"SY":0.7,"tY":1.1,"mY":16,"F0Y":25,"hZ":0.3,"tZ":0.7,"mZ":12,"alpha":0,"F0Z":25,"?":0.01,"tp":0.4,"aadm":5,"ds":0.15,"Lh":20000,"Tamb":25,"mu":0.01,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":16};
   if (v == 18) return {"mp":20,"mg":6,"SX":2.5,"tX":3.2,"mX":100,"F0X":90,"SY":1,"tY":1.6,"mY":35,"F0Y":45,"hZ":0.5,"tZ":1.1,"mZ":30,"alpha":1,"F0Z":50,"?":0.01,"tp":0.7,"aadm":2.5,"ds":0.3,"Lh":25000,"Tamb":40,"mu":0.01,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":18};
+  if (v == 12) return {"mp":15,"mg":5,"SX":3,"tX":3,"mX":90,"F0X":80,"SY":1.2,"tY":1.5,"mY":30,"F0Y":40,"hZ":0.5,"tZ":1,"mZ":25,"alpha":0.5,"F0Z":45,"mu":0.01,"tp":0.6,"aadm":3,"ds":0.3,"Lh":25000,"Tamb":40,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":12};
   throw new Error('unknown variant');
 }
 
