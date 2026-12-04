@@ -7,56 +7,76 @@ transmissions, motor/converter selection, braking, safety), regenerates every fo
 paragraph and table in the document, draws the diagrams and **embeds them into the final
 .docx** — then verifies the result end-to-end.
 
-One command, one finished project:
+## How to generate a variant
+
+**A. An already-registered variant** (12, 13, 16, 18) — one command:
 
 ```
-node generator/generate.js 12
+node generator/generate.js <variant>
 ```
 
-→ `C:/Users/DSV/Desktop/Lucrare/Varianta 12/` containing `Varianta 12.docx`,
-`varianta.csv`, `ciclograma.png`, `diagrame_sarcina.png` — all verified (`ALL CHECKS PASSED`).
+**B. Your own variant** (the classic flow: *replace the data in `varianta.csv`, run one
+command, a folder with everything generated appears*):
+
+1. Open `C:\Users\DSV\Desktop\Lucrare\varianta.csv` and replace the values with your
+   variant's row from the course table (same keys, new numbers; the key reference is in
+   **[Lucrare/README.md](Lucrare/README.md)**). Set `varianta,<N>` to the number you want
+   — or leave it out and the next free number is picked.
+2. Run:
+
+   ```
+   node generator/generate.js --data "C:\Users\DSV\Desktop\Lucrare\varianta.csv"
+   ```
+
+   (add `--variant N` to force the number; a JSON file works too).
+3. The command does everything automatically: registers the variant, creates the folder
+   `C:\Users\DSV\Desktop\Lucrare\Varianta <N>\` and fills it with the finished work, then
+   verifies it.
+
+**What you get, every time** — `Varianta <N>\` containing:
+
+| File | What it is |
+|---|---|
+| `Varianta <N>.docx` | the complete project: all formulas, tables and figures regenerated for your data, figures embedded |
+| `varianta.csv` | your input data |
+| `ciclograma.png` | the cycle timeline figure (also inside the docx, Figura 1.2) |
+| `diagrame_sarcina.png` | the load diagrams figure (also inside the docx, Figura 2.1) |
+
+Verification must end with **`ALL CHECKS PASSED`** — if it does, the docx is consistent
+with your data. Step-by-step guide with the CSV key reference:
+**[Lucrare/README.md](Lucrare/README.md)**.
 
 ## Repo structure
 
 ```
 README.md            ← you are here: setup, usage, structure, links
 generator/           ← all the code (see generator/README.md for how it works)
-  apply.js           build a variant docx from the v20 template (surgical replacement)
-  generate.js        one-command pipeline: data → images → docx → verify
-  compute.js        the calculation engine (kinematics → dynamics → selection)
-  templates.js      227 math generators (real OMML: fractions, sub/superscripts, radicals)
-  ...
-  images/           scripts that create the figures (ciclograma, load diagrams)
-  data/             catalogs, variant inputs, verification baselines
-Lucrare/             versioned snapshot of the deliverables (docx + png + csv per variant)
+  compute.js         the calculation engine; templates.js 227 formula generators;
+  apply.js           builds the docx from the v20 template; generate.js one-command pipeline
+  images/            figure scripts (+ README)
+  data/              catalogs, variant inputs, verification baselines (+ README)
+Lucrare/             deliverables: template, varianta.csv, generated variants (+ README)
 ```
 
-## Setup
+## Setup (once)
 
 1. **Node.js ≥ 18** and **Python 3** with `matplotlib`.
-2. Install dependencies: `cd generator && npm install`
-   (`adm-zip`, `fast-xml-parser`, `pdf-parse`).
-3. The working folder **`C:/Users/DSV/Desktop/Lucrare`** must exist and contain the
-   read-only source template **`Proiect_Varianta20_verificat.docx`** — all generated
-   variants are written there, one folder per variant. (The repo's `Lucrare/` folder is
-   just the versioned snapshot of the same deliverables; copy files there when you want
-   them committed.)
+2. `cd generator && npm install` (installs `adm-zip`, `fast-xml-parser`, `pdf-parse`).
+3. The working folder **`C:\Users\DSV\Desktop\Lucrare`** must exist and contain the
+   read-only source template **`Proiect_Varianta20_verificat.docx`** (copy it from
+   `Lucrare/` in this repo). Generated variants are always written there.
 
-## Usage
+## All commands
 
 | Command | What it does |
 |---|---|
-| `node generator/generate.js <variant>` | Full pipeline: images → docx (figures embedded) → extraction → verification. |
-| `node generator/generate.js --data <file.json> [--variant N]` | Register a new variant from a JSON/CSV data file, then generate it. |
-| `node generator/apply.js <variant> ["<out.docx>"]` | Build only the docx (defaults: variant 13, output on Desktop). |
-| `node generator/regen_images.js <v> [<v>…]` | Regenerate only the PNG figures for given variants. |
-| `node generator/verify_final.js <variant> "<docx>"` | Re-verify a written docx (math/paras/tables/core/zip parts). |
-| `node generator/verify_regress.js <variant> [<extract.json>]` | Regression vs the pristine v20 baseline (`data/units.json`). |
-
-Variants shipped so far: **12, 13, 16, 18** (variant 20 = the template itself).
-
-Details, file-by-file documentation and the formula markup language:
-**[generator/README.md](generator/README.md)** · figures: **[generator/images/README.md](generator/images/README.md)** · data files: **[generator/data/README.md](generator/data/README.md)**
+| `node generator/generate.js <variant>` | Full pipeline for a registered variant: images → docx (figures embedded) → extraction → verification. |
+| `node generator/generate.js --data <file.csv\|file.json> [--variant N]` | Register a NEW variant from your data file and generate it in one go. |
+| `node generator/apply.js <variant> ["<out.docx>"]` | Build only the docx. |
+| `node generator/regen_images.js <v> [<v>…]` | Regenerate only the PNG figures. |
+| `node generator/extract.js "<docx>" data/units_<v>.json` | Extract a written docx into units (advanced). |
+| `node generator/verify_final.js <variant> "<docx>"` | Re-verify a written docx end-to-end. |
+| `node generator/verify_regress.js <variant> [data/units.json]` | Regression vs the pristine v20 baseline (advanced). |
 
 ## Links
 
