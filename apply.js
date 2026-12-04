@@ -5,6 +5,7 @@
 // usage: node apply.js [variant]   (default 13)
 const fs = require('fs');
 const AdmZip = require('adm-zip');
+const path = require('path');
 
 const v = parseInt(process.argv[2] || '13', 10);
 const SRC = 'C:/Users/DSV/Desktop/Lucrare/Proiect_Varianta20_verificat.docx';
@@ -447,23 +448,29 @@ function main() {
     outXml = res;
   }
 
+  // variant figures: Figura 1.2 (ciclograma) / Figura 2.1 (diagrame de sarcină)
+  // live in word/media/image2.png / image3.png of the v20 template; they are
+  // replaced with the variant's generated PNGs when these sit next to OUT
+  const mediaReplace = {
+    'word/media/image2.png': path.join(path.dirname(OUT), 'ciclograma.png'),
+    'word/media/image3.png': path.join(path.dirname(OUT), 'diagrame_sarcina.png'),
+  };
+  let mediaN = 0;
   const newZip = new AdmZip();
   for (const entry of zip.getEntries()) {
     if (entry.isDirectory) continue;
     let data;
     if (entry.entryName === 'word/document.xml') data = Buffer.from(outXml, 'utf8');
     else if (entry.entryName === 'docProps/core.xml') data = Buffer.from(zip.readAsText(entry).replace('(varianta 20)', `(varianta ${v})`), 'utf8');
-    else if (entry.entryName === 'word/settings.xml') {
-      let s = zip.readAsText(entry);
-      if (!s.includes('w:updateFields')) {
-        s = s.replace('</w:settings>', '<w:updateFields w:val="true"/></w:settings>');
-      }
-      data = Buffer.from(s, 'utf8');
+    else if (mediaReplace[entry.entryName] && fs.existsSync(mediaReplace[entry.entryName])) {
+      data = fs.readFileSync(mediaReplace[entry.entryName]);
+      mediaN++;
     }
     else data = zip.readFile(entry);
     newZip.addFile(entry.entryName, data);
   }
   newZip.writeZip(OUT);
+  if (mediaN) console.log(`embedded figures replaced: ${mediaN}/2 (ciclograma, diagrame_sarcina)`);
   console.log(`written ${OUT}`);
   console.log(`changed: math ${stats.math}, paragraphs ${stats.para}, table cells ${stats.table}`);
 }

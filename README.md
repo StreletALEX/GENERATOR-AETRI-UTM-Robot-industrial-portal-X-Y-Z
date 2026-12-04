@@ -128,7 +128,8 @@ node gen_dump.js <variant> > dump.json
 3. For each table: redistributes cell text within the existing cell structure.
 4. For each math unit: redistributes the regenerated linearized OMML text into the original `m:t` slots.
 5. Rewrites `docProps/core.xml` title (`(varianta 20)` → `(varianta N)`).
-6. Writes the new docx.
+6. Replaces the embedded figures — Figura 1.2 (ciclograma) and Figura 2.1 (diagrame de sarcină) — with the variant's generated PNGs, when these exist next to the output docx.
+7. Writes the new docx.
 
 The number of units (paragraphs, tables, rows, cells, math slots) is fixed by the v20 template — variants only change text, never structure. That is why `verify_final.js` compares counts and rejects mismatches.
 
