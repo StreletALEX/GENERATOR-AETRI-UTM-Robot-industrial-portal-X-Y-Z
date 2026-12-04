@@ -5,6 +5,7 @@ const { compute, getInputs } = require('./compute');
 const templates = require('./templates');
 const paraT = require('./para_templates');
 const { buildTables } = require('./tables');
+const { canonMath } = require('./omml');
 
 const variant = parseInt(process.argv[2] || '20');
 const extract = process.argv[3] || 'units.json';
@@ -25,8 +26,8 @@ let mathN = 0;
 gMath.forEach((u, k) => {
   const gen = M[u.id];
   if (!gen) return;                      // ⟦-wrapped handled below
-  const want = gen();
-  if (u.text !== want) bad(`math id ${u.id} (#${k}):\n  want ${JSON.stringify(want)}\n  got  ${JSON.stringify(u.text)}`);
+  const want = canonMath(gen());
+  if (canonMath(u.text) !== want) bad(`math id ${u.id} (#${k}):\n  want ${JSON.stringify(want)}\n  got  ${JSON.stringify(canonMath(u.text))}`);
   mathN++;
 });
 console.log('math checked:', mathN);
@@ -42,8 +43,9 @@ gPara.forEach((u, k) => {
     if (paired.type !== 'math') { bad(`⟦-para id ${u.id}: previous unit not math`); return; }
     const gen = M[paired.id];
     if (!gen) { bad(`⟦-para id ${u.id}: no math template id ${paired.id}`); return; }
-    const want = `⟦${gen()}⟧`;
-    if (u.text !== want) bad(`⟦-para id ${u.id}: want ${JSON.stringify(want)} got ${JSON.stringify(u.text)}`);
+    const want = canonMath(gen());
+    const gotC = canonMath(u.text.slice(1, -1));
+    if (gotC !== want) bad(`⟦-para id ${u.id}: want ${JSON.stringify(want)} got ${JSON.stringify(gotC)}`);
   } else if (P[u.id]) {
     genN++;
     const want = P[u.id]();

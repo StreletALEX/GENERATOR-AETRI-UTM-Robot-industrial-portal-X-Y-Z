@@ -7,6 +7,7 @@ const { compute, getInputs } = require('./compute');
 const templates = require('./templates');
 const paraT = require('./para_templates');
 const { buildTables } = require('./tables');
+const { canonMath } = require('./omml');
 
 const v = parseInt(process.argv[2] || '13', 10);
 const SRC = 'C:/Users/DSV/Desktop/Lucrare/Proiect_Varianta20_verificat.docx';
@@ -36,8 +37,8 @@ if (srcMath.length !== outMath.length) bad('math count mismatch');
 srcMath.forEach((u, k) => {
   const gen = M[u.id];
   if (!gen) { bad(`no math template id ${u.id}`); return; }
-  const want = gen();
-  if (outMath[k].text !== want) bad(`math id ${u.id} (#${k}):\n  want ${JSON.stringify(want)}\n  got  ${JSON.stringify(outMath[k].text)}`);
+  const want = canonMath(gen());
+  if (canonMath(outMath[k].text) !== want) bad(`math id ${u.id} (#${k}):\n  want ${JSON.stringify(want)}\n  got  ${JSON.stringify(canonMath(outMath[k].text))}`);
 });
 console.log('math checked:', srcMath.length);
 
@@ -56,8 +57,9 @@ srcPara.forEach((u, k) => {
     if (paired.type !== 'math') { bad(`⟦-para id ${u.id}: previous unit not math (${paired.type})`); return; }
     const gen = M[paired.id];
     if (!gen) { bad(`⟦-para id ${u.id}: no math template id ${paired.id}`); return; }
-    const want = `⟦${gen()}⟧`;
-    if (got !== want) bad(`⟦-para id ${u.id}: want ${JSON.stringify(want)} got ${JSON.stringify(got)}`);
+    const want = canonMath(gen());
+    const gotC = canonMath(got.slice(1, -1));
+    if (gotC !== want) bad(`⟦-para id ${u.id}: want ${JSON.stringify(want)} got ${JSON.stringify(gotC)}`);
   } else if (P[u.id]) {
     genN++;
     const want = P[u.id]();

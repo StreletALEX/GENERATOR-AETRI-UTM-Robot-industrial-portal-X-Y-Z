@@ -13,7 +13,7 @@ Variants delivered so far:
 |------|------|
 | `compute.js` | Calculation engine. `getInputs(v)` + `compute(V)` produce all kinematic/dynamic/selection results. |
 | `catalog.json` | Course catalog: motors (SM-*), reductors (RP-*), belts (AT10-*), converters (SC-*), screws (ȘB). |
-| `templates.js` | 227 math-slot generators (`T(id, () => string)`). |
+| `templates.js` | 227 math-slot generators (`T(id, () => string)`); formulas written with `{num/den}`, `_{sub}`, `^{sup}`, `√{…}`, `\left(…\right)` markup are rebuilt as real OMML (fractions, sub/superscripts, radicals, delimiters) via `omml.js`. |
 | `tables.js` | 13 table generators (T21, T33, T99, T188, T199, T279, T360, T453, T480, T513, T625, T727, T826). |
 | `para_partA.js` / `para_partB.js` | 148 paragraph generators (cover, intro, §1–§6, conclusions). |
 | `para_templates.js` | Aggregates `buildA` + `buildB`. |
@@ -111,7 +111,7 @@ node verify_regress.js <variant> <extract.json>
 
 Examples:
 ```
-node verify_regress.js 20 units.json       # v20 vs v20 doc (known: 1 pre-existing T279 R1C4 diff)
+node verify_regress.js 20 units.json       # v20 vs v20 doc (pre-existing content diffs: wheel/belt selection logic evolved vs the pristine v20; §1.4 math formatting is clean)
 node verify_regress.js 13 units_out.json   # v13 vs delivered v13 docx (must be REGRESSION OK)
 ```
 
