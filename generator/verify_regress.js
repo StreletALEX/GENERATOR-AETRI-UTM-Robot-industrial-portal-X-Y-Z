@@ -1,6 +1,7 @@
 // verify_regress.js — regression: generated units for a variant vs an existing docx extraction
 // usage: node verify_regress.js <variant> <extract.json>
 const fs = require('fs');
+const path = require('path');
 const { compute, getInputs } = require('./compute');
 const templates = require('./templates');
 const paraT = require('./para_templates');
@@ -8,7 +9,7 @@ const { buildTables } = require('./tables');
 const { canonMath } = require('./omml');
 
 const variant = parseInt(process.argv[2] || '20');
-const extract = process.argv[3] || 'units.json';
+const extract = process.argv[3] || path.join(__dirname, 'data', 'units.json');
 
 const V = compute(getInputs(variant));
 const M = templates.build(V);

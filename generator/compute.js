@@ -3,7 +3,7 @@
 // Usage: node compute.js 20   (validation against the document)
 //        node compute.js 13   (the user's variant)
 
-const CAT = require('./catalog.json');
+const CAT = require('./data/catalog.json');
 const g = CAT.constant.g;
 
 // ---------- helpers ----------
@@ -35,7 +35,7 @@ function getInputs(v) {
   };
   // fallback: data-driven variants stored in variants.json
   try {
-    const store = require('fs').readFileSync(require('path').join(__dirname, 'variants.json'), 'utf8');
+    const store = require('fs').readFileSync(require('path').join(__dirname, 'data', 'variants.json'), 'utf8');
     const data = JSON.parse(store);
     if (data && data[v]) return data[v];
   } catch (e) {}
