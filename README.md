@@ -29,7 +29,7 @@ Variants delivered so far:
 Each generated variant gets its own folder (no messy shared directory):
 
 ```
-C:/Users/DSV/Desktop/Lucrare/
+C:
 ├── Proiect_Varianta20_verificat.docx   ← source template (read-only)
 ├── varianta.csv                        ← main CSV (edit here, or pass --data)
 ├── Varianta 12/
