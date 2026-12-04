@@ -11,7 +11,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const BASE = 'C:/Users/DSV/Desktop/Lucrare';
-const ROOT = 'C:/Users/DSV/Documents/Default Project';
+const ROOT = __dirname;   // generator/ folder — scripts and data live here
 
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', ...opts });
@@ -65,15 +65,15 @@ if (dataFile) {
   const raw = fs.readFileSync(dataFile, 'utf8');
   const data = dataFile.toLowerCase().endsWith('.csv') ? parseCSV(raw) : JSON.parse(raw);
   if (!data.varianta) {
-    const existing = Object.keys(JSON.parse(fs.readFileSync(ROOT + '/variants.json', 'utf8') || '{}'));
+    const existing = Object.keys(JSON.parse(fs.readFileSync(ROOT + '/data/variants.json', 'utf8') || '{}'));
     const nums = existing.map(Number).filter(n => !isNaN(n));
     data.varianta = variant || (Math.max(12, 13, 20, ...nums) + 1);
   }
   if (variant) data.varianta = variant;
   let store = {};
-  try { store = JSON.parse(fs.readFileSync(ROOT + '/variants.json', 'utf8')); } catch (e) {}
+  try { store = JSON.parse(fs.readFileSync(ROOT + '/data/variants.json', 'utf8')); } catch (e) {}
   store[data.varianta] = data;
-  fs.writeFileSync(ROOT + '/variants.json', JSON.stringify(store, null, 2), 'utf8');
+  fs.writeFileSync(ROOT + '/data/variants.json', JSON.stringify(store, null, 2), 'utf8');
   const computeSrc = fs.readFileSync(ROOT + '/compute.js', 'utf8');
   if (!computeSrc.includes(`if (v == ${data.varianta})`)) {
     const branch = `  if (v == ${data.varianta}) return ${JSON.stringify(data)};\n`;
@@ -111,7 +111,7 @@ if (csvContent) {
 
 const docxName = (variant === 13) ? 'Varianta mea.docx' : `Varianta ${variant}.docx`;
 const docxPath = path.join(variantDir, docxName);
-const unitsFile = (variant === 13) ? path.join(ROOT, 'units_out.json') : path.join(ROOT, `units_${variant}.json`);
+const unitsFile = (variant === 13) ? path.join(ROOT, 'data', 'units_out.json') : path.join(ROOT, 'data', `units_${variant}.json`);
 
 // ---------- generate images first (apply.js embeds them into the docx) ----------
 console.log(`\n=== Generating variant ${variant} ===`);
@@ -121,7 +121,7 @@ console.log(`\n=== Generating variant ${variant} ===`);
 const plotDataPath = path.join(variantDir, '_plot_data.json');
 run('node', ['-e', `const c=require('./compute');const V=c.compute(c.getInputs(${variant}));const d=Object.assign({},V.inp,{z:V.axX.z_ales,i_red:V.axX.i,b_belt:V.axX.bw,m_belt_pm:V.axX.mp_belt,p_belt:V.axX.dp_m,eta_c:0.96,eta_red:0.94,Jred:0.08e-4,Jc_X:0.2e-4,Jr_X:V.motX['Jr_1e-4']*1e-4,MN_X:V.motX.MN,Jp_Y:V.axY.Jp||3.0e-4,Jc_Y:0.6e-4,Jr_Y:V.motY['Jr_1e-4']*1e-4,MN_Y:V.motY.MN,Jp_Z:0.5e-4,Jc_Z:0.2e-4,Jr_Z:V.motZ['Jr_1e-4']*1e-4,Jfr_Z:V.motZ['Jfr_1e-4']*1e-4,MN_Z:V.motZ.MN,P_Z:0.016,eta_Z:0.93,P_Y:0.025,eta_Y:0.93});require('fs').writeFileSync(${JSON.stringify(plotDataPath)}, JSON.stringify(d));`]);
 // Generate images
-run('python', [path.join(ROOT, 'gen_images.py'), plotDataPath, variantDir]);
+run('python', [path.join(ROOT, 'images', 'gen_images.py'), plotDataPath, variantDir]);
 // Clean up plot data
 fs.unlinkSync(plotDataPath);
 

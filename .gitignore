@@ -54,3 +54,6 @@ para_scan.js
 verify.js
 verify_specials.js
 
+# local scratch archive (untracked development leftovers)
+_archive/
+

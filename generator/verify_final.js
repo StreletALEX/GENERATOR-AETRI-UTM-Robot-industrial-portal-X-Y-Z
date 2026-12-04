@@ -19,8 +19,8 @@ const M = templates.build(V);
 const P = paraT.build(V);
 const TB = buildTables(V);
 
-const srcUnits = JSON.parse(fs.readFileSync('units.json', 'utf8')).units;
-const outUnits = JSON.parse(fs.readFileSync(v === 13 ? 'units_out.json' : `units_${v}.json`, 'utf8')).units;
+const srcUnits = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'units.json'), 'utf8')).units;
+const outUnits = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', v === 13 ? 'units_out.json' : `units_${v}.json`), 'utf8')).units;
 
 let fail = 0;
 const bad = (msg) => { fail++; if (fail <= 20) console.log('FAIL:', msg); };

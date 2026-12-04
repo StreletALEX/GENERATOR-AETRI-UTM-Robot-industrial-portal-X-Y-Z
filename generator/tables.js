@@ -13,7 +13,7 @@ const fiG = x => {                           // integer, regular-space grouping 
 };
 const hu2 = x => Math.round(x * 100 + 1e-6) / 100;   // half-up at the 2nd decimal
 
-const CAT = require('./catalog.json');
+const CAT = require('./data/catalog.json');
 const rp = CAT.reductoare_RP.find(r => r.tip === 'RP-060');
 const sb = CAT.suruburi_SB.find(s => s.tip === 'ȘB 16×16');
 const curea32 = CAT.curele_AT10.find(c => c.tip === 'AT10-32');

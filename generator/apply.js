@@ -332,7 +332,7 @@ function main() {
   const zip = new AdmZip(SRC);
   const xml = zip.readAsText(zip.getEntry('word/document.xml'));
 
-  const units = JSON.parse(fs.readFileSync('units.json', 'utf8')).units;
+  const units = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'units.json'), 'utf8')).units;
   const mathUnits = units.filter(u => u.type === 'math');
   const paraUnits = units.filter(u => u.type === 'para');
   const tableUnits = units.filter(u => u.type === 'table');
