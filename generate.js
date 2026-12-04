@@ -113,11 +113,8 @@ const docxName = (variant === 13) ? 'Varianta mea.docx' : `Varianta ${variant}.d
 const docxPath = path.join(variantDir, docxName);
 const unitsFile = (variant === 13) ? path.join(ROOT, 'units_out.json') : path.join(ROOT, `units_${variant}.json`);
 
-// ---------- run pipeline ----------
+// ---------- generate images first (apply.js embeds them into the docx) ----------
 console.log(`\n=== Generating variant ${variant} ===`);
-run('node', ['apply.js', String(variant), docxPath]);
-run('node', ['extract.js', docxPath, unitsFile]);
-run('node', ['verify_final.js', String(variant), docxPath]);
 
 // ---------- generate images ----------
 // Write plot data JSON for Python (input data + belt/wheel selection from compute)
@@ -127,6 +124,11 @@ run('node', ['-e', `const c=require('./compute');const V=c.compute(c.getInputs($
 run('python', [path.join(ROOT, 'gen_images.py'), plotDataPath, variantDir]);
 // Clean up plot data
 fs.unlinkSync(plotDataPath);
+
+// ---------- build + verify docx (embeds the freshly generated PNGs) ----------
+run('node', ['apply.js', String(variant), docxPath]);
+run('node', ['extract.js', docxPath, unitsFile]);
+run('node', ['verify_final.js', String(variant), docxPath]);
 
 console.log(`\nDONE. Output folder: ${variantDir}`);
 console.log(`  - varianta.csv`);

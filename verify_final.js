@@ -2,6 +2,7 @@
 // usage: node verify_final.js [variant]   (default 13)
 const fs = require('fs');
 const AdmZip = require('adm-zip');
+const path = require('path');
 const { XMLParser } = require('fast-xml-parser');
 const { compute, getInputs } = require('./compute');
 const templates = require('./templates');
@@ -117,13 +118,24 @@ console.log('table cells checked:', cellN);
   const namesB = zo.getEntries().map(e => e.entryName).sort();
   if (JSON.stringify(namesA) !== JSON.stringify(namesB)) bad(`zip entry lists differ: ${JSON.stringify(namesA)} vs ${JSON.stringify(namesB)}`);
   const exceptions = new Set(['word/document.xml', 'docProps/core.xml', 'word/settings.xml']);
+  // the two variant figures must match the variant's generated PNGs byte-for-byte
+  const mediaExpect = {
+    'word/media/image2.png': path.join(path.dirname(OUT), 'ciclograma.png'),
+    'word/media/image3.png': path.join(path.dirname(OUT), 'diagrame_sarcina.png'),
+  };
   for (const name of namesA) {
     if (exceptions.has(name)) continue;
+    if (mediaExpect[name]) {
+      if (!fs.existsSync(mediaExpect[name])) continue;     // no variant PNG on disk -> template media kept
+      const b = zo.getEntry(name).getData();
+      if (Buffer.compare(b, fs.readFileSync(mediaExpect[name])) !== 0) bad(`embedded ${name} != ${mediaExpect[name]}`);
+      continue;
+    }
     const a = za.getEntry(name).getData();
     const b = zo.getEntry(name).getData();
     if (Buffer.compare(a, b) !== 0) bad(`zip part differs: ${name}`);
   }
-  console.log('zip parts compared (excluding document.xml, core.xml)');
+  console.log('zip parts compared (docx, core.xml; embedded figures vs variant PNGs)');
 }
 
 console.log(fail === 0 ? '\nALL CHECKS PASSED' : `\n${fail} FAILURES`);
