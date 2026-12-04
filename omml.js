@@ -150,8 +150,11 @@ function splitTrailingUnit(nodes) {
 }
 
 function genOMML(markup) { return parse(markup).map(nodeToOMML).join(''); }
+// bare <m:oMath> only — the surrounding template already provides the
+// <m:oMathPara> wrapper; wrapping here would nest oMathPara inside
+// oMathPara, which Word flags as unreadable content and "repairs" on open.
 function makeMathSpan(markup) {
-  return '<m:oMathPara><m:oMath>' + splitTrailingUnit(parse(markup)).map(nodeToOMML).join('') + '</m:oMath></m:oMathPara>';
+  return '<m:oMath>' + splitTrailingUnit(parse(markup)).map(nodeToOMML).join('') + '</m:oMath>';
 }
 
 // canonical flattened form of generated math markup, used by the verifiers:
