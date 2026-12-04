@@ -10,7 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const BASE = 'C:/Users/DSV/Desktop/Lucrare';
+// working folder: the repo's Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
 const ROOT = __dirname;   // generator/ folder — scripts and data live here
 
 function run(cmd, args, opts = {}) {

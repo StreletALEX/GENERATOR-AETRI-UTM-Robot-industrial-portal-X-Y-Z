@@ -94,5 +94,6 @@ Subfolders: [images/](images/README.md) — figure scripts · [data/](data/READM
 - Romanian decimal comma (`2,5`); thin space for ≥5-digit groups; NBSP before units.
 - The number of units (227 math / 588 paras / 757 cells) is fixed by the v20 template —
   variants change text, never structure; `verify_final.js` rejects count mismatches.
-- Output goes to `C:/Users/DSV/Desktop/Lucrare/Varianta <n>/` (defined as `BASE` in
-  `generate.js` / `apply.js`); the repo's `Lucrare/` folder is the versioned snapshot.
+- Output goes to the repo's `Lucrare/Varianta <n>/` by default (`BASE` in
+  `generate.js` / `apply.js`); set the `LUCRARE_DIR` environment variable to work in
+  another folder.

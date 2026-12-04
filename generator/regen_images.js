@@ -5,7 +5,8 @@ const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 
-const BASE = 'C:/Users/DSV/Desktop/Lucrare';
+// working folder: the repo's Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
 const ROOT = __dirname;   // generator/ folder — scripts and data live here
 const variants = process.argv.slice(2).map(Number);
 if (!variants.length) { console.error('usage: node regen_images.js <v> [<v> ...]'); process.exit(1); }

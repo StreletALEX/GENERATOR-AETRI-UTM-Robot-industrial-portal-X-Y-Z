@@ -11,8 +11,10 @@ const { buildTables } = require('./tables');
 const { canonMath } = require('./omml');
 
 const v = parseInt(process.argv[2] || '13', 10);
-const SRC = 'C:/Users/DSV/Desktop/Lucrare/Proiect_Varianta20_verificat.docx';
-const OUT = process.argv[3] || `C:/Users/DSV/Desktop/Lucrare/New folder/${v === 13 ? 'Varianta mea' : 'Varianta ' + v}.docx`;
+// working folder: the repo's Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
+const SRC = path.join(BASE, 'Proiect_Varianta20_verificat.docx');
+const OUT = process.argv[3] || path.join(BASE, `Varianta ${v}`, `${v === 13 ? 'Varianta mea' : 'Varianta ' + v}.docx`);
 
 const V = compute(getInputs(v));
 const M = templates.build(V);

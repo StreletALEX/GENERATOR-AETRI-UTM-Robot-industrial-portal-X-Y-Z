@@ -3,9 +3,9 @@
 Scripts that draw the two generated figures of every variant.
 They are called by `generate.js` / `regen_images.js` with a plot-data JSON (computed
 from `compute.js`) and write PNGs into the variant folder
-(`C:/Users/DSV/Desktop/Lucrare/Varianta <n>/`). `apply.js` then embeds those PNGs into
-the docx: **Figura 1.2 (ciclograma)** → `word/media/image2.png` and
-**Figura 2.1 (diagrame de sarcină)** → `word/media/image3.png`.
+(`Lucrare/Varianta <n>/` by default, or `<$LUCRARE_DIR>/Varianta <n>/`).
+`apply.js` then embeds those PNGs into the docx: **Figura 1.2 (ciclograma)** →
+`word/media/image2.png` and **Figura 2.1 (diagrame de sarcină)** → `word/media/image3.png`.
 
 | File | What it does |
 |---|---|
