@@ -37,6 +37,7 @@ Aadm,3          ← admissible acceleration [m/s²]
 S,0.3           ← Δs positioning precision [mm]
 Lh,25000        ← required lifetime [h]
 Tamb,40         ← ambient temperature [°C]
+alimintarea,230 ← network supply: 230 = 1×230 V, 50 Hz (single-phase); 400 = 3×400 V (default when the row is missing)
 ```
 
 (If your table has no `varianta` value, the generator picks the next free number.)

@@ -41,6 +41,17 @@ function parseCSV(text) {
     norm[nk] = v;
   }
   if (norm.mu === undefined) norm.mu = 0.01;
+  // alimentare row (e.g. "alimintarea,230" / "alimentare,1x230"); default 3×400 V
+  const alimRaw = norm.alimintarea !== undefined ? norm.alimintarea : norm.alimentare;
+  if (alimRaw !== undefined) {
+    const s = String(alimRaw);
+    norm.U_retea = s.includes('230') ? 230 : s.includes('400') ? 400 : Number(s.replace(/[^\d.]/g, ''));
+    if (!norm.U_retea) norm.U_retea = 400;
+  }
+  delete norm.alimintarea; delete norm.alimentare;
+  if (norm.U_retea === undefined) norm.U_retea = 400;
+  norm.faze = norm.U_retea === 230 ? 1 : 3;
+  norm.alim = norm.faze === 3 ? '3×400 V' : '1×230 V';
   if (norm.ds === undefined && norm['????'] !== undefined) norm.ds = norm['????'];
   if (norm.U_retea === undefined) norm.U_retea = 400;
   if (norm.trans_X === undefined) norm.trans_X = 'CD';

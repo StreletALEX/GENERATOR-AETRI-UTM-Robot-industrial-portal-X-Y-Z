@@ -49,7 +49,7 @@ function buildTables(V) {
     ['repetabilitatea de poziționare la prehensor', '±Δs', `±${fN(inp.ds)} mm`],
     ['durata de viață cerută transmisiilor', 'Lh', `${fiG(inp.Lh)} h`],
     ['temperatura maximă a mediului', 'Tamb', `${fN(inp.Tamb)} °C`],
-    ['alimentarea', '—', '3 × 400 V, 50 Hz'],
+    ['alimentarea', '—', `${V.alim_txt}, 50 Hz`],
     ['tipul acționării', '—', 'servomotoare MSMP cu servoconvertoare'],
   ];
 
@@ -182,7 +182,7 @@ function buildTables(V) {
     ['8', 'șurub cu bile axa Z, cu piuliță și lagăre', `ȘB 16×16, L = ${fi(V.L_surub * 1000)} mm`, `Ca ${fi(sb.Ca)} N`, '1'],
     ['9', `contragreutate ${fN(V.mcw)} kg cu rolă și cablu`, '—', '—', '1'],
     ['10', 'cuplă elastică cu burduf', '—', '—', '3'],
-    ['11', 'modul de rețea cu filtru EMC și chopper de frânare', '3 × 400 V', `${V.modul_retea_kW} kW, rezistor intern ${fi(V.conv_ales.Pbr_W)} W`, '1'],
+    ['11', 'modul de rețea cu filtru EMC și chopper de frânare', V.alim_txt, `${V.modul_retea_kW} kW, rezistor intern ${fi(V.conv_ales.Pbr_W)} W`, '1'],
     ['12', 'modul de axă (servoconvertor)', V.conv_ales.tip, `${fi(V.conv_ales.IN)} / ${fi(V.conv_ales.Imax)} A, EtherCAT, STO`, '3'],
     ['13', 'riglă liniară magnetică axa X (opțiune recomandată)', '5 µm', `${fN(inp.SX)} m`, '1'],
     ['14', 'PLC cu funcții de mișcare, master EtherCAT', '—', '3 axe, ciclu 1 ms', '1'],

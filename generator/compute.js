@@ -43,6 +43,7 @@ function getInputs(v) {
   if (v == 16) return {"mp":6,"mg":2,"SX":1.5,"tX":2,"mX":50,"F0X":50,"SY":0.7,"tY":1.1,"mY":16,"F0Y":25,"hZ":0.3,"tZ":0.7,"mZ":12,"alpha":0,"F0Z":25,"?":0.01,"tp":0.4,"aadm":5,"ds":0.15,"Lh":20000,"Tamb":25,"mu":0.01,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":16};
   if (v == 18) return {"mp":20,"mg":6,"SX":2.5,"tX":3.2,"mX":100,"F0X":90,"SY":1,"tY":1.6,"mY":35,"F0Y":45,"hZ":0.5,"tZ":1.1,"mZ":30,"alpha":1,"F0Z":50,"?":0.01,"tp":0.7,"aadm":2.5,"ds":0.3,"Lh":25000,"Tamb":40,"mu":0.01,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":18};
   if (v == 12) return {"mp":15,"mg":5,"SX":3,"tX":3,"mX":90,"F0X":80,"SY":1.2,"tY":1.5,"mY":30,"F0Y":40,"hZ":0.5,"tZ":1,"mZ":25,"alpha":0.5,"F0Z":45,"mu":0.01,"tp":0.6,"aadm":3,"ds":0.3,"Lh":25000,"Tamb":40,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":12};
+  if (v == 17) return {"mp":2,"mg":1,"SX":1.2,"tX":3,"mX":12,"F0X":15,"SY":0.6,"tY":2.4,"mY":6,"F0Y":10,"hZ":0.25,"tZ":1.4,"mZ":5,"alpha":0.5,"F0Z":10,"mu":0.05,"tp":0.6,"aadm":1.5,"ds":0.1,"Lh":15000,"Tamb":25,"U_retea":230,"faze":1,"alim":"1×230 V","trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":17};
   throw new Error('unknown variant');
 }
 
@@ -480,12 +481,15 @@ function compute(inp) {
   V.pct_Mech_X = 100 * V.D.Mech_X / V.motX.MN;
 
   // ---------- §4.2 servoconverters ----------
+  V.faze = inp.U_retea === 230 ? 1 : 3;                       // supply phases
+  V.alim_cat = V.faze === 3 ? '3×400 V' : '1×230 V';          // catalog family key
+  V.alim_txt = V.faze === 3 ? '3 × 400 V' : '1 × 230 V';      // display text
   const conv = (Mech, Mmax, kM) => ({ Iech: Mech / kM, Iv: Mmax / kM, Iv12: 1.2 * Mmax / kM });
   V.convZ = conv(V.D.Mech_Z, V.D.Mmax_Z, V.motZ.kM);
   V.convY = conv(V.D.Mech_Y, V.D.Mmax_Y, V.motY.kM);
   V.convX = conv(V.D.Mech_X, V.D.Mmax_X, V.motX.kM);
-  // pick smallest SC-400 with Iech <= IN and 1.2Iv <= Imax and Pmotor >= PN
-  V.conv_ales = CAT.servoconvertoare_SC.find(c => c.alim === '3×400 V' &&
+  // pick smallest SC of the variant's supply family with Iech <= IN and 1.2Iv <= Imax and Pmotor >= PN
+  V.conv_ales = CAT.servoconvertoare_SC.find(c => c.alim === V.alim_cat &&
     Math.max(V.convZ.Iech, V.convY.Iech, V.convX.Iech) <= c.IN &&
     Math.max(V.convZ.Iv12, V.convY.Iv12, V.convX.Iv12) <= c.Imax &&
     Math.max(V.motZ.PN_kW, V.motY.PN_kW, V.motX.PN_kW) <= c.Pmotor_max_kW);
@@ -521,7 +525,10 @@ function compute(inp) {
 
   // ---------- §4.5 supply ----------
   V.S_aparent = V.Pinst_W / (0.85 * 0.9) * 0.7;
-  V.I_linie = V.S_aparent / (Math.sqrt(3) * inp.U_retea);
+  // single phase (1×230 V): I = S/U; three phase (3×400 V): I = S/(√3·U)
+  V.I_linie = V.S_aparent / ((V.faze === 3 ? Math.sqrt(3) : 1) * inp.U_retea);
+  V.breaker_poles = V.faze === 3 ? '3P' : '1P';
+  V.breaker_A = V.I_linie <= 14.5 ? 16 : V.I_linie <= 18.4 ? 20 : 25;
 
   // ---------- §5.1 synchronized Y ----------
   V.vmax_Y_sync = 3 * inp.SY / (2 * inp.tX);

@@ -249,7 +249,7 @@ function build(V) {
   T(674, () => `Egen=FG hZ+12 m vmax2=${f(V.FG_gol,1)}·${fN(inp.hZ)}+12·${fN(V.mSZ_gol)}·${f(kZ.vmax,3)}2=${fi(V.Egen_Z_gol)} J`);
   T(677, () => `∑Egen=${fi(V.Egen_Z_piesa)}+${fi(V.Egen_Z_gol)}=${fi(V.Egen_Z_tot)} J`);
   T(680, () => `Pgen,max=FG vmax=${f(V.FG_piesa,1)}·${f(kZ.vmax,3)}=${fi(V.Pgen_max_Z)} W`);
-  T(683, () => `R≤Udc2Pgen,max=5602${fi(V.Pgen_guv)}=${fi(V.R_max)} Ω`);
+  T(683, () => `R≤Udc2Pgen,max=${fi(V.conv_ales.Udc)}2${fi(V.Pgen_guv)}=${fi(V.R_max)} Ω`);
   T(686, () => `E = {1/2} m_{ΣX} v_{max}^2 = {1/2}·${fN(V.mSX_piesa)}·${f(kX.vmax,3)}^2 = ${fi(V.Ekin_X)} J`);
   T(689, () => `E = {1/2} m_{ΣY} v_{max}^2 = {1/2}·${fN(V.mSY_piesa)}·${f(kY.vmax,3)}^2 = ${fi(V.Ekin_Y)} J`);
   T(692, () => `∑E=${fi(V.Egen_Z_tot)}+2·${fi(V.Ekin_X)}+2·${fi(V.Ekin_Y)}=${fi(V.Ebr_tot)} J`);
@@ -261,7 +261,9 @@ function build(V) {
   T(713, () => `Fc=${f(V.Fmax_X,1)}${m10(X.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_X_mm,2)} mm (X)`);
   T(715, () => `Fc=${f(V.Fmax_Y,1)}${m10(Y.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_Y_mm,2)} mm (Y)`);
   T(720, () => `S=Pinstηcosφ·0,7=${f(V.Pinst,2)}0,85·0,9·0,7=${f(V.S_aparent/1e3,1)} kVA`);
-  T(723, () => `I=S3 U=${fi(V.S_aparent)}3·400=${f(V.I_linie,1)} A`);
+  T(723, () => inp.U_retea === 230
+    ? `I = {S/U} = {${fi(V.S_aparent)}/${inp.U_retea}} = ${f(V.I_linie,1)} A`
+    : `I = {S/√{3} U} = {${fi(V.S_aparent)}/√{3}·${inp.U_retea}} = ${f(V.I_linie,1)} A`);
 
   // ---------- §5 ----------
   T(732, () => `vmax=3S2t=3·${fN(inp.SY)}2·${fN(inp.tX)}=${f(V.vmax_Y_sync,2)} m/s`);
