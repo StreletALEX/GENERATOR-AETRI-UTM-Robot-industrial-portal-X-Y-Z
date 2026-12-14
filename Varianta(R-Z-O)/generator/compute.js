@@ -43,6 +43,10 @@ function compute(inp) {
   V.eps = 9 * V.dTheta / (2 * inp.tO * inp.tO);          // 4,19 rad/s²
   V.at_Rmax = V.eps * inp.Rmax;                          // 3,77 m/s²
   V.ac_Rmax = V.Omega_max ** 2 * inp.Rmax;               // 3,95 m/s²
+  // θ tmin: binding of the tangential (ε·Rmax ≤ aadm) and centripetal (Ω²·Rmax ≤ aadm) constraints
+  V.tminO_t = Math.sqrt(9 * V.dTheta * inp.Rmax / (2 * inp.aadm));          // 1,456 s
+  V.tminO_c = (3 * V.dTheta / 2) * Math.sqrt(inp.Rmax / inp.aadm);          // 1,490 s
+  V.tminO = Math.max(V.tminO_t, V.tminO_c);                                 // 1,49 s
 
   // ---------- §2.1 supply ----------
   V.faze = inp.U_retea === 230 ? 1 : 3;
