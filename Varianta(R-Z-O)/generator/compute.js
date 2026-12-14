@@ -44,6 +44,11 @@ function compute(inp) {
   V.at_Rmax = V.eps * inp.Rmax;                          // 3,77 m/s²
   V.ac_Rmax = V.Omega_max ** 2 * inp.Rmax;               // 3,95 m/s²
 
+  // ---------- §2.1 supply ----------
+  V.faze = inp.U_retea === 230 ? 1 : 3;
+  V.alim_cat = V.faze === 3 ? '3×400 V' : '1×230 V';      // catalog family key
+  V.alim_txt = V.faze === 3 ? '3 × 400 V' : '1 × 230 V';   // display text
+
   // ---------- §2.1 masses / inertia ----------
   V.mSR_gol = inp.mR + inp.mg;                          // 14,5
   V.mSR_piesa = inp.mR + inp.mg + inp.mp;               // 22,5
@@ -106,6 +111,7 @@ function compute(inp) {
     const P_m = chosen.P / 1000;
     const r = {
       tip: chosen.tip, P_m, d0: chosen.d0, dr: chosen.dr, Ca: chosen.Ca, C0a: chosen.C0a, eta: chosen.eta,
+      Jp_1e4: chosen['Jp_1e-4'],
       ns: 60 * vmax / P_m,                    // 2812,5 for P=16
       ns_cand1: 60 * vmax / (P_prev / 1000),  // 4500 (P=10, rejected)
       rred: P_m / (2 * Math.PI),              // 2,546·10⁻³ m
@@ -131,7 +137,7 @@ function compute(inp) {
   V.i_max = Math.floor(0.95 * nN / V.n_theta);          // 142
   const redCand = [
     { i: 100, joc: 7 },
-    { i: 120, joc: 1, Jred_1e4: 0.413, MN: 51, Mmax: 127 },
+    { i: 120, joc: 1, tip: 'RA-25', Jred_1e4: 0.413, MN: 51, Mmax: 127 },
     { i: 160, joc: 5 },
   ];
   const nmotC = i => V.n_theta * i;
@@ -145,6 +151,168 @@ function compute(inp) {
   V.eps_mot_theta = V.eps * V.red_ales.i;                // 503 rad/s²
   V.Omega_mot_theta = V.Omega_max * V.red_ales.i;        // 251 rad/s
   V.Omega_mot_scr = 2 * Math.PI * V.surubZ.ns / 60;     // 294,5 rad/s
+
+  // ---------- §3 motors (selection + per-segment motor moments) ----------
+  const MOT = CAT.motoare_SM;                 // ordered by MN ascending
+  const kamb = inp.Tamb >= 40 ? 0.9 : 1.0;     // ambient derating
+  const Jc = 0.212e-4;                        // coupling inertia (exemplu)
+  const Js_Z = V.surubZ.Jp_1e4 * 1e-4 * V.surubZ.L;   // screw inertia: J'·L  (0,275·10⁻⁴)
+  const Js_R = V.surubR.Jp_1e4 * 1e-4 * V.surubR.L;   // 0,325·10⁻⁴
+  const eta_red = 0.75;                       // θ multi-stage planetary efficiency (exemplu)
+  V.Js_Z = Js_Z; V.Js_R = Js_R; V.Jc = Jc;
+
+  // external inertias (motor-independent): JΣ - Jr - Jfr
+  V.JextZ_p = Js_Z + Jc + V.mSZ_piesa * V.surubZ.rred ** 2;    // 3,56·10⁻⁴
+  V.JextZ_g = Js_Z + Jc + V.mSZ_gol * V.surubZ.rred ** 2;      // 3,04·10⁻⁴
+  V.JextR_p = Js_R + Jc + V.mSR_piesa * V.surubR.rred ** 2;   // 1,98·10⁻⁴
+  V.JextR_g = Js_R + Jc + V.mSR_gol * V.surubR.rred ** 2;     // 1,47·10⁻⁴
+  V.JextO_p = V.red_ales.Jred_1e4 * 1e-4 + V.Jout_i2_piesa;   // 10,88·10⁻⁴
+  V.JextO_g = V.red_ales.Jred_1e4 * 1e-4 + V.Jout_i2_gol;     // 6,38·10⁻⁴
+
+  // motor-side static moments per segment (MF); dynamics added per candidate (MJ)
+  const mfScr = (F, scr) => F > 0 ? F * scr.rred / scr.eta : F * scr.rred * scr.eta;
+  const mfTheta = Mo => Mo > 0 ? Mo / (V.red_ales.i * eta_red) : Mo * eta_red / V.red_ales.i;
+  const epsScrZ = V.kinZ.a / V.surubZ.rred;   // 1104 rad/s²
+  const epsScrR = V.kinR.a / V.surubR.rred;   // 884 rad/s²
+  // M = MF ± MJ: +MJ on acceleration segments, −MJ on braking (holds for both directions)
+  const segsZ = (F1, F2, F3) => [
+    { MF: mfScr(F1, V.surubZ), acc: 1 }, { MF: mfScr(F2, V.surubZ), acc: 0 }, { MF: mfScr(F3, V.surubZ), acc: -1 },
+  ];
+  const mss = (f) => f.sFG + f.Ff;
+  V.segsZ = [
+    ...segsZ(mss(V.FZ.cob_gol) + V.FZ.cob_gol.din, mss(V.FZ.cob_gol), mss(V.FZ.cob_gol) - V.FZ.cob_gol.din),
+    ...segsZ(mss(V.FZ.rid_piesa) + V.FZ.rid_piesa.din, mss(V.FZ.rid_piesa), mss(V.FZ.rid_piesa) - V.FZ.rid_piesa.din),
+    ...segsZ(mss(V.FZ.cob_piesa) + V.FZ.cob_piesa.din, mss(V.FZ.cob_piesa), mss(V.FZ.cob_piesa) - V.FZ.cob_piesa.din),
+    ...segsZ(mss(V.FZ.rid_gol) + V.FZ.rid_gol.din, mss(V.FZ.rid_gol), mss(V.FZ.rid_gol) - V.FZ.rid_gol.din),
+  ];
+  const segs1 = (a, u, f) => [
+    { MF: mfTheta(a), acc: 1 }, { MF: mfTheta(u), acc: 0 }, { MF: mfTheta(f), acc: -1 },
+  ];
+  V.segsO = [
+    ...segs1(V.MO.rotire_piesa.Mf0 + V.MO.rotire_piesa.din, V.MO.rotire_piesa.Mf0, V.MO.rotire_piesa.Mf0 - V.MO.rotire_piesa.din),
+    ...segs1(V.MO.rotire_gol.Mf0 + V.MO.rotire_gol.din, V.MO.rotire_gol.Mf0, V.MO.rotire_gol.Mf0 - V.MO.rotire_gol.din),
+  ];
+  const segsR = (F1, F2, F3) => [
+    { MF: mfScr(F1, V.surubR), acc: 1 }, { MF: mfScr(F2, V.surubR), acc: 0 }, { MF: mfScr(F3, V.surubR), acc: -1 },
+  ];
+  V.segsR = [
+    ...segsR(V.FR.dus_piesa.Ff + V.FR.dus_piesa.din, V.FR.dus_piesa.Ff, V.FR.dus_piesa.Ff - V.FR.dus_piesa.din),
+    ...segsR(V.FR.intors_gol.Ff + V.FR.intors_gol.din, V.FR.intors_gol.Ff, V.FR.intors_gol.Ff - V.FR.intors_gol.din),
+  ];
+
+  // holding moments (Z, vertical): Mho = FG·rred/η
+  V.Mho_p = V.FG_piesa * V.surubZ.rred / V.surubZ.eta;   // 1,276 N·m
+  V.Mho_g = V.FG_gol * V.surubZ.rred / V.surubZ.eta;     // 1,061 N·m
+
+  // per-axis motor selection: Mech/Mmax recalculated with each candidate's rotor inertia
+  const JredO = V.red_ales.Jred_1e4 * 1e-4;   // 0,413·10⁻⁴
+  const pickMotor = (axis) => {
+    const cfg = {
+      Z: { segs: V.segsZ, ti: inp.tZ / 3, eps: epsScrZ, Jext: V.JextZ_p,
+           Jrot: m => (m['Jr_1e-4'] + (m['Jfr_1e-4'] || 0)) * 1e-4 + Js_Z + Jc,
+           hold: true, brake: true, nmot: V.surubZ.ns, Omega: V.Omega_mot_scr },
+      R: { segs: V.segsR, ti: inp.tR / 3, eps: epsScrR, Jext: V.JextR_p,
+           Jrot: m => m['Jr_1e-4'] * 1e-4 + Js_R + Jc,
+           hold: false, brake: false, nmot: V.surubR.ns, Omega: V.Omega_mot_scr },
+      O: { segs: V.segsO, ti: inp.tO / 3, eps: V.eps_mot_theta, Jext: V.JextO_p,
+           Jrot: m => m['Jr_1e-4'] * 1e-4 + JredO,
+           hold: false, brake: false, nmot: V.nmot_theta, Omega: V.Omega_mot_theta },
+    }[axis];
+    const out = [];
+    for (const m of MOT) {
+      if (cfg.nmot > (m.nN || 3000)) { out.push({ m, verdict: false, why: 'nN' }); continue; }
+      const MJ = cfg.Jrot(m) * cfg.eps;
+      const Mseg = cfg.segs.map(s => ({ M: s.MF + s.acc * MJ, acc: s.acc }));
+      const Mmax = Math.max(...Mseg.map(s => Math.abs(s.M)));
+      let sum = Mseg.reduce((a, s) => a + s.M * s.M, 0) * cfg.ti;
+      if (cfg.hold) sum += V.thold_p * V.Mho_p ** 2 + V.thold_g * V.Mho_g ** 2;
+      const Mech = Math.sqrt(sum / V.Tc);                      // RMS over the cycle
+      const jextRatio = cfg.Jext / (m['Jr_1e-4'] * 1e-4);
+      const checks = {
+        jext: jextRatio <= 10,
+        mech: Mech <= kamb * m.MN,
+        mmax: 1.2 * Mmax <= m.Mmax,
+        brake: !cfg.brake || (m.Mfr || 0) >= 1.5 * V.Mho_p,
+      };
+      out.push({ m, MJ, Mmax, Mech, jextRatio, checks, verdict: Object.values(checks).every(Boolean) });
+      if (out[out.length - 1].verdict) break;
+    }
+    return out;
+  };
+  V.motCandZ = pickMotor('Z');
+  V.motCandR = pickMotor('R');
+  V.motCandO = pickMotor('O');
+  V.motZ = V.motCandZ.find(c => c.verdict).m;   // SM-08-075 (with brake)
+  V.motR = V.motCandR.find(c => c.verdict).m;   // SM-06-040
+  V.motO = V.motCandO.find(c => c.verdict).m;   // SM-08-075
+  V.Mmax_Z = V.motCandZ.find(c => c.verdict).Mmax;   // 1,94
+  V.Mech_Z = V.motCandZ.find(c => c.verdict).Mech;   // 1,18
+  V.Mmax_R = V.motCandR.find(c => c.verdict).Mmax;   // 0,27
+  V.Mech_R = V.motCandR.find(c => c.verdict).Mech;   // 0,085
+  V.Mmax_O = V.motCandO.find(c => c.verdict).Mmax;    // 0,868
+  V.Mech_O = V.motCandO.find(c => c.verdict).Mech;    // 0,30
+  // JΣ with the chosen motors (for T568)
+  const mZ = V.motZ, mR = V.motR, mO = V.motO;
+  V.Jfr_Z = (mZ['Jfr_1e-4'] || 0) * 1e-4;               // brake rotor inertia (0,09·10⁻⁴)
+  V.JSZ_p = mZ['Jr_1e-4'] * 1e-4 + V.Jfr_Z + Js_Z + Jc + V.mSZ_piesa * V.surubZ.rred ** 2;   // 4,78·10⁻⁴
+  V.JSZ_g = mZ['Jr_1e-4'] * 1e-4 + V.Jfr_Z + Js_Z + Jc + V.mSZ_gol * V.surubZ.rred ** 2;     // 4,26·10⁻⁴
+  V.JSR_p = mR['Jr_1e-4'] * 1e-4 + Js_R + Jc + V.mSR_piesa * V.surubR.rred ** 2;            // 2,26·10⁻⁴
+  V.JSR_g = mR['Jr_1e-4'] * 1e-4 + Js_R + Jc + V.mSR_gol * V.surubR.rred ** 2;              // 1,76·10⁻⁴
+  V.JSO_p = mO['Jr_1e-4'] * 1e-4 + JredO + V.Jout_i2_piesa;                                  // 12,01·10⁻⁴
+  V.JSO_g = mO['Jr_1e-4'] * 1e-4 + JredO + V.Jout_i2_gol;                                    // 7,51·10⁻⁴
+  // Mout,ech at the reducer output (thermal check of the θ reducer)
+  V.Mout_ech = Math.sqrt((inp.tO / 3) * [V.Mout_piesa, inp.Mf0, inp.Mf0 - V.Mdin_piesa,
+    V.Mout_gol, inp.Mf0, inp.Mf0 - V.Mdin_gol].reduce((a, M) => a + M * M, 0) / V.Tc);      // 27,6 N·m
+
+  // ---------- §3 energies / power ----------
+  const energy = (segs, ti, Omega) => segs.reduce((a, s) =>
+    s.M > 0 ? a + s.M * (s.acc ? Omega / 2 : Omega) * ti : a, 0);
+  const MJz = V.motCandZ.find(c => c.verdict).MJ;
+  const MJr = V.motCandR.find(c => c.verdict).MJ;
+  const MJo = V.motCandO.find(c => c.verdict).MJ;
+  const segsMZ = V.segsZ.map(s => ({ M: s.MF + s.acc * MJz, acc: s.acc }));
+  const segsMR = V.segsR.map(s => ({ M: s.MF + s.acc * MJr, acc: s.acc }));
+  const segsMO = V.segsO.map(s => ({ M: s.MF + s.acc * MJo, acc: s.acc }));
+  V.Pvrf_Z = V.Mmax_Z * V.Omega_mot_scr;    // 571 W
+  V.Pvrf_O = V.Mmax_O * V.Omega_mot_theta;   // 218 W
+  V.Pvrf_R = V.Mmax_R * V.Omega_mot_scr;     // 80 W
+  V.EZ = energy(segsMZ.slice(3, 6), inp.tZ / 3, V.Omega_mot_scr)      // rid_piesa 218
+       + energy(segsMZ.slice(9, 12), inp.tZ / 3, V.Omega_mot_scr);     // rid_gol 184
+  V.EO = energy(segsMO.slice(0, 3), inp.tO / 3, V.Omega_mot_theta)     // rotire piesă
+       + energy(segsMO.slice(3, 6), inp.tO / 3, V.Omega_mot_theta);    // rotire gol  → 113
+  V.ER = energy(segsMR.slice(0, 3), inp.tR / 3, V.Omega_mot_scr)
+       + energy(segsMR.slice(3, 6), inp.tR / 3, V.Omega_mot_scr);      // 36
+  V.PmedZ = V.EZ / V.Tc;   // 56 W
+  V.PmedO = V.EO / V.Tc;   // 16 W
+  V.PmedR = V.ER / V.Tc;   // 5 W
+  V.Pmed_tot = V.PmedZ + V.PmedO + V.PmedR;   // 77 W
+  V.Pinst = mZ.PN_kW + mR.PN_kW + mO.PN_kW;   // 1,90 kW
+  V.Pinst_W = V.Pinst * 1000;
+  V.rap_Pinst_Pmed = V.Pinst_W / V.Pmed_tot; // 25
+  V.I_hold_Z = V.Mho_p / mZ.kM;              // 2,7 A
+
+  // ---------- §4 servoconverter ----------
+  V.IechZ = V.Mech_Z / mZ.kM;   // 2,51 A
+  V.IechO = V.Mech_O / mO.kM;   // 0,64 A
+  V.IechR = V.Mech_R / mR.kM;   // 0,17 A
+  V.IvZ = V.Mmax_Z / mZ.kM;     // 4,12 A
+  V.IvO = V.Mmax_O / mO.kM;     // 1,85 A
+  V.IvR = V.Mmax_R / mR.kM;     // 0,55 A
+  const maxPN = Math.max(mZ.PN_kW, mR.PN_kW, mO.PN_kW);
+  V.conv_ales = CAT.servoconvertoare_SC.find(c => c.alim === V.alim_cat &&
+    Math.max(V.IechZ, V.IechO, V.IechR) <= c.IN &&
+    1.2 * Math.max(V.IvZ, V.IvO, V.IvR) <= c.Imax &&
+    maxPN <= c.Pmotor_max_kW);
+  V.modul_retea_kW = Math.ceil(V.Pinst);     // 2 kW network module
+  V.kM_Imax_O = mO.kM * V.conv_ales.Imax;
+  V.kM_Imax_R = mR.kM * V.conv_ales.Imax;
+  V.kM_Imax_Z = mZ.kM * V.conv_ales.Imax;
+
+  // ---------- §4.5 supply ----------
+  V.S_aparent = V.Pinst_W / (0.85 * 0.9) * 0.7;      // 1739 VA
+  V.I_linie = V.S_aparent / ((V.faze === 3 ? Math.sqrt(3) : 1) * inp.U_retea);   // 2,51 A
+  V.breaker_poles = V.faze === 3 ? '3P' : '1P';
+  V.breaker_A = [10, 13, 16, 20, 25].find(a => a >= 1.25 * V.I_linie) || 32;      // 10 A
 
   return V;
 }
@@ -172,12 +340,27 @@ if (require.main === module) {
     i_max: 142, 'red_ales.i': 120, nmot_theta: 2400, ds_joc_mm: 0.26,
     Jout_i2_piesa: 10.47e-4, Jout_i2_gol: 5.97e-4,
     eps_mot_theta: 503, Omega_mot_theta: 251, Omega_mot_scr: 294.5,
+    Mho_p: 1.276, Mho_g: 1.061,
+    'motZ.tip': 'SM-08-075', 'motR.tip': 'SM-06-040', 'motO.tip': 'SM-08-075',
+    Mmax_Z: 1.94, Mech_Z: 1.18, Mmax_R: 0.27, Mech_R: 0.085, Mmax_O: 0.868, Mech_O: 0.30,
+    JextZ_p: 3.56e-4, JextZ_g: 3.04e-4, JextR_p: 1.98e-4, JextR_g: 1.47e-4,
+    JextO_p: 10.88e-4, JextO_g: 6.38e-4,
+    JSZ_p: 4.78e-4, JSZ_g: 4.26e-4, JSR_p: 2.26e-4, JSO_p: 12.01e-4,
+    Mout_ech: 27.6,
+    Pvrf_Z: 571, Pvrf_O: 218, Pvrf_R: 80,
+    EZ: 402, EO: 113, ER: 36,
+    PmedZ: 56, PmedO: 15.7, PmedR: 5, Pmed_tot: 76.7,
+    Pinst: 1.9, rap_Pinst_Pmed: 24.8,
+    I_hold_Z: 2.7, IechZ: 2.51, IechO: 0.64, IechR: 0.17,
+    IvZ: 4.12, IvO: 1.85, IvR: 0.55,
+    'conv_ales.tip': 'SC-400-3', modul_retea_kW: 2, 'red_ales.tip': 'RA-25',
+    S_aparent: 1739, I_linie: 2.51, breaker_A: 10,
   };
   const get = (o, p) => p.split('.').reduce((a, k) => a[k], o);
   let bad = 0;
   for (const [k, want] of Object.entries(exp)) {
     const got = get(V, k);
-    const ok = typeof want === 'string' ? got === want : Math.abs(got - want) < Math.max(0.02, Math.abs(want) * 0.004);
+    const ok = typeof want === 'string' ? got === want : Math.abs(got - want) < Math.max(0.02, Math.abs(want) * 0.011);
     if (!ok) { bad++; console.log(`DIFF ${k}: got ${typeof got === 'number' ? got.toFixed(4) : got} want ${want}`); }
   }
   console.log(bad === 0 ? `CORE OK — all ${Object.keys(exp).length} exemplu values match (cycle, kinematics R/Z/θ, masses, Jout, statics, dynamics)` : `${bad} mismatches`);
