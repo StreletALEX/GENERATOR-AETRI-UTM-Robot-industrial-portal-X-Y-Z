@@ -1,0 +1,7306 @@
+{
+ "units": [
+  {
+   "id": 0,
+   "type": "para",
+   "text": "UNIVERSITATEA TEHNICĂ A MOLDOVEI FACULTATEA ENERGETICĂ ȘI INGINERIE ELECTRICĂ DEPARTAMENTUL INGINERIE ELECTRICĂ"
+  },
+  {
+   "id": 1,
+   "type": "para",
+   "text": "PROIECT DE AN"
+  },
+  {
+   "id": 2,
+   "type": "para",
+   "text": "la disciplina „Acționarea electrică și automatizarea mecanismelor industriale tipice și a roboților”"
+  },
+  {
+   "id": 3,
+   "type": "para",
+   "text": "Tema: Proiectarea acționării electrice și a sistemului de comandă ale unui robot industrial cilindric (R–Z–θ) cu trei axe pentru manipularea pieselor cu masa de 8 kg, în ciclu „ridică și așază”"
+  },
+  {
+   "id": 4,
+   "type": "para",
+   "text": "Varianta 0 — model rezolvat"
+  },
+  {
+   "id": 5,
+   "type": "para",
+   "text": "NOTĂ EXPLICATIVĂ"
+  },
+  {
+   "id": 6,
+   "type": "para",
+   "text": "Programul de studii 0713.3 — Ingineria Sistemelor Electromecanice Unitatea de curs S1 07A149 · Ciclul I — licență"
+  },
+  {
+   "id": 7,
+   "type": "para",
+   "text": "Elaborat: __________________ st. gr. ____________________"
+  },
+  {
+   "id": 8,
+   "type": "para",
+   "text": "Verificat: __________________ ȚURCANU Adrian, lect. univ., dr."
+  },
+  {
+   "id": 9,
+   "type": "para",
+   "text": "Model elaborat de lect. univ., dr. Adrian ȚURCANU"
+  },
+  {
+   "id": 10,
+   "type": "para",
+   "text": "CHIȘINĂU, 2026"
+  },
+  {
+   "id": 11,
+   "type": "para",
+   "text": " "
+  },
+  {
+   "id": 12,
+   "type": "para",
+   "text": "Cuprins"
+  },
+  {
+   "id": 13,
+   "type": "para",
+   "text": " TOC \\o \"1-3\" \\h \\z \\u Cuprinsul se generează automat la deschiderea în Word (sau: clic dreapta → Actualizare câmp)."
+  },
+  {
+   "id": 14,
+   "type": "para",
+   "text": " "
+  },
+  {
+   "id": 15,
+   "type": "para",
+   "text": "Sarcina proiectului (fișa individuală, varianta-model V0)"
+  },
+  {
+   "id": 16,
+   "type": "para",
+   "text": "Tema: Proiectarea acționării electrice și a sistemului de comandă ale unui robot industrial cilindric (R–Z–θ) cu trei axe pentru manipularea pieselor cu masa de 8 kg, în ciclu „ridică și așază”, conform părții comune a caietului de sarcini."
+  },
+  {
+   "id": 17,
+   "type": "table",
+   "rows": [
+    [
+     "Mărimea",
+     "Simbol",
+     "Valoare"
+    ],
+    [
+     "masa piesei",
+     "⟦mp⟧",
+     "8 kg"
+    ],
+    [
+     "masa prehensorului",
+     "⟦mg⟧",
+     "2,5 kg"
+    ],
+    [
+     "Axa R — cursa / timpul mișcării",
+     "⟦SR/tR⟧",
+     "0,5 m / 1,0 s"
+    ],
+    [
+     "masa brațului mobil",
+     "⟦mR⟧",
+     "12 kg"
+    ],
+    [
+     "raza maximă / raza de girație a brațului",
+     "⟦Rmax/rR⟧",
+     "0,9 m / 0,65 m"
+    ],
+    [
+     "transmisia axei R",
+     "—",
+     "șurub cu bile (ȘB)"
+    ],
+    [
+     "rezistența constantă pe axa R",
+     "⟦F0R⟧",
+     "20 N"
+    ],
+    [
+     "Axa Z — cursa / timpul mișcării",
+     "⟦hZ/tZ⟧",
+     "0,4 m / 0,8 s"
+    ],
+    [
+     "masa saniei verticale",
+     "⟦mZ⟧",
+     "25 kg"
+    ],
+    [
+     "gradul de echilibrare",
+     "⟦α⟧",
+     "0 (fără contragreutate)"
+    ],
+    [
+     "transmisia axei Z",
+     "—",
+     "șurub cu bile (ȘB)"
+    ],
+    [
+     "rezistența constantă pe axa Z",
+     "⟦F0Z⟧",
+     "40 N"
+    ],
+    [
+     "Axa θ — unghiul / timpul rotației",
+     "⟦Δθ/tθ⟧",
+     "120° / 1,5 s"
+    ],
+    [
+     "momentul de inerție al structurii rotitoare (fără braț, prehensor, piesă)",
+     "⟦J0⟧",
+     "1,5 kg·m²"
+    ],
+    [
+     "cuplul de frecare al bazei",
+     "⟦Mf0⟧",
+     "8 N·m"
+    ],
+    [
+     "reductorul axei θ",
+     "—",
+     "planetar (RP) — de verificat jocul; armonic dacă este necesar"
+    ],
+    [
+     "coeficientul de frecare al ghidajelor",
+     "⟦μ⟧",
+     "0,01"
+    ],
+    [
+     "pauza de prindere / eliberare",
+     "⟦tp⟧",
+     "0,5 s"
+    ],
+    [
+     "accelerația admisă la prehensor",
+     "⟦aadm⟧",
+     "4 m/s²"
+    ],
+    [
+     "repetabilitatea de poziționare la prehensor",
+     "⟦±Δs⟧",
+     "±0,1 mm"
+    ],
+    [
+     "durata de viață cerută transmisiilor",
+     "⟦Lh⟧",
+     "20 000 h"
+    ],
+    [
+     "temperatura maximă a mediului",
+     "⟦Tamb⟧",
+     "25 °C"
+    ],
+    [
+     "alimentarea",
+     "—",
+     "3 × 400 V, 50 Hz"
+    ],
+    [
+     "tipul acționării",
+     "—",
+     "servomotoare MSMP cu servoconvertoare"
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "type": "para",
+   "text": "Introducere"
+  },
+  {
+   "id": 19,
+   "type": "para",
+   "text": "Robotul proiectat deservește o presă de ambutisat: preia semifabricatul de 8 kg dintr-o paletă (punctul A) și îl depune pe masa presei (punctul B), la 120° și cu 0,5 m mai aproape de coloană, apoi se întoarce după următorul semifabricat. Cerința tehnologică este de cel puțin 450 de piese pe oră, cu o repetabilitate de poziționare de ±0,1 mm pe masa presei, în două schimburi, cu alimentare de la rețeaua trifazată a halei."
+  },
+  {
+   "id": 20,
+   "type": "math",
+   "text": "Ms"
+  },
+  {
+   "id": 21,
+   "type": "math",
+   "text": "JΣ"
+  },
+  {
+   "id": 22,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 23,
+   "type": "para",
+   "text": "Am organizat nota explicativă pe cele șase capitole din Îndrumar: analiza robotului și cinematica axelor (cap. 1), sarcinile și diagramele de sarcină (cap. 2), dimensionarea motoarelor (cap. 3), selectarea sistemului de acționare (cap. 4), structura de comandă și secvența ciclului (cap. 5), protecțiile și funcțiile de siguranță (cap. 6). Fiecare alegere este însoțită de calculul și de verificarea care au impus-o, pentru că exact acestea sunt întrebările evaluatorilor. Componentele sunt alese din catalogul didactic (Îndrumar, anexa A); notațiile sunt cele din suportul de curs (anexa A5): Ω — viteza unghiulară mecanică, ε — accelerația unghiulară, ⟦Ms⟧ — cuplul static redus, ⟦JΣ⟧ — momentul de inerție total redus, ⟦rred⟧ — raza de raportare."
+  },
+  {
+   "id": 24,
+   "type": "para",
+   "text": "1. Analiza robotului și a procesului tehnologic"
+  },
+  {
+   "id": 25,
+   "type": "para",
+   "text": "1.1. Structura robotului și lanțul cinematic al axelor"
+  },
+  {
+   "id": 26,
+   "type": "math",
+   "text": "Rmin"
+  },
+  {
+   "id": 27,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 28,
+   "type": "para",
+   "text": "Robotul are configurație cilindrică (fig. 1.1): coloana se rotește în jurul axei verticale (axa θ), pe coloană se deplasează vertical sania Z (axa Z), iar pe sanie se deplasează radial brațul cu prehensorul (axa R). Spațiul de lucru este un sector de cilindru gol cu razele ⟦Rmin⟧ = 0,4 m și ⟦Rmax⟧ = 0,9 m, înălțimea 0,4 m și unghiul de 120°. Prehensorul este pneumatic, cu senzor de „piesă prinsă”."
+  },
+  {
+   "id": 29,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 30,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 31,
+   "type": "math",
+   "text": "Rmin"
+  },
+  {
+   "id": 32,
+   "type": "para",
+   "text": "Figura 1.1. Schema cinematică a robotului cilindric și poziția punctelor A (preluare, la ⟦Rmax⟧) și B (depunere, la ⟦Rmin⟧)."
+  },
+  {
+   "id": 33,
+   "type": "para",
+   "text": "Lanțurile cinematice prescrise sunt: axa R — servomotor → cuplă elastică → șurub cu bile → piuliță → braț; axa Z — servomotor cu frână → cuplă → șurub cu bile (vertical, motorul sus) → piuliță → sanie; axa θ — servomotor → reductor cu raport mare → coloană. Tabelul 1.1 arată ce poartă fiecare axă („stivuirea” axelor): axa R mișcă numai brațul cu prehensorul și piesa; axa Z ridică sania împreună cu tot ce este pe ea; axa θ rotește întreaga structură de deasupra lagărului de bază."
+  },
+  {
+   "id": 34,
+   "type": "para",
+   "text": "Tabelul 1.1. Axele robotului"
+  },
+  {
+   "id": 35,
+   "type": "table",
+   "rows": [
+    [
+     "Axa",
+     "Mișcarea",
+     "Cursa",
+     "Transmisia",
+     "Masele în mișcare"
+    ],
+    [
+     "R",
+     "translație radială",
+     "0,5 m",
+     "șurub cu bile",
+     "braț (12 kg) + prehensor (2,5 kg) + piesă (8 kg)"
+    ],
+    [
+     "Z",
+     "translație verticală",
+     "0,4 m",
+     "șurub cu bile, fără contragreutate",
+     "sanie (25 kg) + braț + prehensor + piesă"
+    ],
+    [
+     "θ",
+     "rotația bazei",
+     "120°",
+     "reductor",
+     "coloană + sanie (⟦J0⟧ = 1,5 kg·m²) + braț + prehensor + piesă"
+    ]
+   ]
+  },
+  {
+   "id": 36,
+   "type": "para",
+   "text": "1.2. Ciclul de lucru, ciclograma și productivitatea"
+  },
+  {
+   "id": 37,
+   "type": "para",
+   "text": "Ciclul „ridică și așază” (fig. 1.2) are opt mișcări: coborârea axei Z (gol) la A; prinderea (0,5 s); ridicarea cu piesă; rotirea θ cu 120° simultan cu retragerea R de la 0,9 la 0,4 m, cu piesă; coborârea la B; eliberarea (0,5 s); ridicarea în gol; rotirea și extinderea înapoi, în gol. Mișcarea θ durează 1,5 s, mișcarea R 1,0 s; ele pornesc împreună, deci durata deplasării este 1,5 s (axa R așteaptă 0,5 s la sfârșit)."
+  },
+  {
+   "id": 38,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 39,
+   "type": "para",
+   "text": "Figura 1.2. Ciclograma robotului."
+  },
+  {
+   "id": 40,
+   "type": "para",
+   "text": "Timpul ciclului, conform (1.1) din Îndrumar:"
+  },
+  {
+   "id": 41,
+   "type": "math",
+   "text": "Tc=4 tZ+2maxtθ, tR+2 tp=4⋅0,8+2max1,5; 1,0+2⋅0,5=7,2 s"
+  },
+  {
+   "id": 42,
+   "type": "para",
+   "text": "⟦Tc=4 tZ+2maxtθ, tR+2 tp=4⋅0,8+2max1,5; 1,0+2⋅0,5=7,2 s⟧"
+  },
+  {
+   "id": 43,
+   "type": "math",
+   "text": "tZ"
+  },
+  {
+   "id": 44,
+   "type": "math",
+   "text": "tθ"
+  },
+  {
+   "id": 45,
+   "type": "math",
+   "text": "tR"
+  },
+  {
+   "id": 46,
+   "type": "math",
+   "text": "tp"
+  },
+  {
+   "id": 47,
+   "type": "para",
+   "text": "unde: ⟦tZ⟧ = 0,8 s — timpul unei mișcări a axei Z, care se repetă de patru ori pe ciclu (fișa individuală); ⟦tθ⟧ = 1,5 s — timpul rotației axei θ (fișa individuală); ⟦tR⟧ = 1,0 s — timpul mișcării axei R (fișa individuală); dintre cele două se ia cel mai lung, pentru că axele pornesc împreună și deplasarea durează cât axa mai lentă; ⟦tp⟧ = 0,5 s — pauza de prindere, respectiv de eliberare (fișa individuală)."
+  },
+  {
+   "id": 48,
+   "type": "para",
+   "text": "Productivitatea:"
+  },
+  {
+   "id": 49,
+   "type": "math",
+   "text": "N=3600Tc=36007,2=500 cicluri/h"
+  },
+  {
+   "id": 50,
+   "type": "para",
+   "text": "⟦N=3600Tc=36007,2=500 cicluri/h⟧"
+  },
+  {
+   "id": 51,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 52,
+   "type": "para",
+   "text": "unde: 3600 — numărul de secunde dintr-o oră; ⟦Tc⟧ = 7,2 s — timpul ciclului (§1.2). Rezultatul este peste cerința tehnologică de 450 piese/h."
+  },
+  {
+   "id": 53,
+   "type": "para",
+   "text": "Din ciclogramă rezultă și timpii de staționare ai axei Z, în care motorul ei ține greutatea. Cu piesă — transportul și eliberarea:"
+  },
+  {
+   "id": 54,
+   "type": "math",
+   "text": "thold,p=tθ+tp=1,5+0,5=2,0 s"
+  },
+  {
+   "id": 55,
+   "type": "para",
+   "text": "⟦thold,p=tθ+tp=1,5+0,5=2,0 s⟧"
+  },
+  {
+   "id": 56,
+   "type": "para",
+   "text": "Fără piesă — întoarcerea și prinderea:"
+  },
+  {
+   "id": 57,
+   "type": "math",
+   "text": "thold,g=tθ+tp=1,5+0,5=2,0 s"
+  },
+  {
+   "id": 58,
+   "type": "para",
+   "text": "⟦thold,g=tθ+tp=1,5+0,5=2,0 s⟧"
+  },
+  {
+   "id": 59,
+   "type": "math",
+   "text": "tθ"
+  },
+  {
+   "id": 60,
+   "type": "math",
+   "text": "tp"
+  },
+  {
+   "id": 61,
+   "type": "para",
+   "text": "unde: ⟦tθ⟧ = 1,5 s — durata deplasării A–B, dată de axa mai lentă, θ (fișa individuală); ⟦tp⟧ = 0,5 s — pauza de prindere/eliberare (fișa individuală). Cele două durate intră în fazele de menținere ale diagramei de sarcină a axei Z (§2.6)."
+  },
+  {
+   "id": 62,
+   "type": "para",
+   "text": "1.3. Cerințele față de acționarea electrică și sistemul de comandă"
+  },
+  {
+   "id": 63,
+   "type": "para",
+   "text": "Mișcare: cursele și timpii din fișă; profil trapezoidal cu treimi egale; accelerația la prehensor ≤ 4 m/s² (piesa este ținută prin frecare în bacurile prehensorului; la accelerații mai mari alunecă). Precizie: ±0,1 mm la prehensor pe masa presei; rezoluția sistemului de măsurare ≤ 0,02 mm; jocul transmisiei axei θ trebuie tratat explicit, pentru că se amplifică cu raza de 0,9 m. Regim: cicluri de 7,2 s, continuu, două schimburi (≈ 4000 h/an), durata de viață a transmisiilor 20 000 h (5 ani); mediu de hală, 25 °C, IP54. Alimentare: 3 × 400 V, 50 Hz; comandă 24 V c.c. Comandă: trei axe coordonate (θ și R simultan, sosire în B în același moment), controler de mișcare cu magistrală de timp real, interfață cu automatul presei (semnale „piesă depusă” / „presa liberă”). Siguranță: oprire de urgență de categoria 1, STO pe toate axele, menținerea axei Z la căderea de tensiune, limitarea cursei pe două trepte (limite software și limitatoare hard), gard cu ușă interblocată (operatorul nu intră în celulă în funcționare automată), PL d cat. 3."
+  },
+  {
+   "id": 64,
+   "type": "para",
+   "text": "1.4. Cinematica axelor"
+  },
+  {
+   "id": 65,
+   "type": "math",
+   "text": "ta=tc=td=t/3"
+  },
+  {
+   "id": 66,
+   "type": "para",
+   "text": "Pentru profilul trapezoidal cu ⟦ta=tc=td=t/3⟧, viteza maximă și accelerația fiecărei axe se calculează cu (1.2) din Îndrumar, iar verificarea accelerației admise și timpul minim cu (1.3) și (1.4)."
+  },
+  {
+   "id": 67,
+   "type": "para",
+   "text": "Axa Z. Timpul de accelerare:"
+  },
+  {
+   "id": 68,
+   "type": "math",
+   "text": "ta=t3=0,83=0,267 s"
+  },
+  {
+   "id": 69,
+   "type": "para",
+   "text": "⟦ta=t3=0,83=0,267 s⟧"
+  },
+  {
+   "id": 70,
+   "type": "para",
+   "text": "Viteza maximă:"
+  },
+  {
+   "id": 71,
+   "type": "math",
+   "text": "vmax=3 S2 t=3⋅0,42⋅0,8=0,75 m/s"
+  },
+  {
+   "id": 72,
+   "type": "para",
+   "text": "⟦vmax=3 S2 t=3⋅0,42⋅0,8=0,75 m/s⟧"
+  },
+  {
+   "id": 73,
+   "type": "para",
+   "text": "Accelerația:"
+  },
+  {
+   "id": 74,
+   "type": "math",
+   "text": "a=9 S2 t2=9⋅0,42⋅0,82=2,81 m/s2"
+  },
+  {
+   "id": 75,
+   "type": "para",
+   "text": "⟦a=9 S2 t2=9⋅0,42⋅0,82=2,81 m/s2⟧"
+  },
+  {
+   "id": 76,
+   "type": "math",
+   "text": "S=hZ"
+  },
+  {
+   "id": 77,
+   "type": "math",
+   "text": "t=tZ"
+  },
+  {
+   "id": 78,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 79,
+   "type": "math",
+   "text": "aadm"
+  },
+  {
+   "id": 80,
+   "type": "para",
+   "text": "unde: ⟦S=hZ⟧ = 0,4 m — cursa axei Z (fișa individuală); ⟦t=tZ⟧ = 0,8 s — timpul mișcării axei Z (fișa individuală). Verificarea: ⟦a⟧ = 2,81 m/s² ≤ ⟦aadm⟧ = 4 m/s² ✓. Timpul minim al mișcării la accelerația admisă, cu (1.3):"
+  },
+  {
+   "id": 81,
+   "type": "math",
+   "text": "tmin=9 S2 aadm=9⋅0,42⋅4=0,67 s"
+  },
+  {
+   "id": 82,
+   "type": "para",
+   "text": "⟦tmin=9 S2 aadm=9⋅0,42⋅4=0,67 s⟧"
+  },
+  {
+   "id": 83,
+   "type": "math",
+   "text": "S"
+  },
+  {
+   "id": 84,
+   "type": "math",
+   "text": "aadm"
+  },
+  {
+   "id": 85,
+   "type": "math",
+   "text": "tmin"
+  },
+  {
+   "id": 86,
+   "type": "para",
+   "text": "unde: ⟦S⟧ = 0,4 m — cursa axei Z (fișa individuală); ⟦aadm⟧ = 4 m/s² — accelerația admisă la prehensor (fișa individuală). Timpul din fișă, 0,8 s, este peste ⟦tmin⟧, deci se păstrează."
+  },
+  {
+   "id": 87,
+   "type": "para",
+   "text": "Axa R. Cu aceleași relații:"
+  },
+  {
+   "id": 88,
+   "type": "math",
+   "text": "ta=t3=1,03=0,333 s"
+  },
+  {
+   "id": 89,
+   "type": "para",
+   "text": "⟦ta=t3=1,03=0,333 s⟧"
+  },
+  {
+   "id": 90,
+   "type": "math",
+   "text": "vmax=3 S2 t=3⋅0,52⋅1,0=0,75 m/s"
+  },
+  {
+   "id": 91,
+   "type": "para",
+   "text": "⟦vmax=3 S2 t=3⋅0,52⋅1,0=0,75 m/s⟧"
+  },
+  {
+   "id": 92,
+   "type": "math",
+   "text": "a=9 S2 t2=9⋅0,52⋅1,02=2,25 m/s2"
+  },
+  {
+   "id": 93,
+   "type": "para",
+   "text": "⟦a=9 S2 t2=9⋅0,52⋅1,02=2,25 m/s2⟧"
+  },
+  {
+   "id": 94,
+   "type": "math",
+   "text": "tmin=9 S2 aadm=9⋅0,52⋅4=0,75 s"
+  },
+  {
+   "id": 95,
+   "type": "para",
+   "text": "⟦tmin=9 S2 aadm=9⋅0,52⋅4=0,75 s⟧"
+  },
+  {
+   "id": 96,
+   "type": "math",
+   "text": "S=SR"
+  },
+  {
+   "id": 97,
+   "type": "math",
+   "text": "t=tR"
+  },
+  {
+   "id": 98,
+   "type": "math",
+   "text": "aadm"
+  },
+  {
+   "id": 99,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 100,
+   "type": "math",
+   "text": "tmin"
+  },
+  {
+   "id": 101,
+   "type": "para",
+   "text": "unde: ⟦S=SR⟧ = 0,5 m — cursa axei R (fișa individuală); ⟦t=tR⟧ = 1,0 s — timpul mișcării axei R (fișa individuală); ⟦aadm⟧ = 4 m/s² (fișa individuală). Verificarea: ⟦a⟧ = 2,25 m/s² ≤ 4 m/s² ✓; timpul din fișă, 1,0 s, este peste ⟦tmin⟧ = 0,75 s."
+  },
+  {
+   "id": 102,
+   "type": "para",
+   "text": "Axa θ. Unghiul rotației se trece în radiani:"
+  },
+  {
+   "id": 103,
+   "type": "math",
+   "text": "Δθ=120°⋅π rad180°=2,094 rad"
+  },
+  {
+   "id": 104,
+   "type": "para",
+   "text": "⟦Δθ=120°⋅π rad180°=2,094 rad⟧"
+  },
+  {
+   "id": 105,
+   "type": "para",
+   "text": "Timpul de accelerare, viteza unghiulară maximă și accelerația unghiulară, cu (1.2) scrisă pentru rotație (Δθ în locul lui S):"
+  },
+  {
+   "id": 106,
+   "type": "math",
+   "text": "ta=tθ3=1,53=0,5 s"
+  },
+  {
+   "id": 107,
+   "type": "para",
+   "text": "⟦ta=tθ3=1,53=0,5 s⟧"
+  },
+  {
+   "id": 108,
+   "type": "math",
+   "text": "Ωmax=3 Δθ2 tθ=3⋅2,0942⋅1,5=2,094 rad/s"
+  },
+  {
+   "id": 109,
+   "type": "para",
+   "text": "⟦Ωmax=3 Δθ2 tθ=3⋅2,0942⋅1,5=2,094 rad/s⟧"
+  },
+  {
+   "id": 110,
+   "type": "math",
+   "text": "nθ=60 Ωmax2π=60⋅2,0942π=20 rot/min"
+  },
+  {
+   "id": 111,
+   "type": "para",
+   "text": "⟦nθ=60 Ωmax2π=60⋅2,0942π=20 rot/min⟧"
+  },
+  {
+   "id": 112,
+   "type": "math",
+   "text": "ε=9 Δθ2 tθ2=9⋅2,0942⋅1,52=4,19 rad/s2"
+  },
+  {
+   "id": 113,
+   "type": "para",
+   "text": "⟦ε=9 Δθ2 tθ2=9⋅2,0942⋅1,52=4,19 rad/s2⟧"
+  },
+  {
+   "id": 114,
+   "type": "math",
+   "text": "tθ"
+  },
+  {
+   "id": 115,
+   "type": "math",
+   "text": "nθ"
+  },
+  {
+   "id": 116,
+   "type": "para",
+   "text": "unde: Δθ = 2,094 rad — unghiul rotației bazei (120° din fișa individuală, convertit mai sus); ⟦tθ⟧ = 1,5 s — timpul rotației (fișa individuală); ⟦nθ⟧ — turația echivalentă a coloanei, cu care se va compara turația nominală a motorului la alegerea raportului reductorului (§2.4.3)."
+  },
+  {
+   "id": 117,
+   "type": "para",
+   "text": "La prehensor, cu brațul extins, accelerația tangențială (pe porțiunile de accelerare și frânare):"
+  },
+  {
+   "id": 118,
+   "type": "math",
+   "text": "at=ε Rmax=4,19⋅0,9=3,77 m/s2"
+  },
+  {
+   "id": 119,
+   "type": "para",
+   "text": "⟦at=ε Rmax=4,19⋅0,9=3,77 m/s2⟧"
+  },
+  {
+   "id": 120,
+   "type": "para",
+   "text": "și accelerația centripetă (la viteza maximă, în treimea de mijloc):"
+  },
+  {
+   "id": 121,
+   "type": "math",
+   "text": "ac=Ωmax2 Rmax=2,0942⋅0,9=3,95 m/s2"
+  },
+  {
+   "id": 122,
+   "type": "para",
+   "text": "⟦ac=Ωmax2 Rmax=2,0942⋅0,9=3,95 m/s2⟧"
+  },
+  {
+   "id": 123,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 124,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 125,
+   "type": "math",
+   "text": "at"
+  },
+  {
+   "id": 126,
+   "type": "math",
+   "text": "ac"
+  },
+  {
+   "id": 127,
+   "type": "para",
+   "text": "unde: ε = 4,19 rad/s² — accelerația unghiulară (calculată mai sus); ⟦Ωmax⟧ = 2,094 rad/s — viteza unghiulară maximă (calculată mai sus); ⟦Rmax⟧ = 0,9 m — raza maximă a brațului, cazul cel mai defavorabil (fișa individuală). Verificarea: ⟦at⟧ = 3,77 m/s² ≤ 4 m/s² ✓ și ⟦ac⟧ = 3,95 m/s² ≤ 4 m/s² ✓. Rezervele sunt mici; timpul minim admis al rotației, cu (1.4) din Îndrumar:"
+  },
+  {
+   "id": 128,
+   "type": "math",
+   "text": "tmin=max9 Δθ Rmax2 aadm, 3 Δθ2Rmaxaadm=max9⋅2,094⋅0,92⋅4, 3⋅2,09420,94=1,49 s"
+  },
+  {
+   "id": 129,
+   "type": "para",
+   "text": "⟦tmin=max9 Δθ Rmax2 aadm, 3 Δθ2Rmaxaadm=max9⋅2,094⋅0,92⋅4, 3⋅2,09420,94=1,49 s⟧"
+  },
+  {
+   "id": 130,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 131,
+   "type": "math",
+   "text": "aadm"
+  },
+  {
+   "id": 132,
+   "type": "math",
+   "text": "tmin"
+  },
+  {
+   "id": 133,
+   "type": "para",
+   "text": "unde: Δθ = 2,094 rad — unghiul rotației (fișa individuală, în radiani); ⟦Rmax⟧ = 0,9 m — raza maximă a brațului (fișa individuală); ⟦aadm⟧ = 4 m/s² — accelerația admisă la prehensor (fișa individuală). Primul termen (accelerația tangențială) dă 1,46 s, al doilea (accelerația centripetă) 1,49 s; limitează deci accelerația centripetă. Rotunjit în sus la 0,05 s, ⟦tmin⟧ = 1,5 s — exact timpul din fișă. O reducere a timpului ciclului nu se poate face pe axa θ fără a reduce raza de lucru sau a schimba prehensorul cu unul cu forță de strângere mai mare."
+  },
+  {
+   "id": 134,
+   "type": "para",
+   "text": "Tabelul 1.2. Cinematica axelor"
+  },
+  {
+   "id": 135,
+   "type": "table",
+   "rows": [
+    [
+     "Axa",
+     "⟦S⟧ / Δθ",
+     "⟦t⟧ [s]",
+     "⟦ta⟧ [s]",
+     "⟦vmax⟧ / ⟦Ωmax⟧",
+     "⟦a⟧ / ε",
+     "⟦at⟧ / ⟦ac⟧ [m/s²]",
+     "verificare"
+    ],
+    [
+     "Z",
+     "0,4 m",
+     "0,8",
+     "0,267",
+     "0,75 m/s",
+     "2,81 m/s²",
+     "2,81",
+     "✓"
+    ],
+    [
+     "θ",
+     "2,094 rad",
+     "1,5",
+     "0,5",
+     "2,094 rad/s (20 rot/min)",
+     "4,19 rad/s²",
+     "3,77 / 3,95",
+     "✓"
+    ],
+    [
+     "R",
+     "0,5 m",
+     "1,0",
+     "0,333",
+     "0,75 m/s",
+     "2,25 m/s²",
+     "2,25",
+     "✓"
+    ]
+   ]
+  },
+  {
+   "id": 136,
+   "type": "para",
+   "text": "2. Sarcinile și diagramele de sarcină"
+  },
+  {
+   "id": 137,
+   "type": "para",
+   "text": "2.1. Masele în mișcare"
+  },
+  {
+   "id": 138,
+   "type": "para",
+   "text": "Masele se stivuiază conform (2.1) din Îndrumar, de la organul de lucru spre bază."
+  },
+  {
+   "id": 139,
+   "type": "para",
+   "text": "Axa R mișcă brațul cu prehensorul și, la dus, piesa. În gol:"
+  },
+  {
+   "id": 140,
+   "type": "math",
+   "text": "mΣR=mR+mg=12+2,5=14,5 kg"
+  },
+  {
+   "id": 141,
+   "type": "para",
+   "text": "⟦mΣR=mR+mg=12+2,5=14,5 kg⟧"
+  },
+  {
+   "id": 142,
+   "type": "para",
+   "text": "Cu piesă:"
+  },
+  {
+   "id": 143,
+   "type": "math",
+   "text": "mΣR=mR+mg+mp=12+2,5+8=22,5 kg"
+  },
+  {
+   "id": 144,
+   "type": "para",
+   "text": "⟦mΣR=mR+mg+mp=12+2,5+8=22,5 kg⟧"
+  },
+  {
+   "id": 145,
+   "type": "math",
+   "text": "mR"
+  },
+  {
+   "id": 146,
+   "type": "math",
+   "text": "mg"
+  },
+  {
+   "id": 147,
+   "type": "math",
+   "text": "mp"
+  },
+  {
+   "id": 148,
+   "type": "para",
+   "text": "unde: ⟦mR⟧ = 12 kg — masa brațului mobil (fișa individuală); ⟦mg⟧ = 2,5 kg — masa prehensorului (fișa individuală); ⟦mp⟧ = 8 kg — masa piesei (fișa individuală)."
+  },
+  {
+   "id": 149,
+   "type": "para",
+   "text": "Axa Z ridică sania împreună cu tot ce este pe ea. Masa moartă (toată masa mobilă a axei, fără piesă):"
+  },
+  {
+   "id": 150,
+   "type": "math",
+   "text": "mmort=mZ+mR+mg=25+12+2,5=39,5 kg"
+  },
+  {
+   "id": 151,
+   "type": "para",
+   "text": "⟦mmort=mZ+mR+mg=25+12+2,5=39,5 kg⟧"
+  },
+  {
+   "id": 152,
+   "type": "para",
+   "text": "Contragreutatea, cu gradul de echilibrare din fișă:"
+  },
+  {
+   "id": 153,
+   "type": "math",
+   "text": "mcw=α mmort=0⋅39,5=0 kg"
+  },
+  {
+   "id": 154,
+   "type": "para",
+   "text": "⟦mcw=α mmort=0⋅39,5=0 kg⟧"
+  },
+  {
+   "id": 155,
+   "type": "para",
+   "text": "Masa totală pusă în mișcare, cu piesă:"
+  },
+  {
+   "id": 156,
+   "type": "math",
+   "text": "mΣZ=mZ+mR+mg+mp+mcw=25+12+2,5+8+0=47,5 kg"
+  },
+  {
+   "id": 157,
+   "type": "para",
+   "text": "⟦mΣZ=mZ+mR+mg+mp+mcw=25+12+2,5+8+0=47,5 kg⟧"
+  },
+  {
+   "id": 158,
+   "type": "math",
+   "text": "mZ"
+  },
+  {
+   "id": 159,
+   "type": "math",
+   "text": "mR"
+  },
+  {
+   "id": 160,
+   "type": "math",
+   "text": "mg"
+  },
+  {
+   "id": 161,
+   "type": "math",
+   "text": "mp"
+  },
+  {
+   "id": 162,
+   "type": "math",
+   "text": "mcw"
+  },
+  {
+   "id": 163,
+   "type": "math",
+   "text": "mΣZ=mmort"
+  },
+  {
+   "id": 164,
+   "type": "para",
+   "text": "unde: ⟦mZ⟧ = 25 kg — masa saniei verticale, cu corpul axei R și motorul ei (fișa individuală); ⟦mR⟧ = 12 kg și ⟦mg⟧ = 2,5 kg — ca la axa R (fișa individuală); ⟦mp⟧ = 8 kg — masa piesei (fișa individuală); α = 0 — gradul de echilibrare: fără contragreutate (fișa individuală); ⟦mcw⟧ = 0 kg — masa contragreutății (calculată mai sus). În gol, ⟦mΣZ=mmort⟧ = 39,5 kg."
+  },
+  {
+   "id": 165,
+   "type": "para",
+   "text": "Axa θ rotește întreaga structură de deasupra lagărului de bază; „masa” ei este momentul de inerție la ieșire, calculat cu (2.2) din Îndrumar, la brațul extins (cazul cel mai defavorabil). Cu piesă:"
+  },
+  {
+   "id": 166,
+   "type": "math",
+   "text": "Jout=J0+mR rR2+mg+mp Rmax2=1,5+12⋅0,652+2,5+8⋅0,92=15,08 kg·m2"
+  },
+  {
+   "id": 167,
+   "type": "para",
+   "text": "⟦Jout=J0+mR rR2+mg+mp Rmax2=1,5+12⋅0,652+2,5+8⋅0,92=15,08 kg·m2⟧"
+  },
+  {
+   "id": 168,
+   "type": "para",
+   "text": "În gol (fără termenul piesei):"
+  },
+  {
+   "id": 169,
+   "type": "math",
+   "text": "Jout=J0+mR rR2+mg Rmax2=1,5+12⋅0,652+2,5⋅0,92=8,60 kg·m2"
+  },
+  {
+   "id": 170,
+   "type": "para",
+   "text": "⟦Jout=J0+mR rR2+mg Rmax2=1,5+12⋅0,652+2,5⋅0,92=8,60 kg·m2⟧"
+  },
+  {
+   "id": 171,
+   "type": "math",
+   "text": "J0"
+  },
+  {
+   "id": 172,
+   "type": "math",
+   "text": "mR"
+  },
+  {
+   "id": 173,
+   "type": "math",
+   "text": "rR"
+  },
+  {
+   "id": 174,
+   "type": "math",
+   "text": "mg"
+  },
+  {
+   "id": 175,
+   "type": "math",
+   "text": "mp"
+  },
+  {
+   "id": 176,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 177,
+   "type": "math",
+   "text": "mRrR2"
+  },
+  {
+   "id": 178,
+   "type": "math",
+   "text": "mg+mpRmax2"
+  },
+  {
+   "id": 179,
+   "type": "para",
+   "text": "unde: ⟦J0⟧ = 1,5 kg·m² — momentul de inerție al structurii rotitoare fără braț, prehensor și piesă (fișa individuală); ⟦mR⟧ = 12 kg — masa brațului (fișa individuală); ⟦rR⟧ = 0,65 m — raza de girație a brațului față de axa de rotație, la brațul extins (fișa individuală); ⟦mg⟧ = 2,5 kg și ⟦mp⟧ = 8 kg — masele prehensorului și piesei, tratate ca mase punctuale (fișa individuală); ⟦Rmax⟧ = 0,9 m — raza maximă a brațului (fișa individuală). Termenii, separat: brațul ⟦mRrR2⟧ = 5,07 kg·m², prehensorul și piesa ⟦mg+mpRmax2⟧ = 8,505 kg·m² (în gol, prehensorul singur, 2,025 kg·m²)."
+  },
+  {
+   "id": 180,
+   "type": "para",
+   "text": "Două cifre merită reținute de aici. Piesa și prehensorul, deși cântăresc doar 10,5 kg, dau 56 % din inerția axei θ, pentru că stau la raza maximă și inerția crește cu pătratul razei. La axa Z, dimpotrivă, sania, brațul și prehensorul reprezintă 83 % din masa ridicată: „sarcina utilă” de 8 kg este minoritară, structura proprie domină, iar orice kilogram scos din construcția saniei se regăsește direct în cuplul de menținere."
+  },
+  {
+   "id": 181,
+   "type": "para",
+   "text": "2.2. Forțele statice"
+  },
+  {
+   "id": 182,
+   "type": "para",
+   "text": "Axa R (orizontală): singura forță statică este frecarea, cu (2.3) din Îndrumar. În gol:"
+  },
+  {
+   "id": 183,
+   "type": "math",
+   "text": "Ff=μ mΣR g+F0R=0,01⋅14,5⋅9,81+20=21,4 N"
+  },
+  {
+   "id": 184,
+   "type": "para",
+   "text": "⟦Ff=μ mΣR g+F0R=0,01⋅14,5⋅9,81+20=21,4 N⟧"
+  },
+  {
+   "id": 185,
+   "type": "para",
+   "text": "Cu piesă:"
+  },
+  {
+   "id": 186,
+   "type": "math",
+   "text": "Ff=μ mΣR g+F0R=0,01⋅22,5⋅9,81+20=22,2 N"
+  },
+  {
+   "id": 187,
+   "type": "para",
+   "text": "⟦Ff=μ mΣR g+F0R=0,01⋅22,5⋅9,81+20=22,2 N⟧"
+  },
+  {
+   "id": 188,
+   "type": "math",
+   "text": "mΣR"
+  },
+  {
+   "id": 189,
+   "type": "math",
+   "text": "g"
+  },
+  {
+   "id": 190,
+   "type": "math",
+   "text": "F0R"
+  },
+  {
+   "id": 191,
+   "type": "para",
+   "text": "unde: μ = 0,01 — coeficientul de frecare al ghidajelor liniare cu role, cu etanșări (fișa individuală; tabelul A.12); ⟦mΣR⟧ = 14,5 kg în gol, 22,5 kg cu piesă — masa în mișcare a axei R (§2.1); ⟦g⟧ = 9,81 m/s² — accelerația gravitațională (constantă fizică); ⟦F0R⟧ = 20 N — rezistența constantă a etanșărilor și a lanțului portcablu (fișa individuală). Frecarea ghidajelor cu role este de numai 1,4–2,2 N, cam o zecime din rezistența constantă a etanșărilor și a lanțului portcablu; la o axă orizontală de robot forța o dă accelerația, nu frecarea."
+  },
+  {
+   "id": 192,
+   "type": "para",
+   "text": "Axa Z (verticală): greutatea neechilibrată, cu (2.4) din Îndrumar. Cu piesă:"
+  },
+  {
+   "id": 193,
+   "type": "math",
+   "text": "FG=mmort+mp-mcw g=39,5+8-0⋅9,81=466,0 N"
+  },
+  {
+   "id": 194,
+   "type": "para",
+   "text": "⟦FG=mmort+mp-mcw g=39,5+8-0⋅9,81=466,0 N⟧"
+  },
+  {
+   "id": 195,
+   "type": "math",
+   "text": "mp"
+  },
+  {
+   "id": 196,
+   "type": "para",
+   "text": "În gol (⟦mp⟧ = 0):"
+  },
+  {
+   "id": 197,
+   "type": "math",
+   "text": "FG=mmort+mp-mcw g=39,5+0-0⋅9,81=387,5 N"
+  },
+  {
+   "id": 198,
+   "type": "para",
+   "text": "⟦FG=mmort+mp-mcw g=39,5+0-0⋅9,81=387,5 N⟧"
+  },
+  {
+   "id": 199,
+   "type": "math",
+   "text": "mmort"
+  },
+  {
+   "id": 200,
+   "type": "math",
+   "text": "mp"
+  },
+  {
+   "id": 201,
+   "type": "math",
+   "text": "mcw"
+  },
+  {
+   "id": 202,
+   "type": "math",
+   "text": "g"
+  },
+  {
+   "id": 203,
+   "type": "math",
+   "text": "Ff=F0Z"
+  },
+  {
+   "id": 204,
+   "type": "para",
+   "text": "unde: ⟦mmort⟧ = 39,5 kg — masa moartă a axei Z (§2.1); ⟦mp⟧ = 8 kg — masa piesei (fișa individuală); ⟦mcw⟧ = 0 kg — contragreutatea, absentă la α = 0 (§2.1); ⟦g⟧ = 9,81 m/s² (constantă fizică). Frecarea axei verticale este rezistența constantă dată direct în fișă, ⟦Ff=F0Z⟧ = 40 N, pentru că sarcina normală pe ghidajele verticale nu este greutatea, ci reacțiunile din momentul de răsturnare. Forțele tehnologice sunt nule: robotul doar manipulează."
+  },
+  {
+   "id": 205,
+   "type": "math",
+   "text": "Mf0"
+  },
+  {
+   "id": 206,
+   "type": "para",
+   "text": "Axa θ: cuplul static este frecarea în lagărul bazei și în etanșări, ⟦Mf0⟧ = 8 N·m (fișa individuală); greutatea nu dă cuplu în jurul axei verticale."
+  },
+  {
+   "id": 207,
+   "type": "para",
+   "text": "2.3. Forțele dinamice și forțele pe fazele ciclului"
+  },
+  {
+   "id": 208,
+   "type": "math",
+   "text": "Fdin=mΣ a"
+  },
+  {
+   "id": 209,
+   "type": "para",
+   "text": "Forța dinamică este masa în mișcare înmulțită cu accelerația din §1.4, ⟦Fdin=mΣ a⟧, calculată cu piesă și fără piesă. Axa Z, cu piesă și în gol:"
+  },
+  {
+   "id": 210,
+   "type": "math",
+   "text": "Fdin=mΣZ a=47,5⋅2,81=133,6 N"
+  },
+  {
+   "id": 211,
+   "type": "para",
+   "text": "⟦Fdin=mΣZ a=47,5⋅2,81=133,6 N⟧"
+  },
+  {
+   "id": 212,
+   "type": "math",
+   "text": "Fdin=mΣZ a=39,5⋅2,81=111,1 N"
+  },
+  {
+   "id": 213,
+   "type": "para",
+   "text": "⟦Fdin=mΣZ a=39,5⋅2,81=111,1 N⟧"
+  },
+  {
+   "id": 214,
+   "type": "para",
+   "text": "Axa R, cu piesă și în gol:"
+  },
+  {
+   "id": 215,
+   "type": "math",
+   "text": "Fdin=mΣR a=22,5⋅2,25=50,6 N"
+  },
+  {
+   "id": 216,
+   "type": "para",
+   "text": "⟦Fdin=mΣR a=22,5⋅2,25=50,6 N⟧"
+  },
+  {
+   "id": 217,
+   "type": "math",
+   "text": "Fdin=mΣR a=14,5⋅2,25=32,6 N"
+  },
+  {
+   "id": 218,
+   "type": "para",
+   "text": "⟦Fdin=mΣR a=14,5⋅2,25=32,6 N⟧"
+  },
+  {
+   "id": 219,
+   "type": "math",
+   "text": "mΣZ"
+  },
+  {
+   "id": 220,
+   "type": "math",
+   "text": "mΣR"
+  },
+  {
+   "id": 221,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 222,
+   "type": "para",
+   "text": "unde: ⟦mΣZ⟧ = 47,5 kg cu piesă, 39,5 kg în gol — masa în mișcare a axei Z (§2.1); ⟦mΣR⟧ = 22,5 kg cu piesă, 14,5 kg în gol — masa în mișcare a axei R (§2.1); ⟦a⟧ = 2,81 m/s² pe axa Z, 2,25 m/s² pe axa R — accelerația profilului (§1.4, tabelul 1.2)."
+  },
+  {
+   "id": 223,
+   "type": "math",
+   "text": "F=s FG+Ff±Fdin"
+  },
+  {
+   "id": 224,
+   "type": "math",
+   "text": "s"
+  },
+  {
+   "id": 225,
+   "type": "para",
+   "text": "Forța pe care o dezvoltă motorul în sensul mișcării în fiecare fază se scrie cu (2.5) din Îndrumar, ⟦F=s FG+Ff±Fdin⟧, cu ⟦s⟧ = +1 la urcare, −1 la coborâre, 0 la axa orizontală. Faza de vârf a axei Z — accelerarea la ridicarea cu piesă:"
+  },
+  {
+   "id": 226,
+   "type": "math",
+   "text": "F=s FG+Ff+Fdin=+1⋅466,0+40+133,6=639,6 N"
+  },
+  {
+   "id": 227,
+   "type": "para",
+   "text": "⟦F=s FG+Ff+Fdin=+1⋅466,0+40+133,6=639,6 N⟧"
+  },
+  {
+   "id": 228,
+   "type": "para",
+   "text": "Faza cea mai încărcată în regim de generator — frânarea la coborârea cu piesă:"
+  },
+  {
+   "id": 229,
+   "type": "math",
+   "text": "F=s FG+Ff-Fdin=-1⋅466,0+40-133,6=-559,6 N"
+  },
+  {
+   "id": 230,
+   "type": "para",
+   "text": "⟦F=s FG+Ff-Fdin=-1⋅466,0+40-133,6=-559,6 N⟧"
+  },
+  {
+   "id": 231,
+   "type": "math",
+   "text": "s"
+  },
+  {
+   "id": 232,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 233,
+   "type": "math",
+   "text": "Ff"
+  },
+  {
+   "id": 234,
+   "type": "math",
+   "text": "Fdin"
+  },
+  {
+   "id": 235,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 236,
+   "type": "math",
+   "text": "Fdin"
+  },
+  {
+   "id": 237,
+   "type": "para",
+   "text": "unde: ⟦s⟧ = +1 la ridicare, −1 la coborâre — semnul greutății față de sensul mișcării (relația (2.5) din Îndrumar); ⟦FG⟧ = 466,0 N — greutatea neechilibrată cu piesă (§2.2); ⟦Ff⟧ = 40 N — rezistența constantă a axei Z, care se opune în orice sens (§2.2); ⟦Fdin⟧ = 133,6 N — forța dinamică cu piesă, cu plus la accelerare și cu minus la frânare (calculată mai sus). Celelalte zece faze ale axei Z se calculează identic, cu ⟦FG⟧ = 387,5 N și ⟦Fdin⟧ = 111,1 N în gol; rezultatele sunt în tabelul 2.1. Forțele negative înseamnă regim de frânare (generator)."
+  },
+  {
+   "id": 238,
+   "type": "para",
+   "text": "Axa R, faza de vârf — accelerarea deplasării cu piesă:"
+  },
+  {
+   "id": 239,
+   "type": "math",
+   "text": "F=s FG+Ff+Fdin=0+22,2+50,6=72,8 N"
+  },
+  {
+   "id": 240,
+   "type": "para",
+   "text": "⟦F=s FG+Ff+Fdin=0+22,2+50,6=72,8 N⟧"
+  },
+  {
+   "id": 241,
+   "type": "math",
+   "text": "s"
+  },
+  {
+   "id": 242,
+   "type": "math",
+   "text": "Ff"
+  },
+  {
+   "id": 243,
+   "type": "math",
+   "text": "Fdin"
+  },
+  {
+   "id": 244,
+   "type": "math",
+   "text": "Ff"
+  },
+  {
+   "id": 245,
+   "type": "math",
+   "text": "Fdin"
+  },
+  {
+   "id": 246,
+   "type": "para",
+   "text": "unde: ⟦s⟧ = 0 — axă orizontală, greutatea nu lucrează în sensul mișcării; ⟦Ff⟧ = 22,2 N — frecarea cu piesă (§2.2); ⟦Fdin⟧ = 50,6 N — forța dinamică cu piesă (calculată mai sus). Celelalte cinci faze, cu ⟦Ff⟧ = 21,4 N și ⟦Fdin⟧ = 32,6 N în gol, sunt în tabelul 2.2."
+  },
+  {
+   "id": 247,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 248,
+   "type": "para",
+   "text": "Tabelul 2.1. Forțele pe fazele ciclului, axa Z (fiecare porțiune durează 0,267 s). ⟦Fmax⟧ = 639,6 N"
+  },
+  {
+   "id": 249,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦sFG⟧ [N]",
+     "⟦Ff⟧ [N]",
+     "⟦±Fdin⟧ [N]",
+     "⟦F⟧ [N]"
+    ],
+    [
+     "coborâre gol",
+     "accelerare",
+     "−387,5",
+     "40",
+     "+111,1",
+     "−236,4"
+    ],
+    [
+     "",
+     "mers uniform",
+     "−387,5",
+     "40",
+     "0",
+     "−347,5"
+    ],
+    [
+     "",
+     "frânare",
+     "−387,5",
+     "40",
+     "−111,1",
+     "−458,6"
+    ],
+    [
+     "ridicare cu piesă",
+     "accelerare",
+     "+466,0",
+     "40",
+     "+133,6",
+     "+639,6"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+466,0",
+     "40",
+     "0",
+     "+506,0"
+    ],
+    [
+     "",
+     "frânare",
+     "+466,0",
+     "40",
+     "−133,6",
+     "+372,4"
+    ],
+    [
+     "coborâre cu piesă",
+     "accelerare",
+     "−466,0",
+     "40",
+     "+133,6",
+     "−292,4"
+    ],
+    [
+     "",
+     "mers uniform",
+     "−466,0",
+     "40",
+     "0",
+     "−426,0"
+    ],
+    [
+     "",
+     "frânare",
+     "−466,0",
+     "40",
+     "−133,6",
+     "−559,6"
+    ],
+    [
+     "ridicare gol",
+     "accelerare",
+     "+387,5",
+     "40",
+     "+111,1",
+     "+538,6"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+387,5",
+     "40",
+     "0",
+     "+427,5"
+    ],
+    [
+     "",
+     "frânare",
+     "+387,5",
+     "40",
+     "−111,1",
+     "+316,4"
+    ]
+   ]
+  },
+  {
+   "id": 250,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 251,
+   "type": "para",
+   "text": "Tabelul 2.2. Forțele pe fazele ciclului, axa R (fiecare porțiune durează 0,333 s). ⟦Fmax⟧ = 72,8 N"
+  },
+  {
+   "id": 252,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦Ff⟧ [N]",
+     "⟦±Fdin⟧ [N]",
+     "⟦F⟧ [N]"
+    ],
+    [
+     "deplasare cu piesă",
+     "accelerare",
+     "22,2",
+     "+50,6",
+     "+72,8"
+    ],
+    [
+     "",
+     "mers uniform",
+     "22,2",
+     "0",
+     "+22,2"
+    ],
+    [
+     "",
+     "frânare",
+     "22,2",
+     "−50,6",
+     "−28,4"
+    ],
+    [
+     "întoarcere gol",
+     "accelerare",
+     "21,4",
+     "+32,6",
+     "+54,0"
+    ],
+    [
+     "",
+     "mers uniform",
+     "21,4",
+     "0",
+     "+21,4"
+    ],
+    [
+     "",
+     "frânare",
+     "21,4",
+     "−32,6",
+     "−11,2"
+    ]
+   ]
+  },
+  {
+   "id": 253,
+   "type": "para",
+   "text": "Axa θ: cuplurile la ieșirea reductorului (la coloană) se scriu cu (2.6) din Îndrumar. Cuplul dinamic, cu piesă (rotirea spre B) și în gol (întoarcerea):"
+  },
+  {
+   "id": 254,
+   "type": "math",
+   "text": "Mdin=Jout ε=15,08⋅4,19=63,1 N·m"
+  },
+  {
+   "id": 255,
+   "type": "para",
+   "text": "⟦Mdin=Jout ε=15,08⋅4,19=63,1 N·m⟧"
+  },
+  {
+   "id": 256,
+   "type": "math",
+   "text": "Mdin=Jout ε=8,60⋅4,19=36,0 N·m"
+  },
+  {
+   "id": 257,
+   "type": "para",
+   "text": "⟦Mdin=Jout ε=8,60⋅4,19=36,0 N·m⟧"
+  },
+  {
+   "id": 258,
+   "type": "para",
+   "text": "Cuplul la ieșire în faza de vârf — accelerarea rotirii cu piesă:"
+  },
+  {
+   "id": 259,
+   "type": "math",
+   "text": "Mout=Mf0+Jout ε=8+15,08⋅4,19=71,1 N·m"
+  },
+  {
+   "id": 260,
+   "type": "para",
+   "text": "⟦Mout=Mf0+Jout ε=8+15,08⋅4,19=71,1 N·m⟧"
+  },
+  {
+   "id": 261,
+   "type": "math",
+   "text": "Mf0"
+  },
+  {
+   "id": 262,
+   "type": "math",
+   "text": "Jout"
+  },
+  {
+   "id": 263,
+   "type": "para",
+   "text": "unde: ⟦Mf0⟧ = 8 N·m — cuplul de frecare al bazei, care se opune în orice sens (fișa individuală); ⟦Jout⟧ = 15,08 kg·m² cu piesă, 8,60 kg·m² în gol — momentul de inerție la ieșirea axei θ, la brațul extins (§2.1); ε = 4,19 rad/s² — accelerația unghiulară a coloanei (§1.4), cu plus la accelerare, zero la mers uniform, minus la frânare. Celelalte cinci faze se calculează identic; rezultatele sunt în tabelul 2.3."
+  },
+  {
+   "id": 264,
+   "type": "math",
+   "text": "Mout,max"
+  },
+  {
+   "id": 265,
+   "type": "para",
+   "text": "Tabelul 2.3. Cuplurile la ieșirea axei θ (fiecare porțiune durează 0,5 s). ⟦Mout,max⟧ = 71,1 N·m"
+  },
+  {
+   "id": 266,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦Mf0⟧ [N·m]",
+     "⟦±Joutε⟧ [N·m]",
+     "⟦Mout⟧ [N·m]"
+    ],
+    [
+     "rotire cu piesă",
+     "accelerare",
+     "8",
+     "+63,1",
+     "+71,1"
+    ],
+    [
+     "",
+     "mers uniform",
+     "8",
+     "0",
+     "+8,0"
+    ],
+    [
+     "",
+     "frânare",
+     "8",
+     "−63,1",
+     "−55,1"
+    ],
+    [
+     "rotire înapoi gol",
+     "accelerare",
+     "8",
+     "+36,0",
+     "+44,0"
+    ],
+    [
+     "",
+     "mers uniform",
+     "8",
+     "0",
+     "+8,0"
+    ],
+    [
+     "",
+     "frânare",
+     "8",
+     "−36,0",
+     "−28,0"
+    ]
+   ]
+  },
+  {
+   "id": 267,
+   "type": "para",
+   "text": "2.4. Alegerea și verificarea transmisiilor"
+  },
+  {
+   "id": 268,
+   "type": "para",
+   "text": "2.4.1. Axa Z — șurub cu bile"
+  },
+  {
+   "id": 269,
+   "type": "para",
+   "text": "Pasul. Turația admisă a șurubului este limitată de turația nominală a familiei de servomotoare, cu rezerva de 5 % pentru regulatorul de poziție:"
+  },
+  {
+   "id": 270,
+   "type": "math",
+   "text": "0,95 nN=0,95⋅3000=2850 rot/min"
+  },
+  {
+   "id": 271,
+   "type": "para",
+   "text": "⟦0,95 nN=0,95⋅3000=2850 rot/min⟧"
+  },
+  {
+   "id": 272,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 273,
+   "type": "math",
+   "text": "ns=60 vmax/P"
+  },
+  {
+   "id": 274,
+   "type": "para",
+   "text": "unde: ⟦nN⟧ = 3000 rot/min — turația nominală a servomotoarelor seriei SM (tabelul A.1). Turația șurubului la viteza maximă, ⟦ns=60 vmax/P⟧ (Îndrumar, pasul 2.5), pentru primii doi pași din catalog:"
+  },
+  {
+   "id": 275,
+   "type": "math",
+   "text": "ns=60 vmaxP=60⋅0,750,010=4500 rot/min"
+  },
+  {
+   "id": 276,
+   "type": "para",
+   "text": "⟦ns=60 vmaxP=60⋅0,750,010=4500 rot/min⟧"
+  },
+  {
+   "id": 277,
+   "type": "math",
+   "text": "ns=60 vmaxP=60⋅0,750,016=2812 rot/min"
+  },
+  {
+   "id": 278,
+   "type": "para",
+   "text": "⟦ns=60 vmaxP=60⋅0,750,016=2812 rot/min⟧"
+  },
+  {
+   "id": 279,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 280,
+   "type": "math",
+   "text": "P"
+  },
+  {
+   "id": 281,
+   "type": "para",
+   "text": "unde: ⟦vmax⟧ = 0,75 m/s — viteza maximă a axei Z (§1.4); ⟦P⟧ = 0,010 m, respectiv 0,016 m — pasul șurubului, în metri (tabelul A.6). Pasul de 10 mm cere 4500 rot/min, peste limita de 2850 ✗; pasul de 16 mm dă 2812 rot/min ✓. Alegem deci pasul de 16 mm, cel mai mic care ține motorul sub turația nominală (Îndrumar, pasul 2.5). Raza de raportare, cu (2.7):"
+  },
+  {
+   "id": 282,
+   "type": "math",
+   "text": "rred=P2π=0,0162π=2,546⋅10-3 m"
+  },
+  {
+   "id": 283,
+   "type": "para",
+   "text": "⟦rred=P2π=0,0162π=2,546⋅10-3 m⟧"
+  },
+  {
+   "id": 284,
+   "type": "math",
+   "text": "P"
+  },
+  {
+   "id": 285,
+   "type": "para",
+   "text": "unde: ⟦P⟧ = 0,016 m — pasul șurubului ales (tabelul A.6). Lungimea șurubului și distanța dintre lagăre, cu regula din pasul 2.5 al Îndrumarului (cursa plus piulița, cursele de siguranță și lagărele):"
+  },
+  {
+   "id": 286,
+   "type": "math",
+   "text": "L=S+0,15=0,4+0,15=0,55 m"
+  },
+  {
+   "id": 287,
+   "type": "para",
+   "text": "⟦L=S+0,15=0,4+0,15=0,55 m⟧"
+  },
+  {
+   "id": 288,
+   "type": "math",
+   "text": "Lc=S+0,10=0,4+0,10=0,5 m"
+  },
+  {
+   "id": 289,
+   "type": "para",
+   "text": "⟦Lc=S+0,10=0,4+0,10=0,5 m⟧"
+  },
+  {
+   "id": 290,
+   "type": "math",
+   "text": "S=hZ"
+  },
+  {
+   "id": 291,
+   "type": "math",
+   "text": "d0"
+  },
+  {
+   "id": 292,
+   "type": "math",
+   "text": "dr"
+  },
+  {
+   "id": 293,
+   "type": "math",
+   "text": "Ca"
+  },
+  {
+   "id": 294,
+   "type": "math",
+   "text": "C0a"
+  },
+  {
+   "id": 295,
+   "type": "math",
+   "text": "J'"
+  },
+  {
+   "id": 296,
+   "type": "para",
+   "text": "unde: ⟦S=hZ⟧ = 0,4 m — cursa axei Z (fișa individuală); 0,15 m și 0,10 m — adaosurile pentru piuliță, cursele de siguranță și lagăre (Îndrumar, pasul 2.5). Rezemarea: încastrat–rezemat (lagăr fix la motor, lagăr liber la capătul opus). Șurubul ȘB 16×16 (tabelul A.6): ⟦d0⟧ = 16 mm, ⟦dr⟧ = 12,5 mm, ⟦Ca⟧ = 6400 N, ⟦C0a⟧ = 10 800 N, ⟦J'⟧ = 0,5·10⁻⁴ kg·m²/m, η = 0,93."
+  },
+  {
+   "id": 297,
+   "type": "math",
+   "text": "d0n"
+  },
+  {
+   "id": 298,
+   "type": "para",
+   "text": "Verificările (Îndrumar, pasul 2.5, cu (2.8)–(2.10)). Valoarea ⟦d0n⟧:"
+  },
+  {
+   "id": 299,
+   "type": "math",
+   "text": "d0 ns=16⋅2812=45 000 mm·rot/min"
+  },
+  {
+   "id": 300,
+   "type": "para",
+   "text": "⟦d0 ns=16⋅2812=45 000 mm·rot/min⟧"
+  },
+  {
+   "id": 301,
+   "type": "math",
+   "text": "d0"
+  },
+  {
+   "id": 302,
+   "type": "math",
+   "text": "ns"
+  },
+  {
+   "id": 303,
+   "type": "para",
+   "text": "unde: ⟦d0⟧ = 16 mm — diametrul nominal (tabelul A.6); ⟦ns⟧ = 2812 rot/min — turația șurubului (calculată mai sus); limita este 70 000 ✓. Turația critică, cu (2.8):"
+  },
+  {
+   "id": 304,
+   "type": "math",
+   "text": "ncr=fn drLc2⋅107=18,9⋅12,55002⋅107=9450 rot/min"
+  },
+  {
+   "id": 305,
+   "type": "para",
+   "text": "⟦ncr=fn drLc2⋅107=18,9⋅12,55002⋅107=9450 rot/min⟧"
+  },
+  {
+   "id": 306,
+   "type": "math",
+   "text": "fn"
+  },
+  {
+   "id": 307,
+   "type": "math",
+   "text": "dr"
+  },
+  {
+   "id": 308,
+   "type": "math",
+   "text": "Lc"
+  },
+  {
+   "id": 309,
+   "type": "para",
+   "text": "unde: ⟦fn⟧ = 18,9 — coeficientul de rezemare pentru încastrat–rezemat (tabelul A.7); ⟦dr⟧ = 12,5 mm — diametrul la fundul filetului (tabelul A.6); ⟦Lc⟧ = 500 mm — distanța dintre lagăre, în milimetri (calculată mai sus). Turația admisă:"
+  },
+  {
+   "id": 310,
+   "type": "math",
+   "text": "0,8 ncr=0,8⋅9450=7560 rot/min"
+  },
+  {
+   "id": 311,
+   "type": "para",
+   "text": "⟦0,8 ncr=0,8⋅9450=7560 rot/min⟧"
+  },
+  {
+   "id": 312,
+   "type": "math",
+   "text": "ncr"
+  },
+  {
+   "id": 313,
+   "type": "math",
+   "text": "ns"
+  },
+  {
+   "id": 314,
+   "type": "para",
+   "text": "unde: 0,8 — coeficientul de siguranță față de rezonanța de încovoiere (Îndrumar, pasul 2.5); ⟦ncr⟧ = 9450 rot/min (calculată mai sus); condiția ⟦ns⟧ = 2812 ≤ 7560 rot/min ✓. Flambajul:"
+  },
+  {
+   "id": 315,
+   "type": "math",
+   "text": "Fk=fk dr4Lc2⋅104=20,4⋅12,545002⋅104=19 920 N"
+  },
+  {
+   "id": 316,
+   "type": "para",
+   "text": "⟦Fk=fk dr4Lc2⋅104=20,4⋅12,545002⋅104=19 920 N⟧"
+  },
+  {
+   "id": 317,
+   "type": "math",
+   "text": "fk"
+  },
+  {
+   "id": 318,
+   "type": "math",
+   "text": "dr"
+  },
+  {
+   "id": 319,
+   "type": "math",
+   "text": "Lc"
+  },
+  {
+   "id": 320,
+   "type": "para",
+   "text": "unde: ⟦fk⟧ = 20,4 — coeficientul de flambaj pentru încastrat–rezemat (tabelul A.7); ⟦dr⟧ = 12,5 mm și ⟦Lc⟧ = 500 mm — ca mai sus. Forța admisă la flambaj:"
+  },
+  {
+   "id": 321,
+   "type": "math",
+   "text": "0,5 Fk=0,5⋅19 920=9960 N"
+  },
+  {
+   "id": 322,
+   "type": "para",
+   "text": "⟦0,5 Fk=0,5⋅19 920=9960 N⟧"
+  },
+  {
+   "id": 323,
+   "type": "math",
+   "text": "Fk"
+  },
+  {
+   "id": 324,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 325,
+   "type": "para",
+   "text": "unde: 0,5 — coeficientul de siguranță la flambaj (Îndrumar, pasul 2.5); ⟦Fk⟧ = 19 920 N (calculată mai sus); condiția ⟦Fmax⟧ = 639,6 N (tabelul 2.1) ≤ 9960 N ✓ (șurubul vertical cu motorul sus lucrează de fapt întins, dar verificarea se face oricum). Sarcina statică admisă:"
+  },
+  {
+   "id": 326,
+   "type": "math",
+   "text": "C0a2=10 8002=5400 N"
+  },
+  {
+   "id": 327,
+   "type": "para",
+   "text": "⟦C0a2=10 8002=5400 N⟧"
+  },
+  {
+   "id": 328,
+   "type": "math",
+   "text": "C0a"
+  },
+  {
+   "id": 329,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 330,
+   "type": "para",
+   "text": "unde: ⟦C0a⟧ = 10 800 N — capacitatea de încărcare statică (tabelul A.6); 2 — coeficientul de siguranță static (Îndrumar, pasul 2.5); condiția ⟦Fmax⟧ = 639,6 N ≤ 5400 N ✓."
+  },
+  {
+   "id": 331,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 332,
+   "type": "para",
+   "text": "Durabilitatea, cu (2.10) și (2.9). Turația medie pe ciclu, cu cele 12 porțiuni ale celor patru mișcări și cu staționările incluse în ⟦Tc⟧:"
+  },
+  {
+   "id": 333,
+   "type": "math",
+   "text": "nm=∑ni tiTc=4⋅1406+2812+1406⋅0,26677,2=833 rot/min"
+  },
+  {
+   "id": 334,
+   "type": "para",
+   "text": "⟦nm=∑ni tiTc=4⋅1406+2812+1406⋅0,26677,2=833 rot/min⟧"
+  },
+  {
+   "id": 335,
+   "type": "math",
+   "text": "ni"
+  },
+  {
+   "id": 336,
+   "type": "math",
+   "text": "ns"
+  },
+  {
+   "id": 337,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 338,
+   "type": "math",
+   "text": "tZ/3"
+  },
+  {
+   "id": 339,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 340,
+   "type": "para",
+   "text": "unde: ⟦ni⟧ = 1406 rot/min pe porțiunile de accelerare și de frânare (jumătate din ⟦ns⟧ = 2812 rot/min, viteza medie a rampei) și 2812 rot/min la mersul uniform; ⟦ti⟧ = 0,2667 s — durata fiecărei porțiuni, ⟦tZ/3⟧ (§1.4); factorul 4 — cele patru mișcări ale axei Z pe ciclu (§1.2); ⟦Tc⟧ = 7,2 s — timpul ciclului, cu cele 4 s de staționare (§1.2). Sarcina medie cubică, cu forțele din tabelul 2.1 (în ordinea rândurilor) și turațiile de mai sus:"
+  },
+  {
+   "id": 341,
+   "type": "math",
+   "text": "Fm=∑Fi3 ni ti∑ni ti1/3"
+  },
+  {
+   "id": 342,
+   "type": "para",
+   "text": "⟦Fm=∑Fi3 ni ti∑ni ti1/3⟧"
+  },
+  {
+   "id": 343,
+   "type": "math",
+   "text": "Fm=236,43⋅1406+347,53⋅2812+458,63⋅1406+639,63⋅1406+506,03⋅2812+372,43⋅1406+292,43⋅1406+426,03⋅2812+559,63⋅1406+538,63⋅1406+427,53⋅2812+316,43⋅1406⋅0,26674⋅1406+2812+1406⋅0,26671/3=451 N"
+  },
+  {
+   "id": 344,
+   "type": "para",
+   "text": "⟦Fm=236,43⋅1406+347,53⋅2812+458,63⋅1406+639,63⋅1406+506,03⋅2812+372,43⋅1406+292,43⋅1406+426,03⋅2812+559,63⋅1406+538,63⋅1406+427,53⋅2812+316,43⋅1406⋅0,26674⋅1406+2812+1406⋅0,26671/3=451 N⟧"
+  },
+  {
+   "id": 345,
+   "type": "math",
+   "text": "Fi"
+  },
+  {
+   "id": 346,
+   "type": "math",
+   "text": "ni"
+  },
+  {
+   "id": 347,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 348,
+   "type": "math",
+   "text": "nm"
+  },
+  {
+   "id": 349,
+   "type": "para",
+   "text": "unde: ⟦Fi⟧ — forța din fiecare porțiune, în valoare absolută (tabelul 2.1); ⟦ni⟧ și ⟦ti⟧ — turația medie și durata porțiunii (ca la ⟦nm⟧). Durabilitatea în rotații și în ore, cu (2.9):"
+  },
+  {
+   "id": 350,
+   "type": "math",
+   "text": "L10=CaFm3⋅106=64004513⋅106=2,86⋅109 rotații"
+  },
+  {
+   "id": 351,
+   "type": "para",
+   "text": "⟦L10=CaFm3⋅106=64004513⋅106=2,86⋅109 rotații⟧"
+  },
+  {
+   "id": 352,
+   "type": "math",
+   "text": "L10h=L1060 nm=2,86⋅10960⋅833=57 300 h"
+  },
+  {
+   "id": 353,
+   "type": "para",
+   "text": "⟦L10h=L1060 nm=2,86⋅10960⋅833=57 300 h⟧"
+  },
+  {
+   "id": 354,
+   "type": "math",
+   "text": "Ca"
+  },
+  {
+   "id": 355,
+   "type": "math",
+   "text": "Fm"
+  },
+  {
+   "id": 356,
+   "type": "math",
+   "text": "nm"
+  },
+  {
+   "id": 357,
+   "type": "math",
+   "text": "L10h"
+  },
+  {
+   "id": 358,
+   "type": "math",
+   "text": "Lh"
+  },
+  {
+   "id": 359,
+   "type": "para",
+   "text": "unde: ⟦Ca⟧ = 6400 N — capacitatea de încărcare dinamică (tabelul A.6); ⟦Fm⟧ = 451 N — sarcina medie cubică (calculată mai sus); ⟦nm⟧ = 833 rot/min — turația medie pe ciclu (calculată mai sus). Condiția: ⟦L10h⟧ = 57 300 h ≥ ⟦Lh⟧ = 20 000 h (fișa individuală) ✓. Tabelul 2.4 rezumă cele cinci verificări."
+  },
+  {
+   "id": 360,
+   "type": "para",
+   "text": "Tabelul 2.4. Verificarea șurubului axei Z"
+  },
+  {
+   "id": 361,
+   "type": "table",
+   "rows": [
+    [
+     "Verificarea",
+     "Calcul",
+     "Limita",
+     "Verdict"
+    ],
+    [
+     "⟦d0n⟧",
+     "16 · 2812 = 45 000",
+     "≤ 70 000",
+     "✓"
+    ],
+    [
+     "turația critică (2.8)",
+     "⟦ncr=18,9⋅12,5/5002⋅107⟧ = 9450 rot/min; 0,8·⟦ncr⟧ = 7560",
+     "≥ 2812",
+     "✓"
+    ],
+    [
+     "flambaj",
+     "⟦Fk=20,4⋅12,54/5002⋅104⟧ = 19 920 N; 0,5·⟦Fk⟧ = 9960 N",
+     "≥ 640 N",
+     "✓"
+    ],
+    [
+     "sarcina statică",
+     "⟦C0a/2⟧ = 5400 N",
+     "≥ 640 N",
+     "✓"
+    ],
+    [
+     "durabilitate (2.9, 2.10)",
+     "⟦Fm⟧ = 451 N, ⟦nm⟧ = 833 rot/min; ⟦L10=6400/4513⋅106⟧ = 2,86·10⁹ rot; ⟦L10h⟧ = 2,86·10⁹/(60·833) = 57 300 h",
+     "≥ 20 000 h",
+     "✓"
+    ]
+   ]
+  },
+  {
+   "id": 362,
+   "type": "para",
+   "text": "La o axă scurtă și ușoară toate verificările trec cu rezervă mare: șurubul de 16 mm este ales de pas (turație), nu de rezistență."
+  },
+  {
+   "id": 363,
+   "type": "para",
+   "text": "Inerțiile care se vor reduce la arborele motorului (§2.5). Șurubul, ca cilindru plin de oțel:"
+  },
+  {
+   "id": 364,
+   "type": "math",
+   "text": "Js=J' L=0,5⋅10-4⋅0,55=0,275⋅10-4 kg·m2"
+  },
+  {
+   "id": 365,
+   "type": "para",
+   "text": "⟦Js=J' L=0,5⋅10-4⋅0,55=0,275⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 366,
+   "type": "math",
+   "text": "J'"
+  },
+  {
+   "id": 367,
+   "type": "math",
+   "text": "L"
+  },
+  {
+   "id": 368,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 369,
+   "type": "para",
+   "text": "unde: ⟦J'⟧ = 0,5·10⁻⁴ kg·m²/m — momentul de inerție pe metru de lungime al șurubului de 16 mm (tabelul A.6); ⟦L⟧ = 0,55 m — lungimea șurubului (calculată mai sus). Cupla elastică cu burduf: ⟦Jc⟧ = 0,2·10⁻⁴ kg·m² (Îndrumar, §2.6.1, pentru capete de arbore până la 20 mm). Masa în translație redusă la arborele șurubului, cu piesă și în gol:"
+  },
+  {
+   "id": 370,
+   "type": "math",
+   "text": "mΣZ rred2=47,5⋅2,546⋅10-32=3,08⋅10-4 kg·m2"
+  },
+  {
+   "id": 371,
+   "type": "para",
+   "text": "⟦mΣZ rred2=47,5⋅2,546⋅10-32=3,08⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 372,
+   "type": "math",
+   "text": "mΣZ rred2=39,5⋅2,546⋅10-32=2,56⋅10-4 kg·m2"
+  },
+  {
+   "id": 373,
+   "type": "para",
+   "text": "⟦mΣZ rred2=39,5⋅2,546⋅10-32=2,56⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 374,
+   "type": "math",
+   "text": "mΣZ"
+  },
+  {
+   "id": 375,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 376,
+   "type": "para",
+   "text": "unde: ⟦mΣZ⟧ = 47,5 kg cu piesă, 39,5 kg în gol — masa în mișcare a axei Z (§2.1); ⟦rred⟧ = 2,546·10⁻³ m — raza de raportare a șurubului (calculată mai sus)."
+  },
+  {
+   "id": 377,
+   "type": "para",
+   "text": "2.4.2. Axa R — șurub cu bile"
+  },
+  {
+   "id": 378,
+   "type": "math",
+   "text": "ns"
+  },
+  {
+   "id": 379,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 380,
+   "type": "para",
+   "text": "Axa R are aceeași viteză maximă (0,75 m/s, §1.4), deci același pas de 16 mm, aceeași turație ⟦ns⟧ = 2812 rot/min și aceeași rază de raportare ⟦rred⟧ = 2,546·10⁻³ m ca axa Z (§2.4.1). Lungimile:"
+  },
+  {
+   "id": 381,
+   "type": "math",
+   "text": "L=S+0,15=0,5+0,15=0,65 m"
+  },
+  {
+   "id": 382,
+   "type": "para",
+   "text": "⟦L=S+0,15=0,5+0,15=0,65 m⟧"
+  },
+  {
+   "id": 383,
+   "type": "math",
+   "text": "Lc=S+0,10=0,5+0,10=0,6 m"
+  },
+  {
+   "id": 384,
+   "type": "para",
+   "text": "⟦Lc=S+0,10=0,5+0,10=0,6 m⟧"
+  },
+  {
+   "id": 385,
+   "type": "math",
+   "text": "S=SR"
+  },
+  {
+   "id": 386,
+   "type": "math",
+   "text": "Lc"
+  },
+  {
+   "id": 387,
+   "type": "math",
+   "text": "d0ns"
+  },
+  {
+   "id": 388,
+   "type": "para",
+   "text": "unde: ⟦S=SR⟧ = 0,5 m — cursa axei R (fișa individuală). Verificările ȘB 16×16, cu aceleași relații ca la axa Z, dar cu ⟦Lc⟧ = 600 mm și cu forțele din tabelul 2.2: ⟦d0ns⟧ = 16 · 2812 = 45 000 ≤ 70 000 ✓;"
+  },
+  {
+   "id": 389,
+   "type": "math",
+   "text": "ncr=fn drLc2⋅107=18,9⋅12,56002⋅107=6562 rot/min"
+  },
+  {
+   "id": 390,
+   "type": "para",
+   "text": "⟦ncr=fn drLc2⋅107=18,9⋅12,56002⋅107=6562 rot/min⟧"
+  },
+  {
+   "id": 391,
+   "type": "math",
+   "text": "Fk=fk dr4Lc2⋅104=20,4⋅12,546002⋅104=13 830 N"
+  },
+  {
+   "id": 392,
+   "type": "para",
+   "text": "⟦Fk=fk dr4Lc2⋅104=20,4⋅12,546002⋅104=13 830 N⟧"
+  },
+  {
+   "id": 393,
+   "type": "math",
+   "text": "nm=∑ni tiTc=2⋅1406+2812+1406⋅0,33337,2=521 rot/min"
+  },
+  {
+   "id": 394,
+   "type": "para",
+   "text": "⟦nm=∑ni tiTc=2⋅1406+2812+1406⋅0,33337,2=521 rot/min⟧"
+  },
+  {
+   "id": 395,
+   "type": "math",
+   "text": "Fm=∑Fi3 ni ti∑ni ti1/3"
+  },
+  {
+   "id": 396,
+   "type": "para",
+   "text": "⟦Fm=∑Fi3 ni ti∑ni ti1/3⟧"
+  },
+  {
+   "id": 397,
+   "type": "math",
+   "text": "Fm=72,83⋅1406+22,23⋅2812+28,43⋅1406+54,03⋅1406+21,43⋅2812+11,23⋅1406⋅0,33332⋅1406+2812+1406⋅0,33331/3=42,4 N"
+  },
+  {
+   "id": 398,
+   "type": "para",
+   "text": "⟦Fm=72,83⋅1406+22,23⋅2812+28,43⋅1406+54,03⋅1406+21,43⋅2812+11,23⋅1406⋅0,33332⋅1406+2812+1406⋅0,33331/3=42,4 N⟧"
+  },
+  {
+   "id": 399,
+   "type": "math",
+   "text": "L10=CaFm3⋅106=640042,43⋅106=3,44⋅1012 rotații"
+  },
+  {
+   "id": 400,
+   "type": "para",
+   "text": "⟦L10=CaFm3⋅106=640042,43⋅106=3,44⋅1012 rotații⟧"
+  },
+  {
+   "id": 401,
+   "type": "math",
+   "text": "L10h=L1060 nm=3,44⋅101260⋅521=1,1⋅108 h"
+  },
+  {
+   "id": 402,
+   "type": "para",
+   "text": "⟦L10h=L1060 nm=3,44⋅101260⋅521=1,1⋅108 h⟧"
+  },
+  {
+   "id": 403,
+   "type": "math",
+   "text": "fn"
+  },
+  {
+   "id": 404,
+   "type": "math",
+   "text": "fk"
+  },
+  {
+   "id": 405,
+   "type": "math",
+   "text": "dr"
+  },
+  {
+   "id": 406,
+   "type": "math",
+   "text": "Ca"
+  },
+  {
+   "id": 407,
+   "type": "math",
+   "text": "Lc"
+  },
+  {
+   "id": 408,
+   "type": "math",
+   "text": "ni"
+  },
+  {
+   "id": 409,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 410,
+   "type": "math",
+   "text": "tR/3"
+  },
+  {
+   "id": 411,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 412,
+   "type": "math",
+   "text": "Fi"
+  },
+  {
+   "id": 413,
+   "type": "para",
+   "text": "unde: ⟦fn⟧ = 18,9 și ⟦fk⟧ = 20,4 — coeficienții rezemării încastrat–rezemat (tabelul A.7); ⟦dr⟧ = 12,5 mm și ⟦Ca⟧ = 6400 N — din catalogul ȘB 16×16 (tabelul A.6); ⟦Lc⟧ = 600 mm — distanța dintre lagăre (calculată mai sus); ⟦ni⟧ = 1406 rot/min pe rampe, 2812 rot/min la mersul uniform; ⟦ti⟧ = 0,3333 s — durata porțiunii, ⟦tR/3⟧ (§1.4); factorul 2 — cele două mișcări ale axei R pe ciclu (§1.2); ⟦Tc⟧ = 7,2 s (§1.2); ⟦Fi⟧ — forțele din tabelul 2.2. Limitele admise:"
+  },
+  {
+   "id": 414,
+   "type": "math",
+   "text": "0,8 ncr=0,8⋅6562=5250 rot/min"
+  },
+  {
+   "id": 415,
+   "type": "para",
+   "text": "⟦0,8 ncr=0,8⋅6562=5250 rot/min⟧"
+  },
+  {
+   "id": 416,
+   "type": "math",
+   "text": "0,5 Fk=0,5⋅13 830=6915 N"
+  },
+  {
+   "id": 417,
+   "type": "para",
+   "text": "⟦0,5 Fk=0,5⋅13 830=6915 N⟧"
+  },
+  {
+   "id": 418,
+   "type": "math",
+   "text": "ncr"
+  },
+  {
+   "id": 419,
+   "type": "math",
+   "text": "Fk"
+  },
+  {
+   "id": 420,
+   "type": "math",
+   "text": "ns"
+  },
+  {
+   "id": 421,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 422,
+   "type": "math",
+   "text": "C0a/2"
+  },
+  {
+   "id": 423,
+   "type": "math",
+   "text": "L10h"
+  },
+  {
+   "id": 424,
+   "type": "math",
+   "text": "Lh"
+  },
+  {
+   "id": 425,
+   "type": "para",
+   "text": "unde: ⟦ncr⟧ = 6562 rot/min și ⟦Fk⟧ = 13 830 N (calculate mai sus); 0,8 și 0,5 — coeficienții de siguranță (Îndrumar, pasul 2.5). Verdictele: 5250 ≥ ⟦ns⟧ = 2812 rot/min ✓; 6915 N ≫ ⟦Fmax⟧ = 72,8 N ✓; ⟦C0a/2⟧ = 5400 N (§2.4.1) ≫ 72,8 N ✓; ⟦L10h⟧ ≈ 1,1·10⁸ h ≫ ⟦Lh⟧ = 20 000 h ✓. Șurubul axei R este ales de turația critică și de standardizare (același tip ca pe Z), nu de sarcină."
+  },
+  {
+   "id": 426,
+   "type": "para",
+   "text": "Inerțiile: șurubul"
+  },
+  {
+   "id": 427,
+   "type": "math",
+   "text": "Js=J' L=0,5⋅10-4⋅0,65=0,325⋅10-4 kg·m2"
+  },
+  {
+   "id": 428,
+   "type": "para",
+   "text": "⟦Js=J' L=0,5⋅10-4⋅0,65=0,325⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 429,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 430,
+   "type": "para",
+   "text": "cupla ⟦Jc⟧ = 0,2·10⁻⁴ kg·m²; masa în translație redusă, cu piesă și în gol:"
+  },
+  {
+   "id": 431,
+   "type": "math",
+   "text": "mΣR rred2=22,5⋅2,546⋅10-32=1,46⋅10-4 kg·m2"
+  },
+  {
+   "id": 432,
+   "type": "para",
+   "text": "⟦mΣR rred2=22,5⋅2,546⋅10-32=1,46⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 433,
+   "type": "math",
+   "text": "mΣR rred2=14,5⋅2,546⋅10-32=0,94⋅10-4 kg·m2"
+  },
+  {
+   "id": 434,
+   "type": "para",
+   "text": "⟦mΣR rred2=14,5⋅2,546⋅10-32=0,94⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 435,
+   "type": "math",
+   "text": "J'"
+  },
+  {
+   "id": 436,
+   "type": "math",
+   "text": "L"
+  },
+  {
+   "id": 437,
+   "type": "math",
+   "text": "mΣR"
+  },
+  {
+   "id": 438,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 439,
+   "type": "para",
+   "text": "unde: ⟦J'⟧ = 0,5·10⁻⁴ kg·m²/m (tabelul A.6); ⟦L⟧ = 0,65 m (calculată mai sus); ⟦mΣR⟧ = 22,5 kg cu piesă, 14,5 kg în gol (§2.1); ⟦rred⟧ = 2,546·10⁻³ m (§2.4.1)."
+  },
+  {
+   "id": 440,
+   "type": "para",
+   "text": "2.4.3. Axa θ — reductorul"
+  },
+  {
+   "id": 441,
+   "type": "para",
+   "text": "Raportul de transmisie este limitat de sus de turația nominală a motorului (Îndrumar, pasul 2.5):"
+  },
+  {
+   "id": 442,
+   "type": "math",
+   "text": "i≤0,95 nNnθ=0,95⋅300020=142"
+  },
+  {
+   "id": 443,
+   "type": "para",
+   "text": "⟦i≤0,95 nNnθ=0,95⋅300020=142⟧"
+  },
+  {
+   "id": 444,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 445,
+   "type": "math",
+   "text": "nθ"
+  },
+  {
+   "id": 446,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 447,
+   "type": "math",
+   "text": "Mout,max"
+  },
+  {
+   "id": 448,
+   "type": "para",
+   "text": "unde: ⟦nN⟧ = 3000 rot/min — turația nominală a servomotoarelor seriei SM (tabelul A.1); ⟦nθ⟧ = 20 rot/min — turația coloanei la ⟦Ωmax⟧ (§1.4). Cuplul de vârf la ieșire este ⟦Mout,max⟧ = 71,1 N·m (tabelul 2.3). Mărimea reductorului o alege acest cuplu, tipul lui — jocul, verificat la prehensor cu (2.12) din Îndrumar."
+  },
+  {
+   "id": 449,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 450,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 451,
+   "type": "para",
+   "text": "Încercarea 1 — reductor planetar standard: RP-120, două trepte (RP-080 are ⟦Mmax⟧ = 70 N·m < 71,1 N·m, tabelul A.4), ⟦i⟧ = 100 (cel mai mare raport din catalogul RP sub 142), deci turația motorului:"
+  },
+  {
+   "id": 452,
+   "type": "math",
+   "text": "nmot=nθ i=20⋅100=2000 rot/min"
+  },
+  {
+   "id": 453,
+   "type": "para",
+   "text": "⟦nmot=nθ i=20⋅100=2000 rot/min⟧"
+  },
+  {
+   "id": 454,
+   "type": "para",
+   "text": "Jocul unghiular de 7 arcmin (două trepte, tabelul A.4) devine la prehensor, cu (2.12):"
+  },
+  {
+   "id": 455,
+   "type": "math",
+   "text": "Δsjoc=joc60⋅π180⋅Rmax=760⋅π180⋅0,9=1,83 mm"
+  },
+  {
+   "id": 456,
+   "type": "para",
+   "text": "⟦Δsjoc=joc60⋅π180⋅Rmax=760⋅π180⋅0,9=1,83 mm⟧"
+  },
+  {
+   "id": 457,
+   "type": "math",
+   "text": "joc"
+  },
+  {
+   "id": 458,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 459,
+   "type": "para",
+   "text": "unde: ⟦joc⟧ = 7 arcmin — jocul unghiular al reductorului RP-120 cu două trepte (tabelul A.4); 60 și π/180 — conversia minutelor de arc în grade și a gradelor în radiani; ⟦Rmax⟧ = 0,9 m — raza la care lucrează prehensorul (fișa individuală); rezultatul iese în metri (1,83·10⁻³ m) și se scrie în milimetri. Rezultatul este de 18 ori peste repetabilitatea cerută, ±0,1 mm ✗."
+  },
+  {
+   "id": 460,
+   "type": "para",
+   "text": "Încercarea 2 — planetar cu joc redus (RP-120-R, 5 arcmin, tabelul A.4), cu aceeași relație:"
+  },
+  {
+   "id": 461,
+   "type": "math",
+   "text": "Δsjoc=joc60⋅π180⋅Rmax=560⋅π180⋅0,9=1,31 mm"
+  },
+  {
+   "id": 462,
+   "type": "para",
+   "text": "⟦Δsjoc=joc60⋅π180⋅Rmax=560⋅π180⋅0,9=1,31 mm⟧"
+  },
+  {
+   "id": 463,
+   "type": "para",
+   "text": "tot de 13 ori peste cerință ✗; clasa reductorului trebuie schimbată, nu varianta lui."
+  },
+  {
+   "id": 464,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 465,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 466,
+   "type": "math",
+   "text": "nin,max"
+  },
+  {
+   "id": 467,
+   "type": "math",
+   "text": "J"
+  },
+  {
+   "id": 468,
+   "type": "para",
+   "text": "Încercarea 3 — reductor armonic: RA-25 (tabelul A.5: ⟦MN⟧ = 51 N·m, ⟦Mmax⟧ = 127 N·m ≥ 71,1 N·m ✓, ⟦nin,max⟧ = 5600 rot/min, ⟦J⟧ = 0,413·10⁻⁴ kg·m², η = 0,75). Raportul cel mai mare din catalog este 160, dar el ar depăși limita de turație:"
+  },
+  {
+   "id": 469,
+   "type": "math",
+   "text": "nmot=nθ i=20⋅160=3200 rot/min"
+  },
+  {
+   "id": 470,
+   "type": "para",
+   "text": "⟦nmot=nθ i=20⋅160=3200 rot/min⟧"
+  },
+  {
+   "id": 471,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 472,
+   "type": "para",
+   "text": "adică peste 2850 rot/min ✗; următorul, ⟦i⟧ = 120, dă:"
+  },
+  {
+   "id": 473,
+   "type": "math",
+   "text": "nmot=nθ i=20⋅120=2400 rot/min"
+  },
+  {
+   "id": 474,
+   "type": "para",
+   "text": "⟦nmot=nθ i=20⋅120=2400 rot/min⟧"
+  },
+  {
+   "id": 475,
+   "type": "para",
+   "text": "Mișcarea pierdută ≤ 1 arcmin (tabelul A.5) dă la prehensor:"
+  },
+  {
+   "id": 476,
+   "type": "math",
+   "text": "Δsjoc=joc60⋅π180⋅Rmax=160⋅π180⋅0,9=0,26 mm"
+  },
+  {
+   "id": 477,
+   "type": "para",
+   "text": "⟦Δsjoc=joc60⋅π180⋅Rmax=160⋅π180⋅0,9=0,26 mm⟧"
+  },
+  {
+   "id": 478,
+   "type": "math",
+   "text": "nθ"
+  },
+  {
+   "id": 479,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 480,
+   "type": "math",
+   "text": "joc"
+  },
+  {
+   "id": 481,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 482,
+   "type": "para",
+   "text": "unde: ⟦nθ⟧ = 20 rot/min (§1.4); ⟦i⟧ = 120 — raportul adoptat (tabelul A.5); ⟦joc⟧ = 1 arcmin — mișcarea pierdută a reductorului armonic (tabelul A.5); ⟦Rmax⟧ = 0,9 m (fișa individuală). Este peste ±0,1 mm, dar sub 3·Δs, deci acceptabil cu compensarea mișcării pierdute în servoconvertor și cu apropiere unidirecțională a punctului B (Îndrumar, §2.6.4): poziția B este atinsă întotdeauna din același sens de rotație, iar corecția de joc (backlash) se parametrizează la punerea în funcțiune. Adoptăm RA-25, i = 120, cu observația că mișcarea pierdută rămâne cel mai mare termen din bugetul de precizie al axei θ."
+  },
+  {
+   "id": 483,
+   "type": "math",
+   "text": "1/i"
+  },
+  {
+   "id": 484,
+   "type": "para",
+   "text": "Raza de raportare echivalentă a axei rotative este ⟦1/i⟧; inerția coloanei reflectată la motor, cu piesă și în gol:"
+  },
+  {
+   "id": 485,
+   "type": "math",
+   "text": "Jouti2=15,081202=10,47⋅10-4 kg·m2"
+  },
+  {
+   "id": 486,
+   "type": "para",
+   "text": "⟦Jouti2=15,081202=10,47⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 487,
+   "type": "math",
+   "text": "Jouti2=8,601202=5,97⋅10-4 kg·m2"
+  },
+  {
+   "id": 488,
+   "type": "para",
+   "text": "⟦Jouti2=8,601202=5,97⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 489,
+   "type": "para",
+   "text": "Accelerația unghiulară și viteza unghiulară la arborele motorului (reductorul le multiplică spre motor):"
+  },
+  {
+   "id": 490,
+   "type": "math",
+   "text": "εmot=ε i=4,19⋅120=503 rad/s2"
+  },
+  {
+   "id": 491,
+   "type": "para",
+   "text": "⟦εmot=ε i=4,19⋅120=503 rad/s2⟧"
+  },
+  {
+   "id": 492,
+   "type": "math",
+   "text": "Ωmot=Ωmax i=2,094⋅120=251 rad/s"
+  },
+  {
+   "id": 493,
+   "type": "para",
+   "text": "⟦Ωmot=Ωmax i=2,094⋅120=251 rad/s⟧"
+  },
+  {
+   "id": 494,
+   "type": "math",
+   "text": "Jout"
+  },
+  {
+   "id": 495,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 496,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 497,
+   "type": "para",
+   "text": "unde: ⟦Jout⟧ = 15,08 kg·m² cu piesă, 8,60 kg·m² în gol (§2.1); ⟦i⟧ = 120 — raportul reductorului RA-25 (adoptat mai sus); ε = 4,19 rad/s² și ⟦Ωmax⟧ = 2,094 rad/s — accelerația și viteza unghiulară ale coloanei (§1.4)."
+  },
+  {
+   "id": 498,
+   "type": "para",
+   "text": "2.5. Reducerea la arborele motorului"
+  },
+  {
+   "id": 499,
+   "type": "math",
+   "text": "MF=F rred/η"
+  },
+  {
+   "id": 500,
+   "type": "math",
+   "text": "MF=F rred η"
+  },
+  {
+   "id": 501,
+   "type": "math",
+   "text": "rred=1/i"
+  },
+  {
+   "id": 502,
+   "type": "math",
+   "text": "MF=Mout/i ηred"
+  },
+  {
+   "id": 503,
+   "type": "math",
+   "text": "Mout ηred/i"
+  },
+  {
+   "id": 504,
+   "type": "para",
+   "text": "Cuplul corespunzător forțelor din tabelele 2.1–2.3 se obține cu (2.13) din Îndrumar: ⟦MF=F rred/η⟧ când motorul antrenează și ⟦MF=F rred η⟧ când sarcina antrenează; la axa θ, cu ⟦rred=1/i⟧, ⟦MF=Mout/i ηred⟧, respectiv ⟦Mout ηred/i⟧ — lanțurile pentru fazele de vârf sunt scrise în §2.6, înaintea fiecărei diagrame de sarcină. Inerțiile se reduc cu (2.14)."
+  },
+  {
+   "id": 505,
+   "type": "math",
+   "text": "εmot=a/rred"
+  },
+  {
+   "id": 506,
+   "type": "para",
+   "text": "Accelerațiile și vitezele unghiulare ale motoarelor. La axele cu șurub, ⟦εmot=a/rred⟧ (Îndrumar, pasul 2.6):"
+  },
+  {
+   "id": 507,
+   "type": "math",
+   "text": "εmot=arred=2,812,546⋅10-3=1104 rad/s2"
+  },
+  {
+   "id": 508,
+   "type": "para",
+   "text": "⟦εmot=arred=2,812,546⋅10-3=1104 rad/s2⟧"
+  },
+  {
+   "id": 509,
+   "type": "math",
+   "text": "εmot=arred=2,252,546⋅10-3=884 rad/s2"
+  },
+  {
+   "id": 510,
+   "type": "para",
+   "text": "⟦εmot=arred=2,252,546⋅10-3=884 rad/s2⟧"
+  },
+  {
+   "id": 511,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 512,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 513,
+   "type": "math",
+   "text": "εmot"
+  },
+  {
+   "id": 514,
+   "type": "math",
+   "text": "nmot=ns"
+  },
+  {
+   "id": 515,
+   "type": "para",
+   "text": "unde: ⟦a⟧ = 2,81 m/s² pe axa Z, 2,25 m/s² pe axa R — accelerația profilului (§1.4); ⟦rred⟧ = 2,546·10⁻³ m — raza de raportare a șurubului de 16 mm (§2.4.1). La axa θ, ⟦εmot⟧ = 503 rad/s² (§2.4.3). Viteza unghiulară a motoarelor axelor Z și R, la turația ⟦nmot=ns⟧ = 2812 rot/min:"
+  },
+  {
+   "id": 516,
+   "type": "math",
+   "text": "Ωmot=2π nmot60=2π⋅281260=294,5 rad/s"
+  },
+  {
+   "id": 517,
+   "type": "para",
+   "text": "⟦Ωmot=2π nmot60=2π⋅281260=294,5 rad/s⟧"
+  },
+  {
+   "id": 518,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 519,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 520,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 521,
+   "type": "para",
+   "text": "unde: ⟦nmot⟧ = 2812 rot/min — turația motorului la ⟦vmax⟧, egală cu turația șurubului (§2.4.1). La axa θ, ⟦Ωmot⟧ = 251 rad/s la 2400 rot/min (§2.4.3)."
+  },
+  {
+   "id": 522,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 523,
+   "type": "para",
+   "text": "Inerțiile reduse. Am iterat calculul din §2.6 și cap. 3, cum cere Îndrumarul: prima trecere am făcut-o cu un motor presupus de 0,4 kW pe fiecare axă; motoarele finale (cap. 3) sunt SM-08-075 pe axele Z și θ și SM-06-040 pe axa R, iar cifrele de mai jos sunt cele ale iterației finale, cu inerțiile rotoarelor reale. Axa Z, cu piesă, cu (2.14) și ⟦i⟧ = 1 (șurub montat direct pe motor):"
+  },
+  {
+   "id": 524,
+   "type": "math",
+   "text": "JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=1,13+0,09+0+0,275+0,212+3,0812⋅10-4=4,78⋅10-4 kg·m2"
+  },
+  {
+   "id": 525,
+   "type": "para",
+   "text": "⟦JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=1,13+0,09+0+0,275+0,212+3,0812⋅10-4=4,78⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 526,
+   "type": "para",
+   "text": "Partea exterioară rotorului, cifra din verificarea raportului inerțiilor:"
+  },
+  {
+   "id": 527,
+   "type": "math",
+   "text": "Jext=JΣ-Jr-Jfr=4,78-1,13-0,09⋅10-4=3,56⋅10-4 kg·m2"
+  },
+  {
+   "id": 528,
+   "type": "para",
+   "text": "⟦Jext=JΣ-Jr-Jfr=4,78-1,13-0,09⋅10-4=3,56⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 529,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 530,
+   "type": "math",
+   "text": "Jfr"
+  },
+  {
+   "id": 531,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 532,
+   "type": "math",
+   "text": "Jtr=Js"
+  },
+  {
+   "id": 533,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 534,
+   "type": "math",
+   "text": "m rtr2=mΣZ rred2"
+  },
+  {
+   "id": 535,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 536,
+   "type": "para",
+   "text": "unde: ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² — momentul de inerție al rotorului SM-08-075 (tabelul A.2); ⟦Jfr⟧ = 0,09·10⁻⁴ kg·m² — al discului de frână al aceluiași motor (tabelul A.2); ⟦Jred⟧ = 0 — axa nu are reductor; ⟦Jtr=Js⟧ = 0,275·10⁻⁴ kg·m² — al șurubului (§2.4.1); ⟦Jc⟧ = 0,2·10⁻⁴ kg·m² — al cuplei (§2.4.1); ⟦m rtr2=mΣZ rred2⟧ = 3,08·10⁻⁴ kg·m² — masa în translație cu piesă, redusă (§2.4.1); ⟦i⟧ = 1. În gol, cu masa redusă 2,56·10⁻⁴ kg·m² (§2.4.1) în locul celei cu piesă:"
+  },
+  {
+   "id": 537,
+   "type": "math",
+   "text": "JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=1,13+0,09+0+0,275+0,212+2,5612⋅10-4=4,26⋅10-4 kg·m2"
+  },
+  {
+   "id": 538,
+   "type": "para",
+   "text": "⟦JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=1,13+0,09+0+0,275+0,212+2,5612⋅10-4=4,26⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 539,
+   "type": "math",
+   "text": "Jext=JΣ-Jr-Jfr=4,26-1,13-0,09⋅10-4=3,04⋅10-4 kg·m2"
+  },
+  {
+   "id": 540,
+   "type": "para",
+   "text": "⟦Jext=JΣ-Jr-Jfr=4,26-1,13-0,09⋅10-4=3,04⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 541,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 542,
+   "type": "math",
+   "text": "i2"
+  },
+  {
+   "id": 543,
+   "type": "math",
+   "text": "Jout/i2"
+  },
+  {
+   "id": 544,
+   "type": "para",
+   "text": "Axa θ, cu piesă (reductorul are inerția dată la intrare, deci ⟦Jred⟧ nu se împarte la ⟦i2⟧; termenul de sarcină este ⟦Jout/i2⟧ din §2.4.3):"
+  },
+  {
+   "id": 545,
+   "type": "math",
+   "text": "JΣ=Jr+Jfr+Jred+Jouti2=1,13+0+0,413+10,47⋅10-4=12,01⋅10-4 kg·m2"
+  },
+  {
+   "id": 546,
+   "type": "para",
+   "text": "⟦JΣ=Jr+Jfr+Jred+Jouti2=1,13+0+0,413+10,47⋅10-4=12,01⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 547,
+   "type": "math",
+   "text": "Jext=JΣ-Jr-Jfr=12,01-1,13-0⋅10-4=10,88⋅10-4 kg·m2"
+  },
+  {
+   "id": 548,
+   "type": "para",
+   "text": "⟦Jext=JΣ-Jr-Jfr=12,01-1,13-0⋅10-4=10,88⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 549,
+   "type": "para",
+   "text": "Axa R, cu piesă:"
+  },
+  {
+   "id": 550,
+   "type": "math",
+   "text": "JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=0,28+0+0+0,325+0,212+1,4612⋅10-4=2,26⋅10-4 kg·m2"
+  },
+  {
+   "id": 551,
+   "type": "para",
+   "text": "⟦JΣ=Jr+Jfr+Jred+Jtr+Jci2+m rtr2i2=0,28+0+0+0,325+0,212+1,4612⋅10-4=2,26⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 552,
+   "type": "math",
+   "text": "Jext=JΣ-Jr-Jfr=2,26-0,28-0⋅10-4=1,98⋅10-4 kg·m2"
+  },
+  {
+   "id": 553,
+   "type": "para",
+   "text": "⟦Jext=JΣ-Jr-Jfr=2,26-0,28-0⋅10-4=1,98⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 554,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 555,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 556,
+   "type": "math",
+   "text": "Jout/i2"
+  },
+  {
+   "id": 557,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 558,
+   "type": "math",
+   "text": "Jtr=Js"
+  },
+  {
+   "id": 559,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 560,
+   "type": "math",
+   "text": "m rtr2"
+  },
+  {
+   "id": 561,
+   "type": "para",
+   "text": "unde: ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² (SM-08-075, axa θ, fără frână) și 0,28·10⁻⁴ kg·m² (SM-06-040, axa R) — inerțiile rotoarelor (tabelul A.2); ⟦Jred⟧ = 0,413·10⁻⁴ kg·m² — inerția reductorului RA-25, raportată la intrare (tabelul A.5); ⟦Jout/i2⟧ = 10,47·10⁻⁴ kg·m² — inerția coloanei cu piesă, reflectată prin ⟦i⟧ = 120 (§2.4.3); ⟦Jtr=Js⟧ = 0,325·10⁻⁴ și ⟦Jc⟧ = 0,2·10⁻⁴ kg·m² — șurubul și cupla axei R (§2.4.2); ⟦m rtr2⟧ = 1,46·10⁻⁴ kg·m² — masa axei R cu piesă, redusă (§2.4.2). În gol, inerția exterioară a axei θ (cu 5,97·10⁻⁴ kg·m² din §2.4.3) și a axei R (cu 0,94·10⁻⁴ kg·m² din §2.4.2):"
+  },
+  {
+   "id": 562,
+   "type": "math",
+   "text": "Jext=Jred+Jouti2=0,413+5,97⋅10-4=6,38⋅10-4 kg·m2"
+  },
+  {
+   "id": 563,
+   "type": "para",
+   "text": "⟦Jext=Jred+Jouti2=0,413+5,97⋅10-4=6,38⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 564,
+   "type": "math",
+   "text": "Jext=Jtr+Jci2+m rtr2i2=0,325+0,212+0,9412⋅10-4=1,47⋅10-4 kg·m2"
+  },
+  {
+   "id": 565,
+   "type": "para",
+   "text": "⟦Jext=Jtr+Jci2+m rtr2i2=0,325+0,212+0,9412⋅10-4=1,47⋅10-4 kg·m2⟧"
+  },
+  {
+   "id": 566,
+   "type": "para",
+   "text": "Tabelul 2.5 adună aceste cifre."
+  },
+  {
+   "id": 567,
+   "type": "para",
+   "text": "Tabelul 2.5. Momentele de inerție reduse la arborele motorului, în 10⁻⁴ kg·m²"
+  },
+  {
+   "id": 568,
+   "type": "table",
+   "rows": [
+    [
+     "Axa",
+     "⟦rred⟧ [m]",
+     "⟦Jr⟧ (+ ⟦Jfr⟧)",
+     "⟦Jred⟧",
+     "⟦Js+Jc⟧ (redus)",
+     "⟦mrred2⟧ sau ⟦Jout/i2⟧ (cu piesă)",
+     "⟦Jext⟧ (cu piesă)",
+     "⟦JΣ⟧",
+     "⟦εmot⟧ [rad/s²]"
+    ],
+    [
+     "Z",
+     "2,546·10⁻³",
+     "1,13 + 0,09 = 1,22",
+     "—",
+     "0,475",
+     "3,08",
+     "3,56",
+     "4,78",
+     "1104"
+    ],
+    [
+     "θ",
+     "1/120",
+     "1,13",
+     "0,413",
+     "—",
+     "10,47",
+     "10,88",
+     "12,01",
+     "503"
+    ],
+    [
+     "R",
+     "2,546·10⁻³",
+     "0,28",
+     "—",
+     "0,525",
+     "1,46",
+     "1,98",
+     "2,26",
+     "884"
+    ]
+   ]
+  },
+  {
+   "id": 569,
+   "type": "para",
+   "text": "2.6. Diagramele de sarcină, cuplul echivalent și cuplul de vârf"
+  },
+  {
+   "id": 570,
+   "type": "math",
+   "text": "Mi=MF,i+Jr+Jfr+Jred+Jtr+Jc/i2εmot,i"
+  },
+  {
+   "id": 571,
+   "type": "math",
+   "text": "MJ"
+  },
+  {
+   "id": 572,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 573,
+   "type": "para",
+   "text": "Cuplul pe fiecare fază se scrie cu (2.15) din Îndrumar: ⟦Mi=MF,i+Jr+Jfr+Jred+Jtr+Jc/i2εmot,i⟧ — primul termen este forța din tabelul fazelor redusă prin (2.13), al doilea, notat ⟦MJ⟧, este dinamica maselor rotative (rotor, frână, reductor, șurub, cuplă) — nu și masa în translație, a cărei dinamică este deja în ⟦F⟧."
+  },
+  {
+   "id": 574,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 575,
+   "type": "para",
+   "text": "Axa Z. Cuplul redus în faza de vârf — accelerarea la ridicarea cu piesă (⟦F⟧ > 0, motorul antrenează):"
+  },
+  {
+   "id": 576,
+   "type": "math",
+   "text": "MF=F rredη=639,6⋅2,546⋅10-30,93=1,751 N·m"
+  },
+  {
+   "id": 577,
+   "type": "para",
+   "text": "⟦MF=F rredη=639,6⋅2,546⋅10-30,93=1,751 N·m⟧"
+  },
+  {
+   "id": 578,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 579,
+   "type": "para",
+   "text": "și în frânarea la coborârea cu piesă (⟦F⟧ < 0, sarcina antrenează):"
+  },
+  {
+   "id": 580,
+   "type": "math",
+   "text": "MF=F rred η=-559,6⋅2,546⋅10-3⋅0,93=-1,325 N·m"
+  },
+  {
+   "id": 581,
+   "type": "para",
+   "text": "⟦MF=F rred η=-559,6⋅2,546⋅10-3⋅0,93=-1,325 N·m⟧"
+  },
+  {
+   "id": 582,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 583,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 584,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 585,
+   "type": "math",
+   "text": "εmot"
+  },
+  {
+   "id": 586,
+   "type": "para",
+   "text": "unde: ⟦F⟧ = +639,6 N, respectiv −559,6 N — forța la organul de lucru în faza respectivă (tabelul 2.1); ⟦rred⟧ = 2,546·10⁻³ m — raza de raportare a șurubului (§2.4.1); η = 0,93 — randamentul șurubului cu bile (tabelul A.6); semnul lui ⟦F⟧ decide forma: împărțire la η când motorul dă energia, înmulțire când o dă sarcina. Cuplul dinamic al maselor rotative, cu ⟦εmot⟧ pozitiv la accelerare și negativ la frânare:"
+  },
+  {
+   "id": 587,
+   "type": "math",
+   "text": "MJ=Jr+Jfr+Jred+Jtr+Jci2εmot=1,13+0,09+0+0,275+0,2⋅10-4⋅1104=0,187 N·m"
+  },
+  {
+   "id": 588,
+   "type": "para",
+   "text": "⟦MJ=Jr+Jfr+Jred+Jtr+Jci2εmot=1,13+0,09+0+0,275+0,2⋅10-4⋅1104=0,187 N·m⟧"
+  },
+  {
+   "id": 589,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 590,
+   "type": "math",
+   "text": "Jfr"
+  },
+  {
+   "id": 591,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 592,
+   "type": "math",
+   "text": "Jtr"
+  },
+  {
+   "id": 593,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 594,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 595,
+   "type": "math",
+   "text": "εmot"
+  },
+  {
+   "id": 596,
+   "type": "para",
+   "text": "unde: ⟦Jr⟧ = 1,13·10⁻⁴ și ⟦Jfr⟧ = 0,09·10⁻⁴ kg·m² — rotorul și frâna SM-08-075 (tabelul A.2); ⟦Jred⟧ = 0; ⟦Jtr⟧ = 0,275·10⁻⁴ și ⟦Jc⟧ = 0,2·10⁻⁴ kg·m² — șurubul și cupla (§2.4.1); ⟦i⟧ = 1; ⟦εmot⟧ = 1104 rad/s² (§2.5). Cuplul total în faza de vârf, cu (2.15):"
+  },
+  {
+   "id": 597,
+   "type": "math",
+   "text": "M=MF+MJ=1,751+0,187=1,938 N·m"
+  },
+  {
+   "id": 598,
+   "type": "para",
+   "text": "⟦M=MF+MJ=1,751+0,187=1,938 N·m⟧"
+  },
+  {
+   "id": 599,
+   "type": "para",
+   "text": "și în frânarea la coborârea cu piesă:"
+  },
+  {
+   "id": 600,
+   "type": "math",
+   "text": "M=MF+MJ=-1,325-0,187=-1,512 N·m"
+  },
+  {
+   "id": 601,
+   "type": "para",
+   "text": "⟦M=MF+MJ=-1,325-0,187=-1,512 N·m⟧"
+  },
+  {
+   "id": 602,
+   "type": "math",
+   "text": "MF"
+  },
+  {
+   "id": 603,
+   "type": "math",
+   "text": "MJ"
+  },
+  {
+   "id": 604,
+   "type": "math",
+   "text": "MJ"
+  },
+  {
+   "id": 605,
+   "type": "para",
+   "text": "unde: ⟦MF⟧ și ⟦MJ⟧ — cuplurile calculate mai sus, pentru fazele respective. Celelalte zece faze se calculează identic, cu forțele din tabelul 2.1; rezultatele sunt în tabelul 2.6. Pentru axa θ și axa R, cuplurile ⟦MJ⟧ sunt scrise mai jos, înaintea tabelelor 2.7 și 2.8."
+  },
+  {
+   "id": 606,
+   "type": "para",
+   "text": "Tabelul 2.6. Diagrama de sarcină a axei Z (motor SM-08-075)"
+  },
+  {
+   "id": 607,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦F⟧ [N]",
+     "⟦MF⟧ [N·m]",
+     "⟦MJ⟧ [N·m]",
+     "⟦M⟧ [N·m]"
+    ],
+    [
+     "coborâre gol",
+     "accelerare",
+     "−236,4",
+     "−0,560",
+     "+0,187",
+     "−0,373"
+    ],
+    [
+     "",
+     "mers uniform",
+     "−347,5",
+     "−0,823",
+     "0",
+     "−0,823"
+    ],
+    [
+     "",
+     "frânare",
+     "−458,6",
+     "−1,086",
+     "−0,187",
+     "−1,273"
+    ],
+    [
+     "ridicare cu piesă",
+     "accelerare",
+     "+639,6",
+     "+1,751",
+     "+0,187",
+     "+1,938"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+506,0",
+     "+1,385",
+     "0",
+     "+1,385"
+    ],
+    [
+     "",
+     "frânare",
+     "+372,4",
+     "+1,020",
+     "−0,187",
+     "+0,832"
+    ],
+    [
+     "coborâre cu piesă",
+     "accelerare",
+     "−292,4",
+     "−0,692",
+     "+0,187",
+     "−0,505"
+    ],
+    [
+     "",
+     "mers uniform",
+     "−426,0",
+     "−1,009",
+     "0",
+     "−1,009"
+    ],
+    [
+     "",
+     "frânare",
+     "−559,6",
+     "−1,325",
+     "−0,187",
+     "−1,512"
+    ],
+    [
+     "ridicare gol",
+     "accelerare",
+     "+538,6",
+     "+1,475",
+     "+0,187",
+     "+1,662"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+427,5",
+     "+1,170",
+     "0",
+     "+1,170"
+    ],
+    [
+     "",
+     "frânare",
+     "+316,4",
+     "+0,866",
+     "−0,187",
+     "+0,679"
+    ],
+    [
+     "menținere cu piesă (2,0 s)",
+     "—",
+     "+466,0",
+     "+1,276",
+     "0",
+     "+1,276"
+    ],
+    [
+     "menținere gol (2,0 s)",
+     "—",
+     "+387,5",
+     "+1,061",
+     "0",
+     "+1,061"
+    ]
+   ]
+  },
+  {
+   "id": 608,
+   "type": "para",
+   "text": "Cuplul de menținere din fazele în care axa stă, cu (2.16) din Îndrumar, cu piesă (transportul și eliberarea, 2,0 s) și fără piesă (întoarcerea și prinderea, 2,0 s):"
+  },
+  {
+   "id": 609,
+   "type": "math",
+   "text": "Mho=FG rredη=466,0⋅2,546⋅10-30,93=1,276 N·m"
+  },
+  {
+   "id": 610,
+   "type": "para",
+   "text": "⟦Mho=FG rredη=466,0⋅2,546⋅10-30,93=1,276 N·m⟧"
+  },
+  {
+   "id": 611,
+   "type": "math",
+   "text": "Mho=FG rredη=387,5⋅2,546⋅10-30,93=1,061 N·m"
+  },
+  {
+   "id": 612,
+   "type": "para",
+   "text": "⟦Mho=FG rredη=387,5⋅2,546⋅10-30,93=1,061 N·m⟧"
+  },
+  {
+   "id": 613,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 614,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 615,
+   "type": "math",
+   "text": "thold,p=thold,g"
+  },
+  {
+   "id": 616,
+   "type": "para",
+   "text": "unde: ⟦FG⟧ = 466,0 N cu piesă, 387,5 N în gol — greutatea neechilibrată (§2.2); ⟦rred⟧ = 2,546·10⁻³ m (§2.4.1); η = 0,93 — randamentul șurubului (tabelul A.6), la numitor, acoperitor (Îndrumar, pasul 2.7); duratele, ⟦thold,p=thold,g⟧ = 2,0 s, vin din ciclogramă (§1.2)."
+  },
+  {
+   "id": 617,
+   "type": "para",
+   "text": "Cuplul echivalent, cu (2.17) din Îndrumar, pe toate cele 14 faze ale ciclului — cele 12 porțiuni de mișcare de câte 0,2667 s (cuplurile din tabelul 2.6, în ordinea rândurilor; pătratul rezolvă semnul) și cele două mențineri de câte 2,0 s:"
+  },
+  {
+   "id": 618,
+   "type": "math",
+   "text": "Mech=i​Mi2 tiTc"
+  },
+  {
+   "id": 619,
+   "type": "para",
+   "text": "⟦Mech=i​Mi2 tiTc⟧"
+  },
+  {
+   "id": 620,
+   "type": "math",
+   "text": "Mech=0,2667⋅0,3732+0,8232+1,2732+1,9382+1,3852+0,8322+0,5052+1,0092+1,5122+1,6622+1,1702+0,6792+2,0⋅1,2762+2,0⋅1,06127,2=1,18 N·m"
+  },
+  {
+   "id": 621,
+   "type": "para",
+   "text": "⟦Mech=0,2667⋅0,3732+0,8232+1,2732+1,9382+1,3852+0,8322+0,5052+1,0092+1,5122+1,6622+1,1702+0,6792+2,0⋅1,2762+2,0⋅1,06127,2=1,18 N·m⟧"
+  },
+  {
+   "id": 622,
+   "type": "math",
+   "text": "Mi"
+  },
+  {
+   "id": 623,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 624,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 625,
+   "type": "math",
+   "text": "tZ/3"
+  },
+  {
+   "id": 626,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 627,
+   "type": "para",
+   "text": "unde: ⟦Mi⟧ — cuplul la arborele motorului în faza ⟦i⟧ (tabelul 2.6); ⟦ti⟧ = 0,2667 s — durata unei porțiuni de mișcare, ⟦tZ/3⟧ (§1.4), respectiv 2,0 s — durata fiecărei mențineri (§1.2); ⟦Tc⟧ = 7,2 s — timpul ciclului, inclusiv pauzele (§1.2). Termenii de sub radical, separat: mișcările 4,52, menținerea cu piesă 3,26, menținerea în gol 2,25 N²·m²·s."
+  },
+  {
+   "id": 628,
+   "type": "math",
+   "text": "Mmax,Z"
+  },
+  {
+   "id": 629,
+   "type": "para",
+   "text": "Cuplul de vârf ⟦Mmax,Z⟧ = 1,94 N·m apare la accelerarea ridicării cu piesă. Menținerile, deși nu au niciun vârf, contribuie cu 55 % la pătratul cuplului echivalent: motorul „lucrează” cel mai mult tocmai când axa stă, consecința directă a lipsei contragreutății."
+  },
+  {
+   "id": 630,
+   "type": "math",
+   "text": "rred=1/i"
+  },
+  {
+   "id": 631,
+   "type": "para",
+   "text": "Axa θ. Cuplul redus în faza de vârf — accelerarea rotirii cu piesă (motorul antrenează, ⟦rred=1/i⟧):"
+  },
+  {
+   "id": 632,
+   "type": "math",
+   "text": "MF=Mouti ηred=71,1120⋅0,75=0,790 N·m"
+  },
+  {
+   "id": 633,
+   "type": "para",
+   "text": "⟦MF=Mouti ηred=71,1120⋅0,75=0,790 N·m⟧"
+  },
+  {
+   "id": 634,
+   "type": "para",
+   "text": "și în frânarea rotirii cu piesă (sarcina antrenează):"
+  },
+  {
+   "id": 635,
+   "type": "math",
+   "text": "MF=Mout ηredi=-55,1⋅0,75120=-0,345 N·m"
+  },
+  {
+   "id": 636,
+   "type": "para",
+   "text": "⟦MF=Mout ηredi=-55,1⋅0,75120=-0,345 N·m⟧"
+  },
+  {
+   "id": 637,
+   "type": "para",
+   "text": "Cuplul dinamic al maselor rotative:"
+  },
+  {
+   "id": 638,
+   "type": "math",
+   "text": "MJ=Jr+Jfr+Jred εmot=1,13+0+0,413⋅10-4⋅503=0,078 N·m"
+  },
+  {
+   "id": 639,
+   "type": "para",
+   "text": "⟦MJ=Jr+Jfr+Jred εmot=1,13+0+0,413⋅10-4⋅503=0,078 N·m⟧"
+  },
+  {
+   "id": 640,
+   "type": "para",
+   "text": "Cuplul total în faza de vârf:"
+  },
+  {
+   "id": 641,
+   "type": "math",
+   "text": "M=MF+MJ=0,790+0,078=0,868 N·m"
+  },
+  {
+   "id": 642,
+   "type": "para",
+   "text": "⟦M=MF+MJ=0,790+0,078=0,868 N·m⟧"
+  },
+  {
+   "id": 643,
+   "type": "math",
+   "text": "Mout"
+  },
+  {
+   "id": 644,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 645,
+   "type": "math",
+   "text": "ηred"
+  },
+  {
+   "id": 646,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 647,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 648,
+   "type": "math",
+   "text": "εmot"
+  },
+  {
+   "id": 649,
+   "type": "para",
+   "text": "unde: ⟦Mout⟧ = +71,1 N·m, respectiv −55,1 N·m — cuplul la ieșirea reductorului în faza respectivă (tabelul 2.3); ⟦i⟧ = 120 — raportul reductorului RA-25 (§2.4.3); ⟦ηred⟧ = 0,75 — randamentul reductorului armonic (tabelul A.5); ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² — rotorul SM-08-075, fără frână (tabelul A.2); ⟦Jred⟧ = 0,413·10⁻⁴ kg·m² — inerția RA-25 la intrare (tabelul A.5); ⟦εmot⟧ = 503 rad/s² (§2.4.3). Celelalte faze sunt în tabelul 2.7."
+  },
+  {
+   "id": 650,
+   "type": "para",
+   "text": "Tabelul 2.7. Diagrama de sarcină a axei θ (motor SM-08-075, RA-25 i = 120)"
+  },
+  {
+   "id": 651,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦Mout⟧ [N·m]",
+     "⟦MF⟧ [N·m]",
+     "⟦MJ⟧ [N·m]",
+     "⟦M⟧ [N·m]"
+    ],
+    [
+     "rotire cu piesă",
+     "accelerare",
+     "+71,1",
+     "+0,790",
+     "+0,078",
+     "+0,868"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+8,0",
+     "+0,089",
+     "0",
+     "+0,089"
+    ],
+    [
+     "",
+     "frânare",
+     "−55,1",
+     "−0,345",
+     "−0,078",
+     "−0,422"
+    ],
+    [
+     "rotire înapoi gol",
+     "accelerare",
+     "+44,0",
+     "+0,489",
+     "+0,078",
+     "+0,567"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+8,0",
+     "+0,089",
+     "0",
+     "+0,089"
+    ],
+    [
+     "",
+     "frânare",
+     "−28,0",
+     "−0,175",
+     "−0,078",
+     "−0,253"
+    ]
+   ]
+  },
+  {
+   "id": 652,
+   "type": "para",
+   "text": "Cuplul echivalent al axei θ, cu (2.17), pe cele șase porțiuni de câte 0,5 s (fără mențineri — axa este orizontală):"
+  },
+  {
+   "id": 653,
+   "type": "math",
+   "text": "Mech=i​Mi2 tiTc=0,5⋅0,8682+0,0892+0,4222+0,5672+0,0892+0,25327,2=0,30 N·m"
+  },
+  {
+   "id": 654,
+   "type": "para",
+   "text": "⟦Mech=i​Mi2 tiTc=0,5⋅0,8682+0,0892+0,4222+0,5672+0,0892+0,25327,2=0,30 N·m⟧"
+  },
+  {
+   "id": 655,
+   "type": "math",
+   "text": "Mi"
+  },
+  {
+   "id": 656,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 657,
+   "type": "math",
+   "text": "tθ/3"
+  },
+  {
+   "id": 658,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 659,
+   "type": "math",
+   "text": "Mmax,θ"
+  },
+  {
+   "id": 660,
+   "type": "para",
+   "text": "unde: ⟦Mi⟧ — cuplurile din tabelul 2.7; ⟦ti⟧ = 0,5 s — durata unei porțiuni, ⟦tθ/3⟧ (§1.4); ⟦Tc⟧ = 7,2 s (§1.2). Cuplul de vârf ⟦Mmax,θ⟧ = 0,87 N·m."
+  },
+  {
+   "id": 661,
+   "type": "para",
+   "text": "Axa R. Cuplul redus în faza de vârf — accelerarea deplasării cu piesă:"
+  },
+  {
+   "id": 662,
+   "type": "math",
+   "text": "MF=F rredη=72,8⋅2,546⋅10-30,93=0,199 N·m"
+  },
+  {
+   "id": 663,
+   "type": "para",
+   "text": "⟦MF=F rredη=72,8⋅2,546⋅10-30,93=0,199 N·m⟧"
+  },
+  {
+   "id": 664,
+   "type": "para",
+   "text": "Cuplul dinamic al maselor rotative:"
+  },
+  {
+   "id": 665,
+   "type": "math",
+   "text": "MJ=Jr+Jfr+Jred+Jtr+Jci2εmot=0,28+0+0+0,325+0,2⋅10-4⋅884=0,071 N·m"
+  },
+  {
+   "id": 666,
+   "type": "para",
+   "text": "⟦MJ=Jr+Jfr+Jred+Jtr+Jci2εmot=0,28+0+0+0,325+0,2⋅10-4⋅884=0,071 N·m⟧"
+  },
+  {
+   "id": 667,
+   "type": "para",
+   "text": "Cuplul total în faza de vârf:"
+  },
+  {
+   "id": 668,
+   "type": "math",
+   "text": "M=MF+MJ=0,199+0,071=0,271 N·m"
+  },
+  {
+   "id": 669,
+   "type": "para",
+   "text": "⟦M=MF+MJ=0,199+0,071=0,271 N·m⟧"
+  },
+  {
+   "id": 670,
+   "type": "math",
+   "text": "F"
+  },
+  {
+   "id": 671,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 672,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 673,
+   "type": "math",
+   "text": "Jtr"
+  },
+  {
+   "id": 674,
+   "type": "math",
+   "text": "Jc"
+  },
+  {
+   "id": 675,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 676,
+   "type": "math",
+   "text": "εmot"
+  },
+  {
+   "id": 677,
+   "type": "para",
+   "text": "unde: ⟦F⟧ = 72,8 N — forța de vârf (tabelul 2.2); ⟦rred⟧ = 2,546·10⁻³ m (§2.4.1); η = 0,93 — randamentul șurubului (tabelul A.6); ⟦Jr⟧ = 0,28·10⁻⁴ kg·m² — rotorul SM-06-040 (tabelul A.2); ⟦Jtr⟧ = 0,325·10⁻⁴ și ⟦Jc⟧ = 0,2·10⁻⁴ kg·m² — șurubul și cupla axei R (§2.4.2); ⟦i⟧ = 1; ⟦εmot⟧ = 884 rad/s² (§2.5). Celelalte faze sunt în tabelul 2.8."
+  },
+  {
+   "id": 678,
+   "type": "para",
+   "text": "Tabelul 2.8. Diagrama de sarcină a axei R (motor SM-06-040)"
+  },
+  {
+   "id": 679,
+   "type": "table",
+   "rows": [
+    [
+     "Mișcarea",
+     "Porțiunea",
+     "⟦F⟧ [N]",
+     "⟦MF⟧ [N·m]",
+     "⟦MJ⟧ [N·m]",
+     "⟦M⟧ [N·m]"
+    ],
+    [
+     "deplasare cu piesă",
+     "accelerare",
+     "+72,8",
+     "+0,199",
+     "+0,071",
+     "+0,271"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+22,2",
+     "+0,061",
+     "0",
+     "+0,061"
+    ],
+    [
+     "",
+     "frânare",
+     "−28,4",
+     "−0,067",
+     "−0,071",
+     "−0,138"
+    ],
+    [
+     "întoarcere gol",
+     "accelerare",
+     "+54,0",
+     "+0,148",
+     "+0,071",
+     "+0,219"
+    ],
+    [
+     "",
+     "mers uniform",
+     "+21,4",
+     "+0,059",
+     "0",
+     "+0,059"
+    ],
+    [
+     "",
+     "frânare",
+     "−11,2",
+     "−0,027",
+     "−0,071",
+     "−0,098"
+    ]
+   ]
+  },
+  {
+   "id": 680,
+   "type": "para",
+   "text": "Cuplul echivalent al axei R, cu (2.17), pe cele șase porțiuni de câte 0,3333 s:"
+  },
+  {
+   "id": 681,
+   "type": "math",
+   "text": "Mech=i​Mi2 tiTc=0,3333⋅0,2712+0,0612+0,1382+0,2192+0,0592+0,09827,2=0,085 N·m"
+  },
+  {
+   "id": 682,
+   "type": "para",
+   "text": "⟦Mech=i​Mi2 tiTc=0,3333⋅0,2712+0,0612+0,1382+0,2192+0,0592+0,09827,2=0,085 N·m⟧"
+  },
+  {
+   "id": 683,
+   "type": "math",
+   "text": "Mi"
+  },
+  {
+   "id": 684,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 685,
+   "type": "math",
+   "text": "tR/3"
+  },
+  {
+   "id": 686,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 687,
+   "type": "math",
+   "text": "Mmax,R"
+  },
+  {
+   "id": 688,
+   "type": "para",
+   "text": "unde: ⟦Mi⟧ — cuplurile din tabelul 2.8; ⟦ti⟧ = 0,3333 s — durata unei porțiuni, ⟦tR/3⟧ (§1.4); ⟦Tc⟧ = 7,2 s (§1.2). Cuplul de vârf ⟦Mmax,R⟧ = 0,27 N·m."
+  },
+  {
+   "id": 689,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 690,
+   "type": "para",
+   "text": "Figura 2.1. Diagramele de sarcină ale celor trei axe pe un ciclu, cu cuplul echivalent și cuplul nominal al motoarelor alese."
+  },
+  {
+   "id": 691,
+   "type": "para",
+   "text": "Puterile de vârf la organul de lucru, cu pierderile transmisiei incluse — axa Z, axa θ și axa R:"
+  },
+  {
+   "id": 692,
+   "type": "math",
+   "text": "P=Fmax vmaxη=639,6⋅0,750,93=516 W"
+  },
+  {
+   "id": 693,
+   "type": "para",
+   "text": "⟦P=Fmax vmaxη=639,6⋅0,750,93=516 W⟧"
+  },
+  {
+   "id": 694,
+   "type": "math",
+   "text": "P=Mout,max Ωmaxηred=71,1⋅2,0940,75=199 W"
+  },
+  {
+   "id": 695,
+   "type": "para",
+   "text": "⟦P=Mout,max Ωmaxηred=71,1⋅2,0940,75=199 W⟧"
+  },
+  {
+   "id": 696,
+   "type": "math",
+   "text": "P=Fmax vmaxη=72,8⋅0,750,93=59 W"
+  },
+  {
+   "id": 697,
+   "type": "para",
+   "text": "⟦P=Fmax vmaxη=72,8⋅0,750,93=59 W⟧"
+  },
+  {
+   "id": 698,
+   "type": "math",
+   "text": "Fmax"
+  },
+  {
+   "id": 699,
+   "type": "math",
+   "text": "Mout,max"
+  },
+  {
+   "id": 700,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 701,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 702,
+   "type": "math",
+   "text": "ηred"
+  },
+  {
+   "id": 703,
+   "type": "para",
+   "text": "unde: ⟦Fmax⟧ = 639,6 N (axa Z, tabelul 2.1) și 72,8 N (axa R, tabelul 2.2) — forțele de vârf; ⟦Mout,max⟧ = 71,1 N·m — cuplul de vârf la ieșirea axei θ (tabelul 2.3); ⟦vmax⟧ = 0,75 m/s și ⟦Ωmax⟧ = 2,094 rad/s — vitezele maxime (§1.4); η = 0,93 — randamentul șurubului (tabelul A.6); ⟦ηred⟧ = 0,75 — randamentul reductorului armonic (tabelul A.5). Pentru comparație, „puterea preliminară” a axei Z, formula folosită în proiectele din anii trecuți:"
+  },
+  {
+   "id": 704,
+   "type": "math",
+   "text": "P=FG hZtZ=466,0⋅0,40,8=233 W"
+  },
+  {
+   "id": 705,
+   "type": "para",
+   "text": "⟦P=FG hZtZ=466,0⋅0,40,8=233 W⟧"
+  },
+  {
+   "id": 706,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 707,
+   "type": "math",
+   "text": "hZ"
+  },
+  {
+   "id": 708,
+   "type": "math",
+   "text": "tZ"
+  },
+  {
+   "id": 709,
+   "type": "para",
+   "text": "în care: ⟦FG⟧ = 466,0 N — greutatea neechilibrată cu piesă (§2.2); ⟦hZ⟧ = 0,4 m și ⟦tZ⟧ = 0,8 s — cursa și timpul axei Z (fișa individuală). Ea ar subestima de peste două ori puterea de vârf, pentru că ignoră accelerația și profilul."
+  },
+  {
+   "id": 710,
+   "type": "para",
+   "text": "3. Dimensionarea motoarelor"
+  },
+  {
+   "id": 711,
+   "type": "para",
+   "text": "3.1. Axa Z"
+  },
+  {
+   "id": 712,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 713,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 714,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 715,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 716,
+   "type": "math",
+   "text": "Mhold"
+  },
+  {
+   "id": 717,
+   "type": "para",
+   "text": "Datele de dimensionare (§2.5–2.6): ⟦Mech⟧ = 1,18 N·m, ⟦Mmax⟧ = 1,94 N·m, ⟦nmot⟧ = 2812 rot/min, ⟦Jext⟧ = 3,56·10⁻⁴ kg·m² cu piesă, ⟦Mhold⟧ = 1,28 N·m cu piesă. Preselecția (Îndrumar, pasul 3.1) pune patru condiții candidaților din tabelele A.1–A.2; la axa verticală se adaugă frâna. Raportul inerțiilor, pentru cei patru candidați din tabelul 3.1:"
+  },
+  {
+   "id": 718,
+   "type": "math",
+   "text": "JextJr=3,560,18=19,8"
+  },
+  {
+   "id": 719,
+   "type": "para",
+   "text": "⟦JextJr=3,560,18=19,8⟧"
+  },
+  {
+   "id": 720,
+   "type": "math",
+   "text": "JextJr=3,560,28=12,7"
+  },
+  {
+   "id": 721,
+   "type": "para",
+   "text": "⟦JextJr=3,560,28=12,7⟧"
+  },
+  {
+   "id": 722,
+   "type": "math",
+   "text": "JextJr=3,561,13=3,1"
+  },
+  {
+   "id": 723,
+   "type": "para",
+   "text": "⟦JextJr=3,561,13=3,1⟧"
+  },
+  {
+   "id": 724,
+   "type": "math",
+   "text": "JextJr=3,562,65=1,3"
+  },
+  {
+   "id": 725,
+   "type": "para",
+   "text": "⟦JextJr=3,562,65=1,3⟧"
+  },
+  {
+   "id": 726,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 727,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 728,
+   "type": "para",
+   "text": "unde: ⟦Jext⟧ = 3,56·10⁻⁴ kg·m² — inerția exterioară rotorului, cu piesă, aceeași pentru toți candidații (§2.5, tabelul 2.5); ⟦Jr⟧ = 0,18; 0,28; 1,13; 2,65·10⁻⁴ kg·m² — inerțiile rotoarelor SM-06-020, SM-06-040, SM-08-075, SM-10-100 (tabelul A.2); limita recomandată este 10. Cuplul cerut frânei, cu coeficientul de 1,5 pentru uzura garniturii și șocul la închidere:"
+  },
+  {
+   "id": 729,
+   "type": "math",
+   "text": "1,5 Mhold=1,5⋅1,276=1,91 N·m"
+  },
+  {
+   "id": 730,
+   "type": "para",
+   "text": "⟦1,5 Mhold=1,5⋅1,276=1,91 N·m⟧"
+  },
+  {
+   "id": 731,
+   "type": "math",
+   "text": "Mho"
+  },
+  {
+   "id": 732,
+   "type": "math",
+   "text": "1,2 Mmax"
+  },
+  {
+   "id": 733,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 734,
+   "type": "para",
+   "text": "unde: ⟦Mho⟧ = 1,276 N·m — cuplul de menținere cu piesă (§2.6); 1,5 — coeficientul cerut de Îndrumar (pasul 3.2). Cuplul de suprasarcină cerut, ⟦1,2 Mmax⟧, se recalculează pentru fiecare candidat cu ⟦Jr⟧ al lui (coloana din tabelul 3.1); pentru SM-08-075:"
+  },
+  {
+   "id": 735,
+   "type": "math",
+   "text": "1,2 Mmax=1,2⋅1,94=2,33 N·m"
+  },
+  {
+   "id": 736,
+   "type": "para",
+   "text": "⟦1,2 Mmax=1,2⋅1,94=2,33 N·m⟧"
+  },
+  {
+   "id": 737,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 738,
+   "type": "math",
+   "text": "PN"
+  },
+  {
+   "id": 739,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 740,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 741,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 742,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 743,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 744,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 745,
+   "type": "math",
+   "text": "Mfr"
+  },
+  {
+   "id": 746,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 1,94 N·m — cuplul de vârf cerut, din diagrama de sarcină cu rotorul SM-08-075 (tabelul 2.6); 1,2 — coeficientul de rezervă pentru frecările neevaluate și toleranțele de catalog (Îndrumar, pasul 3.2). Verdictele din tabelul 3.1: motorul de 0,2 kW cade la încălzire (1,17 > 0,64 N·m), la cuplul de vârf și la frână; motorul de 0,4 kW trece la cuplu și turație, dar are raportul inerțiilor 12,7 (> 10) și frâna de 1,3 N·m sub 1,91 N·m; motorul de 0,75 kW trece toate verificările. Adoptăm SM-08-075 cu frână (tabelele A.1–A.2): ⟦PN⟧ = 0,75 kW, ⟦nN⟧ = 3000 rot/min, ⟦MN⟧ = 2,39 N·m, ⟦Mmax⟧ = 7,16 N·m, ⟦IN⟧ = 5,1 A, ⟦kM⟧ = 0,47 N·m/A, ⟦Jr⟧ = 1,13·10⁻⁴ kg·m², ⟦Mfr⟧ = 2,5 N·m, 230/400 V."
+  },
+  {
+   "id": 747,
+   "type": "para",
+   "text": "Tabelul 3.1. Candidații pentru axa Z"
+  },
+  {
+   "id": 748,
+   "type": "table",
+   "rows": [
+    [
+     "Motor",
+     "⟦MN⟧ [N·m]",
+     "⟦Mmax⟧ [N·m]",
+     "⟦Jr⟧ [10⁻⁴]",
+     "⟦Jext/Jr⟧",
+     "⟦Mech⟧ (recalculat)",
+     "⟦1,2⋅Mmax⟧",
+     "⟦Mfr⟧",
+     "Verdict"
+    ],
+    [
+     "SM-06-020",
+     "0,64",
+     "1,92",
+     "0,18",
+     "19,8",
+     "1,17 > 0,64 ✗",
+     "2,19 > 1,92 ✗",
+     "1,3 ✗",
+     "✗"
+    ],
+    [
+     "SM-06-040",
+     "1,27",
+     "3,82",
+     "0,28",
+     "12,7 ✗",
+     "1,17 ✓",
+     "2,21 ✓",
+     "1,3 < 1,91 ✗",
+     "✗"
+    ],
+    [
+     "SM-08-075",
+     "2,39",
+     "7,16",
+     "1,13",
+     "3,1 ✓",
+     "1,18 ✓",
+     "2,33 ✓",
+     "2,5 ✓",
+     "✓"
+    ],
+    [
+     "SM-10-100",
+     "3,18",
+     "9,55",
+     "2,65",
+     "1,3 ✓",
+     "1,21 ✓",
+     "2,54 ✓",
+     "4,0 ✓",
+     "✓ (supradimensionat)"
+    ]
+   ]
+  },
+  {
+   "id": 749,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 750,
+   "type": "math",
+   "text": "Jfr"
+  },
+  {
+   "id": 751,
+   "type": "para",
+   "text": "Verificările finale ale motorului adoptat (Îndrumar, pasul 3.2), cu diagrama de sarcină recalculată cu ⟦Jr⟧ și ⟦Jfr⟧ reale (tabelul 2.6):"
+  },
+  {
+   "id": 752,
+   "type": "para",
+   "text": "încălzirea, cu cuplul echivalent pe întregul ciclu:"
+  },
+  {
+   "id": 753,
+   "type": "math",
+   "text": "Mech=1,18 N·m≤kamb MN=1,0⋅2,39=2,39 N·m"
+  },
+  {
+   "id": 754,
+   "type": "para",
+   "text": "⟦Mech=1,18 N·m≤kamb MN=1,0⋅2,39=2,39 N·m⟧"
+  },
+  {
+   "id": 755,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 756,
+   "type": "math",
+   "text": "kamb"
+  },
+  {
+   "id": 757,
+   "type": "math",
+   "text": "Tamb"
+  },
+  {
+   "id": 758,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 759,
+   "type": "para",
+   "text": "unde: ⟦Mech⟧ = 1,18 N·m (§2.6); ⟦kamb⟧ = 1,0 — coeficientul de derating termic, pentru că ⟦Tamb⟧ = 25 °C din fișă este sub 40 °C (valoare adoptată, Îndrumar, pasul 3.2); ⟦MN⟧ = 2,39 N·m — cuplul nominal SM-08-075 (tabelul A.1) ✓. Încărcarea:"
+  },
+  {
+   "id": 760,
+   "type": "math",
+   "text": "MechMN=1,182,39=0,49"
+  },
+  {
+   "id": 761,
+   "type": "para",
+   "text": "⟦MechMN=1,182,39=0,49⟧"
+  },
+  {
+   "id": 762,
+   "type": "para",
+   "text": "adică 49 %;"
+  },
+  {
+   "id": 763,
+   "type": "math",
+   "text": "1,2 Mmax"
+  },
+  {
+   "id": 764,
+   "type": "math",
+   "text": "Mmax,mot"
+  },
+  {
+   "id": 765,
+   "type": "para",
+   "text": "suprasarcina: ⟦1,2 Mmax⟧ = 2,33 N·m (calculat mai sus) ≤ ⟦Mmax,mot⟧ = 7,16 N·m (tabelul A.1) ✓;"
+  },
+  {
+   "id": 766,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 767,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 768,
+   "type": "para",
+   "text": "turația: ⟦nmot⟧ = 2812 rot/min (§2.4.1) ≤ ⟦nN⟧ = 3000 rot/min (tabelul A.1) ✓;"
+  },
+  {
+   "id": 769,
+   "type": "math",
+   "text": "Jext/Jr"
+  },
+  {
+   "id": 770,
+   "type": "para",
+   "text": "raportul inerțiilor: ⟦Jext/Jr⟧ = 3,1 (calculat mai sus) ≤ 10 ✓; în gol:"
+  },
+  {
+   "id": 771,
+   "type": "math",
+   "text": "JextJr=3,041,13=2,7"
+  },
+  {
+   "id": 772,
+   "type": "para",
+   "text": "⟦JextJr=3,041,13=2,7⟧"
+  },
+  {
+   "id": 773,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 774,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 775,
+   "type": "para",
+   "text": "unde: ⟦Jext⟧ = 3,04·10⁻⁴ kg·m² — inerția exterioară în gol (§2.5); ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² (tabelul A.2);"
+  },
+  {
+   "id": 776,
+   "type": "math",
+   "text": "Mfr"
+  },
+  {
+   "id": 777,
+   "type": "math",
+   "text": "1,5 Mhold"
+  },
+  {
+   "id": 778,
+   "type": "para",
+   "text": "frâna: ⟦Mfr⟧ = 2,5 N·m (tabelul A.2) ≥ ⟦1,5 Mhold⟧ = 1,91 N·m (calculat mai sus) ✓."
+  },
+  {
+   "id": 779,
+   "type": "para",
+   "text": "Puterea de vârf la motor:"
+  },
+  {
+   "id": 780,
+   "type": "math",
+   "text": "Pvârf=Mmax Ωmot=1,94⋅294,5=571 W"
+  },
+  {
+   "id": 781,
+   "type": "para",
+   "text": "⟦Pvârf=Mmax Ωmot=1,94⋅294,5=571 W⟧"
+  },
+  {
+   "id": 782,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 783,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 784,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 1,94 N·m — cuplul de vârf cerut (tabelul 2.6); ⟦Ωmot⟧ = 294,5 rad/s — viteza unghiulară a motorului la 2812 rot/min (§2.5). Încărcarea de 49 % nu este o rezervă „de siguranță”, ci prețul frânei și al raportului inerțiilor: motorul de 0,4 kW ar fi lucrat la 92 %."
+  },
+  {
+   "id": 785,
+   "type": "para",
+   "text": "3.2. Axa θ"
+  },
+  {
+   "id": 786,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 787,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 788,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 789,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 790,
+   "type": "para",
+   "text": "Datele (§2.5–2.6): ⟦Mech⟧ = 0,30 N·m, ⟦Mmax⟧ = 0,87 N·m, ⟦nmot⟧ = 2400 rot/min, ⟦Jext⟧ = 10,88·10⁻⁴ kg·m² cu piesă, 6,38·10⁻⁴ kg·m² în gol. Aici cuplul nu decide nimic (și motorul de 0,2 kW l-ar da); decide raportul inerțiilor, calculat pentru cei patru candidați din tabelul 3.2:"
+  },
+  {
+   "id": 791,
+   "type": "math",
+   "text": "JextJr=10,880,18=60"
+  },
+  {
+   "id": 792,
+   "type": "para",
+   "text": "⟦JextJr=10,880,18=60⟧"
+  },
+  {
+   "id": 793,
+   "type": "math",
+   "text": "JextJr=10,880,28=39"
+  },
+  {
+   "id": 794,
+   "type": "para",
+   "text": "⟦JextJr=10,880,28=39⟧"
+  },
+  {
+   "id": 795,
+   "type": "math",
+   "text": "JextJr=10,881,13=9,6"
+  },
+  {
+   "id": 796,
+   "type": "para",
+   "text": "⟦JextJr=10,881,13=9,6⟧"
+  },
+  {
+   "id": 797,
+   "type": "math",
+   "text": "JextJr=10,882,65=4,1"
+  },
+  {
+   "id": 798,
+   "type": "para",
+   "text": "⟦JextJr=10,882,65=4,1⟧"
+  },
+  {
+   "id": 799,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 800,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 801,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 802,
+   "type": "para",
+   "text": "unde: ⟦Jext⟧ = 10,88·10⁻⁴ kg·m² — inerția exterioară rotorului, cu piesă: reductorul plus coloana reflectată prin ⟦i⟧ = 120 (§2.5, tabelul 2.5); ⟦Jr⟧ = 0,18; 0,28; 1,13; 2,65·10⁻⁴ kg·m² — rotoarele SM-06-020, SM-06-040, SM-08-075, SM-10-100 (tabelul A.2). Adoptăm SM-08-075 (fără frână); raportul în gol:"
+  },
+  {
+   "id": 803,
+   "type": "math",
+   "text": "JextJr=6,381,13=5,6"
+  },
+  {
+   "id": 804,
+   "type": "para",
+   "text": "⟦JextJr=6,381,13=5,6⟧"
+  },
+  {
+   "id": 805,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 806,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 807,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 808,
+   "type": "math",
+   "text": "kambMN"
+  },
+  {
+   "id": 809,
+   "type": "para",
+   "text": "unde: ⟦Jext⟧ = 6,38·10⁻⁴ kg·m² — inerția exterioară în gol (§2.5); ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² (tabelul A.2). Raportul 9,6 cu piesă și 5,6 în gol este sub limita de 10. Cu alte cuvinte, alegem un motor de 0,75 kW pentru un cuplu de 0,3 N·m ca să avem un rotor destul de greu; este situația descrisă în Îndrumar la pasul 3.1. Verificările (pasul 3.2): (1) încălzirea, ⟦Mech⟧ = 0,30 N·m (§2.6) ≤ ⟦kambMN⟧ = 1,0 · 2,39 = 2,39 N·m ✓, cu încărcarea"
+  },
+  {
+   "id": 810,
+   "type": "math",
+   "text": "MechMN=0,302,39=0,13"
+  },
+  {
+   "id": 811,
+   "type": "para",
+   "text": "⟦MechMN=0,302,39=0,13⟧"
+  },
+  {
+   "id": 812,
+   "type": "para",
+   "text": "adică 13 %; (2) suprasarcina:"
+  },
+  {
+   "id": 813,
+   "type": "math",
+   "text": "1,2 Mmax=1,2⋅0,87=1,04 N·m≤Mmax,mot=7,16 N·m"
+  },
+  {
+   "id": 814,
+   "type": "para",
+   "text": "⟦1,2 Mmax=1,2⋅0,87=1,04 N·m≤Mmax,mot=7,16 N·m⟧"
+  },
+  {
+   "id": 815,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 816,
+   "type": "math",
+   "text": "Mmax,mot"
+  },
+  {
+   "id": 817,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 818,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 819,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 0,87 N·m — cuplul de vârf cerut (tabelul 2.7); ⟦Mmax,mot⟧ = 7,16 N·m — cuplul maxim al SM-08-075 (tabelul A.1) ✓; (3) turația: ⟦nmot⟧ = 2400 rot/min (§2.4.3) ≤ ⟦nN⟧ = 3000 rot/min ✓; (4) raportul inerțiilor: 9,6 ≤ 10 ✓; (5) fără frână — axa este orizontală, la oprire nu are de ținut niciun cuplu static, iar la cădere de tensiune coloana rămâne pe loc datorită frecării din lagăr și reductor. Motorul de 1,0 kW ar aduce raportul la 4,1 și ar permite o acordare mai strânsă a regulatorului; pentru cerința de 20 rot/min și ±0,1 mm el nu este necesar, dar este alternativa recomandată dacă timpul rotației ar trebui redus."
+  },
+  {
+   "id": 820,
+   "type": "para",
+   "text": "Tabelul 3.2. Candidații pentru axa θ"
+  },
+  {
+   "id": 821,
+   "type": "table",
+   "rows": [
+    [
+     "Motor",
+     "⟦Jr⟧ [10⁻⁴]",
+     "⟦Jext/Jr⟧ cu piesă",
+     "în gol",
+     "⟦Mech⟧",
+     "⟦1,2⋅Mmax⟧ vs ⟦Mmax,mot⟧",
+     "Verdict"
+    ],
+    [
+     "SM-06-020",
+     "0,18",
+     "60 ✗",
+     "35",
+     "0,28",
+     "0,98 ≤ 1,92 ✓",
+     "✗"
+    ],
+    [
+     "SM-06-040",
+     "0,28",
+     "39 ✗",
+     "23",
+     "0,28",
+     "0,99 ≤ 3,82 ✓",
+     "✗"
+    ],
+    [
+     "SM-08-075",
+     "1,13",
+     "9,6 ✓",
+     "5,6",
+     "0,30",
+     "1,04 ≤ 7,16 ✓",
+     "✓"
+    ],
+    [
+     "SM-10-100",
+     "2,65",
+     "4,1 ✓",
+     "2,4",
+     "0,34",
+     "1,13 ≤ 9,55 ✓",
+     "✓"
+    ]
+   ]
+  },
+  {
+   "id": 822,
+   "type": "para",
+   "text": "3.3. Axa R"
+  },
+  {
+   "id": 823,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 824,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 825,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 826,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 827,
+   "type": "para",
+   "text": "Datele (§2.5–2.6): ⟦Mech⟧ = 0,085 N·m, ⟦Mmax⟧ = 0,27 N·m, ⟦nmot⟧ = 2812 rot/min, ⟦Jext⟧ = 1,98·10⁻⁴ kg·m² cu piesă. Raportul inerțiilor pentru cei doi candidați mici:"
+  },
+  {
+   "id": 828,
+   "type": "math",
+   "text": "JextJr=1,980,18=11,0"
+  },
+  {
+   "id": 829,
+   "type": "para",
+   "text": "⟦JextJr=1,980,18=11,0⟧"
+  },
+  {
+   "id": 830,
+   "type": "math",
+   "text": "JextJr=1,980,28=7,1"
+  },
+  {
+   "id": 831,
+   "type": "para",
+   "text": "⟦JextJr=1,980,28=7,1⟧"
+  },
+  {
+   "id": 832,
+   "type": "math",
+   "text": "Jext"
+  },
+  {
+   "id": 833,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 834,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 835,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 836,
+   "type": "math",
+   "text": "nN"
+  },
+  {
+   "id": 837,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 838,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 839,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 840,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 841,
+   "type": "math",
+   "text": "kambMN"
+  },
+  {
+   "id": 842,
+   "type": "para",
+   "text": "unde: ⟦Jext⟧ = 1,98·10⁻⁴ kg·m² — inerția exterioară rotorului, cu piesă (§2.5, tabelul 2.5); ⟦Jr⟧ = 0,18·10⁻⁴ kg·m² (SM-06-020) și 0,28·10⁻⁴ kg·m² (SM-06-040) — inerțiile rotoarelor (tabelul A.2). Motorul de 0,2 kW trece la cuplu și turație, dar raportul inerțiilor este 11,0 (acceptabil, dar peste recomandarea de 10); motorul de 0,4 kW are raportul 7,1. Preferăm rezerva de reglaj și adoptăm SM-06-040 (tabelele A.1–A.2): ⟦MN⟧ = 1,27 N·m, ⟦Mmax⟧ = 3,82 N·m, ⟦nN⟧ = 3000 rot/min, ⟦IN⟧ = 2,6 A, ⟦kM⟧ = 0,49 N·m/A, ⟦Jr⟧ = 0,28·10⁻⁴ kg·m². Verificările (pasul 3.2): (1) încălzirea, ⟦Mech⟧ = 0,085 N·m ≤ ⟦kambMN⟧ = 1,0 · 1,27 = 1,27 N·m ✓, cu încărcarea"
+  },
+  {
+   "id": 843,
+   "type": "math",
+   "text": "MechMN=0,0851,27=0,07"
+  },
+  {
+   "id": 844,
+   "type": "para",
+   "text": "⟦MechMN=0,0851,27=0,07⟧"
+  },
+  {
+   "id": 845,
+   "type": "para",
+   "text": "adică 7 %; (2) suprasarcina:"
+  },
+  {
+   "id": 846,
+   "type": "math",
+   "text": "1,2 Mmax=1,2⋅0,27=0,32 N·m≤Mmax,mot=3,82 N·m"
+  },
+  {
+   "id": 847,
+   "type": "para",
+   "text": "⟦1,2 Mmax=1,2⋅0,27=0,32 N·m≤Mmax,mot=3,82 N·m⟧"
+  },
+  {
+   "id": 848,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 849,
+   "type": "math",
+   "text": "Mmax,mot"
+  },
+  {
+   "id": 850,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 0,27 N·m — cuplul de vârf cerut (tabelul 2.8); ⟦Mmax,mot⟧ = 3,82 N·m — cuplul maxim al SM-06-040 (tabelul A.1) ✓; (3) turația: 2812 ≤ 3000 rot/min ✓; (4) raportul inerțiilor: 7,1 ≤ 10 ✓; (5) fără frână. Motorul este folosit la 7 % din cuplul nominal — o rezervă mare, dictată de turație (pasul șurubului) și de inerție; un motor mai mic ar cere un pas de șurub mai mic, deci o turație mai mare decât cea nominală."
+  },
+  {
+   "id": 851,
+   "type": "para",
+   "text": "3.4. Verificarea reductorului axei θ"
+  },
+  {
+   "id": 852,
+   "type": "para",
+   "text": "Cu motorul adoptat și diagrama finală, reductorul RA-25 se verifică la trei limite (Îndrumar, pasul 3.4). Cuplul echivalent la ieșire, cu (2.17) aplicată cuplurilor din tabelul 2.3 (cele șase porțiuni de câte 0,5 s):"
+  },
+  {
+   "id": 853,
+   "type": "math",
+   "text": "Mout,ech=i​Mout,i2 tiTc=0,5⋅71,12+82+55,12+442+82+2827,2=27,6 N·m"
+  },
+  {
+   "id": 854,
+   "type": "para",
+   "text": "⟦Mout,ech=i​Mout,i2 tiTc=0,5⋅71,12+82+55,12+442+82+2827,2=27,6 N·m⟧"
+  },
+  {
+   "id": 855,
+   "type": "math",
+   "text": "Mout,i"
+  },
+  {
+   "id": 856,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 857,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 858,
+   "type": "math",
+   "text": "Mout,ech"
+  },
+  {
+   "id": 859,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 860,
+   "type": "math",
+   "text": "Mout,max"
+  },
+  {
+   "id": 861,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 862,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 863,
+   "type": "math",
+   "text": "nin,max"
+  },
+  {
+   "id": 864,
+   "type": "para",
+   "text": "unde: ⟦Mout,i⟧ — cuplul la ieșirea reductorului în fiecare porțiune (tabelul 2.3); ⟦ti⟧ = 0,5 s — durata porțiunii (§1.4); ⟦Tc⟧ = 7,2 s (§1.2). Verificările: ⟦Mout,ech⟧ = 27,6 N·m ≤ ⟦MN⟧ = 51 N·m (tabelul A.5) ✓; cuplul de vârf ⟦Mout,max⟧ = 71,1 N·m (tabelul 2.3) ≤ ⟦Mmax⟧ = 127 N·m ✓; turația de intrare ⟦nmot⟧ = 2400 rot/min (§2.4.3) ≤ ⟦nin,max⟧ = 5600 rot/min ✓. Încărcarea continuă și la vârf:"
+  },
+  {
+   "id": 865,
+   "type": "math",
+   "text": "Mout,echMN=27,651=0,54"
+  },
+  {
+   "id": 866,
+   "type": "para",
+   "text": "⟦Mout,echMN=27,651=0,54⟧"
+  },
+  {
+   "id": 867,
+   "type": "math",
+   "text": "Mout,maxMmax=71,1127=0,56"
+  },
+  {
+   "id": 868,
+   "type": "para",
+   "text": "⟦Mout,maxMmax=71,1127=0,56⟧"
+  },
+  {
+   "id": 869,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 870,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 871,
+   "type": "para",
+   "text": "unde: ⟦MN⟧ = 51 N·m și ⟦Mmax⟧ = 127 N·m — cuplul nominal și cuplul repetat de vârf ale RA-25 (tabelul A.5). Reductorul RA-25 este încărcat la 54 % continuu și 56 % la vârf."
+  },
+  {
+   "id": 872,
+   "type": "para",
+   "text": "3.5. Bilanțul de putere"
+  },
+  {
+   "id": 873,
+   "type": "math",
+   "text": "Mmax Ωmot"
+  },
+  {
+   "id": 874,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 875,
+   "type": "para",
+   "text": "Pentru fiecare axă se compară puterea nominală a motorului ales cu puterea de vârf cerută, ⟦Mmax Ωmot⟧, și cu puterea medie pe ciclu — energia motoare pe ciclu împărțită la ⟦Tc⟧ (Îndrumar, pasul 3.4). Puterile de vârf la motor, pentru axele θ și R (axa Z, 571 W, este calculată în §3.1):"
+  },
+  {
+   "id": 876,
+   "type": "math",
+   "text": "Pvârf=Mmax Ωmot=0,868⋅251=218 W"
+  },
+  {
+   "id": 877,
+   "type": "para",
+   "text": "⟦Pvârf=Mmax Ωmot=0,868⋅251=218 W⟧"
+  },
+  {
+   "id": 878,
+   "type": "math",
+   "text": "Pvârf=Mmax Ωmot=0,271⋅294,5=80 W"
+  },
+  {
+   "id": 879,
+   "type": "para",
+   "text": "⟦Pvârf=Mmax Ωmot=0,271⋅294,5=80 W⟧"
+  },
+  {
+   "id": 880,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 881,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 882,
+   "type": "math",
+   "text": "M"
+  },
+  {
+   "id": 883,
+   "type": "math",
+   "text": "Ωmot/2"
+  },
+  {
+   "id": 884,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 885,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 0,868 N·m (axa θ, tabelul 2.7) și 0,271 N·m (axa R, tabelul 2.8) — cuplurile de vârf; ⟦Ωmot⟧ = 251 rad/s (axa θ, §2.4.3) și 294,5 rad/s (axa R, §2.5) — vitezele unghiulare ale motoarelor. Energia motoare pe ciclu se adună pe fazele în care motorul dă putere (⟦M⟧ > 0), cu viteza unghiulară medie ⟦Ωmot/2⟧ pe rampe și ⟦Ωmot⟧ la mers uniform; coborârile axei Z sunt generatoare (energia lor merge în rezistorul de frânare, §4.3) și nu se adună. Axa Z, ridicarea cu piesă și ridicarea în gol (cuplurile din tabelul 2.6):"
+  },
+  {
+   "id": 886,
+   "type": "math",
+   "text": "E=∑Mi Ωi ti=1,938⋅147,3⋅0,267+1,385⋅294,5⋅0,267+0,832⋅147,3⋅0,267=218 J"
+  },
+  {
+   "id": 887,
+   "type": "para",
+   "text": "⟦E=∑Mi Ωi ti=1,938⋅147,3⋅0,267+1,385⋅294,5⋅0,267+0,832⋅147,3⋅0,267=218 J⟧"
+  },
+  {
+   "id": 888,
+   "type": "math",
+   "text": "E=∑Mi Ωi ti=1,662⋅147,3⋅0,267+1,170⋅294,5⋅0,267+0,679⋅147,3⋅0,267=184 J"
+  },
+  {
+   "id": 889,
+   "type": "para",
+   "text": "⟦E=∑Mi Ωi ti=1,662⋅147,3⋅0,267+1,170⋅294,5⋅0,267+0,679⋅147,3⋅0,267=184 J⟧"
+  },
+  {
+   "id": 890,
+   "type": "math",
+   "text": "Mi"
+  },
+  {
+   "id": 891,
+   "type": "math",
+   "text": "Ωi"
+  },
+  {
+   "id": 892,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 893,
+   "type": "math",
+   "text": "ti"
+  },
+  {
+   "id": 894,
+   "type": "para",
+   "text": "unde: ⟦Mi⟧ — cuplul motorului în porțiunile de accelerare, mers uniform și frânare ale ridicării (tabelul 2.6); ⟦Ωi⟧ = 147,3 rad/s pe rampe (jumătate din ⟦Ωmot⟧ = 294,5 rad/s, §2.5) și 294,5 rad/s la mers uniform; ⟦ti⟧ = 0,267 s — durata porțiunii (§1.4). În total 218 + 184 = 402 J pe ciclu, iar puterea medie:"
+  },
+  {
+   "id": 895,
+   "type": "math",
+   "text": "Pmed=∑ETc=4027,2=56 W"
+  },
+  {
+   "id": 896,
+   "type": "para",
+   "text": "⟦Pmed=∑ETc=4027,2=56 W⟧"
+  },
+  {
+   "id": 897,
+   "type": "math",
+   "text": "∑E"
+  },
+  {
+   "id": 898,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 899,
+   "type": "math",
+   "text": "Ωmot"
+  },
+  {
+   "id": 900,
+   "type": "para",
+   "text": "unde: ⟦∑E⟧ = 402 J — energia motoare a axei Z pe ciclu (calculată mai sus); ⟦Tc⟧ = 7,2 s (§1.2). Axele θ și R se calculează identic, cu cuplurile din tabelele 2.7 și 2.8 și cu ⟦Ωmot⟧ propriu; rezultatele sunt în tabelul 3.3."
+  },
+  {
+   "id": 901,
+   "type": "para",
+   "text": "Tabelul 3.3. Bilanțul de putere"
+  },
+  {
+   "id": 902,
+   "type": "table",
+   "rows": [
+    [
+     "Axa",
+     "Motor",
+     "⟦PN⟧ [kW]",
+     "⟦Pvârf⟧ la motor [W]",
+     "energia motoare pe ciclu [J]",
+     "⟦Pmed⟧ [W]",
+     "⟦Mech/MN⟧"
+    ],
+    [
+     "Z",
+     "SM-08-075 + frână",
+     "0,75",
+     "571",
+     "402",
+     "56",
+     "49 %"
+    ],
+    [
+     "θ",
+     "SM-08-075",
+     "0,75",
+     "218",
+     "113",
+     "16",
+     "13 %"
+    ],
+    [
+     "R",
+     "SM-06-040",
+     "0,40",
+     "80",
+     "36",
+     "5",
+     "7 %"
+    ],
+    [
+     "total",
+     "",
+     "1,90",
+     "",
+     "551",
+     "77",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": 903,
+   "type": "para",
+   "text": "Puterea instalată este suma puterilor nominale:"
+  },
+  {
+   "id": 904,
+   "type": "math",
+   "text": "Pinst=∑PN=0,75+0,75+0,40=1,90 kW"
+  },
+  {
+   "id": 905,
+   "type": "para",
+   "text": "⟦Pinst=∑PN=0,75+0,75+0,40=1,90 kW⟧"
+  },
+  {
+   "id": 906,
+   "type": "math",
+   "text": "PN"
+  },
+  {
+   "id": 907,
+   "type": "para",
+   "text": "unde: ⟦PN⟧ = 0,75 kW (SM-08-075, axele Z și θ) și 0,40 kW (SM-06-040, axa R) — puterile nominale ale motoarelor adoptate (tabelul A.1). Puterea mecanică medie este de 77 W, plus pierderile din motoare la menținere — la axa Z curentul de menținere cu piesă:"
+  },
+  {
+   "id": 908,
+   "type": "math",
+   "text": "I=MholdkM=1,280,47=2,7 A"
+  },
+  {
+   "id": 909,
+   "type": "para",
+   "text": "⟦I=MholdkM=1,280,47=2,7 A⟧"
+  },
+  {
+   "id": 910,
+   "type": "math",
+   "text": "Mhold"
+  },
+  {
+   "id": 911,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 912,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 913,
+   "type": "para",
+   "text": "unde: ⟦Mhold⟧ = 1,28 N·m — cuplul de menținere cu piesă (§2.6); ⟦kM⟧ = 0,47 N·m/A — constanta de cuplu a SM-08-075 (tabelul A.2); adică 53 % din ⟦IN⟧ = 5,1 A, timp de 2 s pe ciclu. Raportul dintre puterea instalată și cea medie:"
+  },
+  {
+   "id": 914,
+   "type": "math",
+   "text": "PinstPmed=190077=25"
+  },
+  {
+   "id": 915,
+   "type": "para",
+   "text": "⟦PinstPmed=190077=25⟧"
+  },
+  {
+   "id": 916,
+   "type": "math",
+   "text": "Pinst"
+  },
+  {
+   "id": 917,
+   "type": "math",
+   "text": "Pmed"
+  },
+  {
+   "id": 918,
+   "type": "para",
+   "text": "unde: ⟦Pinst⟧ = 1900 W (calculată mai sus); ⟦Pmed⟧ = 77 W — suma puterilor medii din tabelul 3.3. Raportul de 25 este tipic pentru roboți și justifică alegerea convertoarelor pe curent, nu pe puterea motoarelor."
+  },
+  {
+   "id": 919,
+   "type": "para",
+   "text": "4. Selectarea sistemului de acționare"
+  },
+  {
+   "id": 920,
+   "type": "para",
+   "text": "4.1. Argumentarea sistemului servo"
+  },
+  {
+   "id": 921,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 922,
+   "type": "math",
+   "text": "Mh"
+  },
+  {
+   "id": 923,
+   "type": "para",
+   "text": "Fișa prescrie servomotoare MSMP; argumentul cantitativ: axa Z cere ⟦Mmax⟧ = 1,94 N·m la 2812 rot/min și accelerații de 1100 rad/s² la motor. Cel mai mare motor pas cu pas din catalog, MPP-34-120 (tabelul A.3, ⟦Mh⟧ = 12 N·m), mai dispune la turația cerută, pe porțiunea hiperbolică a curbei cuplului (anexa A.2, peste 1500 rot/min), de:"
+  },
+  {
+   "id": 924,
+   "type": "math",
+   "text": "Mpull-out=0,11⋅1500nmot⋅Mh=0,11⋅15002812⋅12=0,70 N·m"
+  },
+  {
+   "id": 925,
+   "type": "para",
+   "text": "⟦Mpull-out=0,11⋅1500nmot⋅Mh=0,11⋅15002812⋅12=0,70 N·m⟧"
+  },
+  {
+   "id": 926,
+   "type": "para",
+   "text": "din care cuplul de proiectare este 60 %:"
+  },
+  {
+   "id": 927,
+   "type": "math",
+   "text": "0,6 Mpull-out=0,6⋅0,70=0,42 N·m"
+  },
+  {
+   "id": 928,
+   "type": "para",
+   "text": "⟦0,6 Mpull-out=0,6⋅0,70=0,42 N·m⟧"
+  },
+  {
+   "id": 929,
+   "type": "math",
+   "text": "Mh"
+  },
+  {
+   "id": 930,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 931,
+   "type": "math",
+   "text": "Mh"
+  },
+  {
+   "id": 932,
+   "type": "para",
+   "text": "unde: 0,11 — fracțiunea din ⟦Mh⟧ disponibilă la 1500 rot/min (curba din anexa A.2); ⟦nmot⟧ = 2812 rot/min — turația cerută de axa Z (§2.4.1); ⟦Mh⟧ = 12 N·m — cuplul de menținere al MPP-34-120 (tabelul A.3); 0,6 — coeficientul de proiectare al motoarelor pas cu pas (Îndrumar, pasul 3.3). Rezultatul este de cinci ori sub cei 1,94 N·m necesari. Invers, la limita de 600 rot/min a motorului pas cu pas, pasul de 16 mm ar da:"
+  },
+  {
+   "id": 933,
+   "type": "math",
+   "text": "vmax=nmot P60=600⋅0,01660=0,16 m/s"
+  },
+  {
+   "id": 934,
+   "type": "para",
+   "text": "⟦vmax=nmot P60=600⋅0,01660=0,16 m/s⟧"
+  },
+  {
+   "id": 935,
+   "type": "math",
+   "text": "nmot"
+  },
+  {
+   "id": 936,
+   "type": "math",
+   "text": "P"
+  },
+  {
+   "id": 937,
+   "type": "para",
+   "text": "unde: ⟦nmot⟧ = 600 rot/min — turația maximă utilă a MPP (Îndrumar, pasul 3.3); ⟦P⟧ = 0,016 m — pasul șurubului (§2.4.1). Cu motoare pas cu pas robotul ar trebui să fie deci de 4–5 ori mai lent, adică sub 150 de cicluri pe oră, față de cerința de 450. În plus, axa θ, cu 15 kg·m² la ieșire, nu poate fi comandată în buclă deschisă cu raport de inerții controlabil. Servoacționarea aduce și reacția de poziție (eroarea nu se acumulează), suprasarcina de 3× pentru accelerări, funcțiile de siguranță integrate (STO) și randamentul."
+  },
+  {
+   "id": 938,
+   "type": "para",
+   "text": "4.2. Servoconvertoarele"
+  },
+  {
+   "id": 939,
+   "type": "math",
+   "text": "Iech=Mech/kM"
+  },
+  {
+   "id": 940,
+   "type": "math",
+   "text": "1,2 Iv=1,2 Mmax/kM"
+  },
+  {
+   "id": 941,
+   "type": "para",
+   "text": "Familia 3 × 400 V (bus 560 V c.c.), tabelul A.9. Convertorul se alege pe curentul cerut de sarcină (Îndrumar, pasul 4.2): curentul echivalent ⟦Iech=Mech/kM⟧ și curentul de vârf cu rezerva de 20 %, ⟦1,2 Iv=1,2 Mmax/kM⟧. Axa Z:"
+  },
+  {
+   "id": 942,
+   "type": "math",
+   "text": "Iech=MechkM=1,180,47=2,51 A"
+  },
+  {
+   "id": 943,
+   "type": "para",
+   "text": "⟦Iech=MechkM=1,180,47=2,51 A⟧"
+  },
+  {
+   "id": 944,
+   "type": "math",
+   "text": "Iv=MmaxkM=1,940,47=4,12 A"
+  },
+  {
+   "id": 945,
+   "type": "para",
+   "text": "⟦Iv=MmaxkM=1,940,47=4,12 A⟧"
+  },
+  {
+   "id": 946,
+   "type": "math",
+   "text": "1,2 Iv=1,2⋅4,12=4,95 A"
+  },
+  {
+   "id": 947,
+   "type": "para",
+   "text": "⟦1,2 Iv=1,2⋅4,12=4,95 A⟧"
+  },
+  {
+   "id": 948,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 949,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 950,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 951,
+   "type": "para",
+   "text": "unde: ⟦Mech⟧ = 1,18 N·m și ⟦Mmax⟧ = 1,94 N·m — cuplul echivalent și cuplul de vârf ale axei Z (§2.6); ⟦kM⟧ = 0,47 N·m/A — constanta de cuplu a SM-08-075 (tabelul A.2); 1,2 — rezerva pentru vârf (Îndrumar, pasul 4.2). Axa θ, cu aceleași relații:"
+  },
+  {
+   "id": 952,
+   "type": "math",
+   "text": "Iech=MechkM=0,300,47=0,64 A"
+  },
+  {
+   "id": 953,
+   "type": "para",
+   "text": "⟦Iech=MechkM=0,300,47=0,64 A⟧"
+  },
+  {
+   "id": 954,
+   "type": "math",
+   "text": "Iv=MmaxkM=0,870,47=1,85 A"
+  },
+  {
+   "id": 955,
+   "type": "para",
+   "text": "⟦Iv=MmaxkM=0,870,47=1,85 A⟧"
+  },
+  {
+   "id": 956,
+   "type": "para",
+   "text": "Axa R:"
+  },
+  {
+   "id": 957,
+   "type": "math",
+   "text": "Iech=MechkM=0,0850,49=0,17 A"
+  },
+  {
+   "id": 958,
+   "type": "para",
+   "text": "⟦Iech=MechkM=0,0850,49=0,17 A⟧"
+  },
+  {
+   "id": 959,
+   "type": "math",
+   "text": "Iv=MmaxkM=0,270,49=0,55 A"
+  },
+  {
+   "id": 960,
+   "type": "para",
+   "text": "⟦Iv=MmaxkM=0,270,49=0,55 A⟧"
+  },
+  {
+   "id": 961,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 962,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 963,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 964,
+   "type": "para",
+   "text": "unde: ⟦Mech⟧ = 0,30 N·m și ⟦Mmax⟧ = 0,87 N·m (axa θ), 0,085 N·m și 0,27 N·m (axa R) — din §2.6; ⟦kM⟧ = 0,47 N·m/A (SM-08-075) și 0,49 N·m/A (SM-06-040) — tabelul A.2. Cu rezerva de 20 %, pe θ și pe R:"
+  },
+  {
+   "id": 965,
+   "type": "math",
+   "text": "1,2 Iv=1,2⋅1,85=2,2 A"
+  },
+  {
+   "id": 966,
+   "type": "para",
+   "text": "⟦1,2 Iv=1,2⋅1,85=2,2 A⟧"
+  },
+  {
+   "id": 967,
+   "type": "math",
+   "text": "1,2 Iv=1,2⋅0,55=0,66 A"
+  },
+  {
+   "id": 968,
+   "type": "para",
+   "text": "⟦1,2 Iv=1,2⋅0,55=0,66 A⟧"
+  },
+  {
+   "id": 969,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 970,
+   "type": "math",
+   "text": "Imax"
+  },
+  {
+   "id": 971,
+   "type": "math",
+   "text": "Rmin"
+  },
+  {
+   "id": 972,
+   "type": "math",
+   "text": "Iech"
+  },
+  {
+   "id": 973,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 974,
+   "type": "math",
+   "text": "1,2 Iv"
+  },
+  {
+   "id": 975,
+   "type": "math",
+   "text": "Imax"
+  },
+  {
+   "id": 976,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 977,
+   "type": "para",
+   "text": "Pentru toate trei axele este suficient SC-400-3 (⟦IN⟧ = 3 A, ⟦Imax⟧ = 9 A, motoare până la 1 kW, chopper intern 100 W, ⟦Rmin⟧ = 100 Ω, EtherCAT, STO): la axa Z, cea mai încărcată, ⟦Iech⟧ = 2,51 A ≤ ⟦IN⟧ = 3 A ✓ (84 %) și ⟦1,2 Iv⟧ = 4,95 A ≤ ⟦Imax⟧ = 9 A ✓. Convertorul este mai mic decât motorul (⟦IN⟧ = 5,1 A), deci cuplul de vârf disponibil pe axa Z devine cel permis de curentul maxim al convertorului:"
+  },
+  {
+   "id": 978,
+   "type": "math",
+   "text": "kM Imax=0,47⋅9=4,2 N·m"
+  },
+  {
+   "id": 979,
+   "type": "para",
+   "text": "⟦kM Imax=0,47⋅9=4,2 N·m⟧"
+  },
+  {
+   "id": 980,
+   "type": "math",
+   "text": "kM"
+  },
+  {
+   "id": 981,
+   "type": "math",
+   "text": "Imax"
+  },
+  {
+   "id": 982,
+   "type": "math",
+   "text": "1,2 Mmax"
+  },
+  {
+   "id": 983,
+   "type": "para",
+   "text": "unde: ⟦kM⟧ = 0,47 N·m/A (tabelul A.2); ⟦Imax⟧ = 9 A — curentul de vârf al SC-400-3 (tabelul A.9); tot peste ⟦1,2 Mmax⟧ = 2,33 N·m, deci verificarea (2) din §3.1 rămâne trecută și cu convertorul. Am ales soluția cu trei module de axă pe magistrala de curent continuu comună, alimentate de un modul de rețea cu filtru EMC integrat. Din ciclogramă se vede însă că, la acest robot, axele nu-și pot schimba energie între ele: axa Z coboară când θ și R stau, iar θ și R frânează când Z stă. Avantajul magistralei comune rămâne un singur redresor, un singur chopper și un singur rezistor de frânare pentru toate trei axele, plus cablarea mai simplă, nu recuperarea între axe."
+  },
+  {
+   "id": 984,
+   "type": "para",
+   "text": "4.3. Rezistorul de frânare"
+  },
+  {
+   "id": 985,
+   "type": "para",
+   "text": "Energia recuperată de axa Z la fiecare coborâre — energia potențială a masei neechilibrate plus energia cinetică frânată la sfârșitul cursei — se calculează cu (4.1) din Îndrumar, pentru ambele coborâri din ciclu. Cu piesă:"
+  },
+  {
+   "id": 986,
+   "type": "math",
+   "text": "Egen=FG hZ+12 m vmax2=466,0⋅0,4+12⋅47,5⋅0,752=200 J"
+  },
+  {
+   "id": 987,
+   "type": "para",
+   "text": "⟦Egen=FG hZ+12 m vmax2=466,0⋅0,4+12⋅47,5⋅0,752=200 J⟧"
+  },
+  {
+   "id": 988,
+   "type": "para",
+   "text": "În gol:"
+  },
+  {
+   "id": 989,
+   "type": "math",
+   "text": "Egen=FG hZ+12 m vmax2=387,5⋅0,4+12⋅39,5⋅0,752=166 J"
+  },
+  {
+   "id": 990,
+   "type": "para",
+   "text": "⟦Egen=FG hZ+12 m vmax2=387,5⋅0,4+12⋅39,5⋅0,752=166 J⟧"
+  },
+  {
+   "id": 991,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 992,
+   "type": "math",
+   "text": "hZ"
+  },
+  {
+   "id": 993,
+   "type": "math",
+   "text": "m=mΣZ"
+  },
+  {
+   "id": 994,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 995,
+   "type": "para",
+   "text": "unde: ⟦FG⟧ = 466,0 N cu piesă, 387,5 N în gol — greutatea neechilibrată (§2.2); ⟦hZ⟧ = 0,4 m — cursa axei Z (fișa individuală); ⟦m=mΣZ⟧ = 47,5 kg cu piesă, 39,5 kg în gol — masa în mișcare (§2.1); ⟦vmax⟧ = 0,75 m/s — viteza maximă (§1.4). Termenii, separat: potențial 186,4 J și cinetic 13,4 J cu piesă, 155 J și 11 J în gol. Pe ciclu, în total:"
+  },
+  {
+   "id": 996,
+   "type": "math",
+   "text": "∑Egen=200+166=366 J"
+  },
+  {
+   "id": 997,
+   "type": "para",
+   "text": "⟦∑Egen=200+166=366 J⟧"
+  },
+  {
+   "id": 998,
+   "type": "para",
+   "text": "acoperitor: pierderile din șurub și motor rețin de fapt o parte. Puterea medie de frânare:"
+  },
+  {
+   "id": 999,
+   "type": "math",
+   "text": "Pbr,med=∑EgenTc=3667,2=51 W"
+  },
+  {
+   "id": 1000,
+   "type": "para",
+   "text": "⟦Pbr,med=∑EgenTc=3667,2=51 W⟧"
+  },
+  {
+   "id": 1001,
+   "type": "math",
+   "text": "∑Egen"
+  },
+  {
+   "id": 1002,
+   "type": "math",
+   "text": "Tc"
+  },
+  {
+   "id": 1003,
+   "type": "math",
+   "text": "FGvmax"
+  },
+  {
+   "id": 1004,
+   "type": "para",
+   "text": "unde: ⟦∑Egen⟧ = 366 J — energia recuperată pe ciclu (calculată mai sus); ⟦Tc⟧ = 7,2 s (§1.2). Puterea de vârf, la coborârea cu piesă în mers uniform, când toată puterea ⟦FGvmax⟧ este generată:"
+  },
+  {
+   "id": 1005,
+   "type": "math",
+   "text": "Pgen,max=FG vmax=466,0⋅0,75=350 W"
+  },
+  {
+   "id": 1006,
+   "type": "para",
+   "text": "⟦Pgen,max=FG vmax=466,0⋅0,75=350 W⟧"
+  },
+  {
+   "id": 1007,
+   "type": "math",
+   "text": "FG"
+  },
+  {
+   "id": 1008,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 1009,
+   "type": "para",
+   "text": "unde: ⟦FG⟧ = 466,0 N (§2.2); ⟦vmax⟧ = 0,75 m/s (§1.4). Rezistorul trebuie să poată prelua acest vârf, deci:"
+  },
+  {
+   "id": 1010,
+   "type": "math",
+   "text": "R≤Udc2Pgen,max=5602350=897 Ω"
+  },
+  {
+   "id": 1011,
+   "type": "para",
+   "text": "⟦R≤Udc2Pgen,max=5602350=897 Ω⟧"
+  },
+  {
+   "id": 1012,
+   "type": "math",
+   "text": "Udc"
+  },
+  {
+   "id": 1013,
+   "type": "math",
+   "text": "Pgen,max"
+  },
+  {
+   "id": 1014,
+   "type": "math",
+   "text": "Rmin"
+  },
+  {
+   "id": 1015,
+   "type": "para",
+   "text": "unde: ⟦Udc⟧ = 560 V — tensiunea nominală a circuitului intermediar al familiei 3 × 400 V (tabelul A.9); ⟦Pgen,max⟧ = 350 W (calculată mai sus). Rezistorul poate avea deci orice valoare între ⟦Rmin⟧ = 100 Ω (limita chopperului SC-400-3, tabelul A.9) și 897 Ω. Rezistorul intern de 100 W al convertorului (sau al modulului de rețea) acoperă cu rezervă de 2 ori puterea medie de 51 W. Energia cinetică a axelor θ și R la frânare se adaugă:"
+  },
+  {
+   "id": 1016,
+   "type": "math",
+   "text": "E=12 Jout Ωmax2=12⋅15,08⋅2,0942=33 J"
+  },
+  {
+   "id": 1017,
+   "type": "para",
+   "text": "⟦E=12 Jout Ωmax2=12⋅15,08⋅2,0942=33 J⟧"
+  },
+  {
+   "id": 1018,
+   "type": "math",
+   "text": "E=12 mΣR vmax2=12⋅22,5⋅0,752=6 J"
+  },
+  {
+   "id": 1019,
+   "type": "para",
+   "text": "⟦E=12 mΣR vmax2=12⋅22,5⋅0,752=6 J⟧"
+  },
+  {
+   "id": 1020,
+   "type": "math",
+   "text": "Jout"
+  },
+  {
+   "id": 1021,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 1022,
+   "type": "math",
+   "text": "mΣR"
+  },
+  {
+   "id": 1023,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 1024,
+   "type": "para",
+   "text": "unde: ⟦Jout⟧ = 15,08 kg·m² și ⟦Ωmax⟧ = 2,094 rad/s — inerția și viteza unghiulară ale axei θ cu piesă (§2.1, §1.4); ⟦mΣR⟧ = 22,5 kg și ⟦vmax⟧ = 0,75 m/s — masa și viteza axei R cu piesă (§2.1, §1.4). Chiar cu ele, puterea medie rămâne sub 100 W. Nu este necesar rezistor extern."
+  },
+  {
+   "id": 1025,
+   "type": "para",
+   "text": "4.4. Traductoarele de poziție"
+  },
+  {
+   "id": 1026,
+   "type": "para",
+   "text": "Adoptăm encodere absolute multitură EA-20-12 (2²⁰ poziții/rot × 4096 ture) integrate în motoare, pe toate axele: robotul poate fi oprit oriunde (inclusiv cu piesa în prehensor) și repornit fără referențiere, ceea ce la o presă alimentată în două schimburi înseamnă minute câștigate la fiecare oprire. Rezoluția cerută la organul de lucru este a cincea parte din repetabilitate:"
+  },
+  {
+   "id": 1027,
+   "type": "math",
+   "text": "Δs5=0,15=0,02 mm"
+  },
+  {
+   "id": 1028,
+   "type": "para",
+   "text": "⟦Δs5=0,15=0,02 mm⟧"
+  },
+  {
+   "id": 1029,
+   "type": "para",
+   "text": "unde: Δs = 0,1 mm — repetabilitatea de poziționare cerută la prehensor (fișa individuală). Rezoluția obținută, cu (4.2) din Îndrumar — axele Z și R (deplasarea la o rotație a motorului este pasul șurubului):"
+  },
+  {
+   "id": 1030,
+   "type": "math",
+   "text": "Δsrez=P220=161 048 576=1,5⋅10-5 mm"
+  },
+  {
+   "id": 1031,
+   "type": "para",
+   "text": "⟦Δsrez=P220=161 048 576=1,5⋅10-5 mm⟧"
+  },
+  {
+   "id": 1032,
+   "type": "math",
+   "text": "2π/i"
+  },
+  {
+   "id": 1033,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 1034,
+   "type": "para",
+   "text": "axa θ (deplasarea prehensorului la o rotație a motorului este unghiul ⟦2π/i⟧ înmulțit cu ⟦Rmax⟧):"
+  },
+  {
+   "id": 1035,
+   "type": "math",
+   "text": "Δsrez=2π/i Rmax220=2π/120⋅9001 048 576=4,5⋅10-5 mm"
+  },
+  {
+   "id": 1036,
+   "type": "para",
+   "text": "⟦Δsrez=2π/i Rmax220=2π/120⋅9001 048 576=4,5⋅10-5 mm⟧"
+  },
+  {
+   "id": 1037,
+   "type": "math",
+   "text": "P"
+  },
+  {
+   "id": 1038,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1039,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 1040,
+   "type": "para",
+   "text": "unde: ⟦P⟧ = 16 mm — pasul șurubului (§2.4.1); 2²⁰ = 1 048 576 — numărul de poziții pe rotație al encoderului absolut de 20 de biți EA-20-12 (tabelul A.11); ⟦i⟧ = 120 — raportul reductorului (§2.4.3); ⟦Rmax⟧ = 900 mm — raza maximă a brațului, în milimetri (fișa individuală). Toate ≪ 0,02 mm ✓. Precizia la prehensor este limitată de mișcarea pierdută a reductorului armonic (0,26 mm, compensată, §2.4.3) și de elasticitatea lui la torsiune, nu de traductor; pentru cerințe mai strânse ar fi necesar un encoder pe axa de ieșire a coloanei (buclă dublă). Senzori suplimentari: senzori inductivi de referință pe fiecare axă (verificarea poziției absolute la pornire), senzor „piesă prinsă” (piesa între bacuri) și senzori de poziție a bacurilor prehensorului, senzor optic „piesă în A”, semnal „presa liberă” de la automatul presei."
+  },
+  {
+   "id": 1041,
+   "type": "para",
+   "text": "4.5. Alimentarea"
+  },
+  {
+   "id": 1042,
+   "type": "math",
+   "text": "Pinst"
+  },
+  {
+   "id": 1043,
+   "type": "para",
+   "text": "Puterea instalată este ⟦Pinst⟧ = 1,9 kW (§3.5); puterea aparentă cerută rețelei se estimează cu randamentul global și factorul de putere al redresorului, redusă cu factorul de simultaneitate al ciclului intermitent (Îndrumar, pasul 4.5):"
+  },
+  {
+   "id": 1044,
+   "type": "math",
+   "text": "S=Pinstη cosφ⋅0,7=1,90,85⋅0,9⋅0,7=1,7 kVA"
+  },
+  {
+   "id": 1045,
+   "type": "para",
+   "text": "⟦S=Pinstη cosφ⋅0,7=1,90,85⋅0,9⋅0,7=1,7 kVA⟧"
+  },
+  {
+   "id": 1046,
+   "type": "math",
+   "text": "Pinst"
+  },
+  {
+   "id": 1047,
+   "type": "para",
+   "text": "unde: ⟦Pinst⟧ = 1,9 kW — suma puterilor nominale ale motoarelor (§3.5); η = 0,85 — randamentul global motor + convertor (valoare adoptată, Îndrumar, pasul 4.5); cosφ = 0,9 — factorul de putere al redresorului cu bobină de rețea (valoare adoptată, Îndrumar, pasul 4.5); 0,7 — factorul de simultaneitate, pentru că axele nu accelerează toate în același timp (valoare adoptată din intervalul 0,6–0,7 al Îndrumarului). Curentul de linie corespunzător:"
+  },
+  {
+   "id": 1048,
+   "type": "math",
+   "text": "I=S3 U=17003⋅400=2,5 A"
+  },
+  {
+   "id": 1049,
+   "type": "para",
+   "text": "⟦I=S3 U=17003⋅400=2,5 A⟧"
+  },
+  {
+   "id": 1050,
+   "type": "math",
+   "text": "S"
+  },
+  {
+   "id": 1051,
+   "type": "math",
+   "text": "U"
+  },
+  {
+   "id": 1052,
+   "type": "para",
+   "text": "unde: ⟦S⟧ = 1700 VA (calculată mai sus); ⟦U⟧ = 400 V — tensiunea de linie a rețelei (fișa individuală). Modul de rețea 3 × 400 V cu filtru EMC, întreruptor automat 3P 10 A curba C (curba C pentru curentul de încărcare a condensatoarelor busului la pornire), protecție diferențială de tip B 30 mA, sursă 24 V c.c. / 5 A (PLC, I/O, frână 24 V/0,6 A, senzori, electrovalve). Cabluri ecranate pentru motoare (1,5 mm²) și encodere, tip flexibil pentru lanț portcablu pe axele Z și R."
+  },
+  {
+   "id": 1053,
+   "type": "para",
+   "text": "4.6. Lista de aparate"
+  },
+  {
+   "id": 1054,
+   "type": "para",
+   "text": "Tabelul 4.1. Lista de aparate"
+  },
+  {
+   "id": 1055,
+   "type": "table",
+   "rows": [
+    [
+     "Poz.",
+     "Denumire",
+     "Tip",
+     "Parametri",
+     "Buc."
+    ],
+    [
+     "1",
+     "servomotor axa Z, cu frână și encoder absolut",
+     "SM-08-075 + frână",
+     "0,75 kW, 3000 rot/min, 2,39 N·m, ⟦Mfr⟧ 2,5 N·m, EA-20-12",
+     "1"
+    ],
+    [
+     "2",
+     "servomotor axa θ, cu encoder absolut",
+     "SM-08-075",
+     "0,75 kW, 3000 rot/min, 2,39 N·m",
+     "1"
+    ],
+    [
+     "3",
+     "servomotor axa R, cu encoder absolut",
+     "SM-06-040",
+     "0,4 kW, 3000 rot/min, 1,27 N·m",
+     "1"
+    ],
+    [
+     "4",
+     "reductor armonic axa θ",
+     "RA-25, i = 120",
+     "51 / 127 N·m",
+     "1"
+    ],
+    [
+     "5",
+     "șurub cu bile axa Z, cu piuliță și lagăre",
+     "ȘB 16×16, L = 550 mm",
+     "⟦Ca⟧ 6400 N",
+     "1"
+    ],
+    [
+     "6",
+     "șurub cu bile axa R, cu piuliță și lagăre",
+     "ȘB 16×16, L = 650 mm",
+     "⟦Ca⟧ 6400 N",
+     "1"
+    ],
+    [
+     "7",
+     "cuplă elastică cu burduf, motor–șurub",
+     "d = 14/12 mm",
+     "0,2·10⁻⁴ kg·m²",
+     "2"
+    ],
+    [
+     "8",
+     "modul de rețea cu filtru EMC și chopper de frânare",
+     "3 × 400 V",
+     "2 kW, rezistor intern 100 W",
+     "1"
+    ],
+    [
+     "9",
+     "modul de axă (servoconvertor)",
+     "SC-400-3",
+     "3 / 9 A, EtherCAT, STO",
+     "3"
+    ],
+    [
+     "10",
+     "PLC cu funcții de mișcare, master EtherCAT",
+     "—",
+     "3 axe interpolate, ciclu 1 ms",
+     "1"
+    ],
+    [
+     "11",
+     "module I/O digitale",
+     "24 V c.c.",
+     "16 DI + 16 DO",
+     "1"
+    ],
+    [
+     "12",
+     "panou operator HMI",
+     "7”",
+     "Ethernet",
+     "1"
+    ],
+    [
+     "13",
+     "releu de siguranță",
+     "PL d, cat. 3",
+     "2 canale, 3 ieșiri de siguranță",
+     "1"
+    ],
+    [
+     "14",
+     "buton de oprire de urgență",
+     "2 NC",
+     "—",
+     "2"
+    ],
+    [
+     "15",
+     "comutator de siguranță ușă gard, cu blocare",
+     "2 canale",
+     "—",
+     "1"
+    ],
+    [
+     "16",
+     "limitator de cursă de siguranță (acțiune pozitivă)",
+     "NC",
+     "—",
+     "6"
+    ],
+    [
+     "17",
+     "senzor inductiv de referință",
+     "PNP, 24 V",
+     "—",
+     "3"
+    ],
+    [
+     "18",
+     "prehensor pneumatic cu senzori de poziție și electrovalvă 5/2",
+     "—",
+     "8 kg, 24 V",
+     "1"
+    ],
+    [
+     "19",
+     "senzor optic „piesă în A”",
+     "PNP",
+     "—",
+     "1"
+    ],
+    [
+     "20",
+     "sursă 24 V c.c.",
+     "5 A",
+     "—",
+     "1"
+    ],
+    [
+     "21",
+     "întreruptor automat 3P, protecție diferențială tip B",
+     "10 A, 30 mA",
+     "—",
+     "1+1"
+    ],
+    [
+     "22",
+     "coloană de semnalizare (verde/galben/roșu + sirenă)",
+     "24 V",
+     "—",
+     "1"
+    ],
+    [
+     "23",
+     "contactor principal (treapta a doua a opririi de urgență), cu contact auxiliar de diagnoză",
+     "3P, AC-3",
+     "9 A, bobină 24 V c.c.",
+     "1"
+    ],
+    [
+     "24",
+     "panou mobil de reglaj cu butoane cu acționare menținută (hold-to-run) și dispozitiv de validare (enabling switch); butoane START/STOP/RESET, comutator de mod cu cheie",
+     "—",
+     "24 V c.c.",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": 1056,
+   "type": "para",
+   "text": "5. Schema de comandă și automatizare"
+  },
+  {
+   "id": 1057,
+   "type": "para",
+   "text": "5.1. Arhitectura sistemului"
+  },
+  {
+   "id": 1058,
+   "type": "para",
+   "text": "Sistemul este organizat pe trei niveluri: (1) PLC cu funcții de mișcare (poz. 10), care execută logica ciclului, generează traiectoriile celor trei axe (profil trapezoidal cu limitarea șocului, interpolare θ–R cu sosire simultană) și comunică cu automatul presei; (2) trei module de axă SC-400-3 pe magistrala EtherCAT (ciclu 1 ms, sincronizare cu ceas distribuit), care închid buclele de curent și viteză și, în modul „poziție ciclică sincronă”, bucla de poziție; (3) modulele I/O, HMI și circuitul de siguranță. Referințele de poziție se trimit fiecărei axe la fiecare milisecundă; sincronizarea celor trei axe este asigurată de ceasul distribuit al magistralei, cu jitter sub 1 µs."
+  },
+  {
+   "id": 1059,
+   "type": "para",
+   "text": "5.2. Structura de reglare a axelor"
+  },
+  {
+   "id": 1060,
+   "type": "math",
+   "text": "id"
+  },
+  {
+   "id": 1061,
+   "type": "math",
+   "text": "iq"
+  },
+  {
+   "id": 1062,
+   "type": "math",
+   "text": "c"
+  },
+  {
+   "id": 1063,
+   "type": "para",
+   "text": "Fiecare axă are structura în cascadă din fig. 5.1: regulator de curent PI pe componentele ⟦id⟧, ⟦iq⟧ (bandă ≈ 1,5 kHz), regulator de viteză PI (bandă țintă 150–250 Hz), regulator de poziție proporțional (bandă 30–50 Hz), cu feed-forward de viteză și de accelerație din generatorul de traiectorie. Limitele de acordare: axa Z (raport inerții 3,1, șurub scurt și rigid) admite banda maximă; axa R (raport 7,1) la fel; axa θ (raport 9,6, reductor armonic cu elasticitate la torsiune) cere o bandă de viteză mai mică (≈ 100 Hz) și filtru notch pe rezonanța de torsiune. Rigiditatea la torsiune a RA-25 este de ordinul ⟦c⟧ = 10⁴ N·m/rad; inerția motorului reflectată la ieșirea reductorului:"
+  },
+  {
+   "id": 1064,
+   "type": "math",
+   "text": "Jr i2=1,13⋅10-4⋅1202=1,6 kg·m2"
+  },
+  {
+   "id": 1065,
+   "type": "para",
+   "text": "⟦Jr i2=1,13⋅10-4⋅1202=1,6 kg·m2⟧"
+  },
+  {
+   "id": 1066,
+   "type": "para",
+   "text": "iar sistemul cu două mase motor–reductor–coloană are frecvența de rezonanță:"
+  },
+  {
+   "id": 1067,
+   "type": "math",
+   "text": "fe=12πc1Jr i2+1Jout=12π104⋅11,6+115,08=13 Hz"
+  },
+  {
+   "id": 1068,
+   "type": "para",
+   "text": "⟦fe=12πc1Jr i2+1Jout=12π104⋅11,6+115,08=13 Hz⟧"
+  },
+  {
+   "id": 1069,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 1070,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1071,
+   "type": "math",
+   "text": "c"
+  },
+  {
+   "id": 1072,
+   "type": "math",
+   "text": "Jout"
+  },
+  {
+   "id": 1073,
+   "type": "para",
+   "text": "unde: ⟦Jr⟧ = 1,13·10⁻⁴ kg·m² — inerția rotorului SM-08-075 (tabelul A.2); ⟦i⟧ = 120 — raportul reductorului (§2.4.3); ⟦c⟧ = 10⁴ N·m/rad — rigiditatea la torsiune a reductorului armonic, ordin de mărime de catalog (valoare adoptată); ⟦Jout⟧ = 15,08 kg·m² — inerția coloanei cu piesă, la ieșire (§2.1). Rezonanța la 13 Hz este sub banda dorită a buclei de viteză, de aceea filtrul notch și banda redusă. Acordarea se face prin autotuning cu piesă în prehensor, apoi verificare cu răspuns la treaptă (suprareglaj ≤ 5 %, timp de stabilizare în fereastra de ±0,05 mm ≤ 50 ms)."
+  },
+  {
+   "id": 1074,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 1075,
+   "type": "para",
+   "text": "Figura 5.1. Structura de reglare în cascadă a unei axe."
+  },
+  {
+   "id": 1076,
+   "type": "para",
+   "text": "5.3. Secvența ciclului și lista de intrări/ieșiri"
+  },
+  {
+   "id": 1077,
+   "type": "para",
+   "text": "Diagrama stărilor (fig. 5.2) are stările S0 (repaus/inițializare), S1–S9 (mișcările și pauzele ciclului, contorizarea) și tranzițiile condiționate de „poziție atinsă” (fereastra de ±0,05 mm pe axele liniare, ±0,01° pe θ, timp de stabilizare 50 ms) și de senzorii prehensorului. Interblocări: S1 (coborâre la A) numai dacă θ și R sunt în fereastra lui A, prehensorul este deschis și senzorul „piesă în A” este activ; S5 (coborâre la B) numai dacă „presa liberă” este activ; deschiderea prehensorului numai la Z jos și viteză zero; nicio mișcare fără referențiere validă, fără ușa gardului închisă și fără releul de siguranță armat. Stările de serviciu: referențiere, manual (jog cu viteză redusă ≤ 250 mm/s), oprire la sfârșit de ciclu, eroare (mesaj pe HMI, robot oprit în poziția curentă cu frâna Z închisă)."
+  },
+  {
+   "id": 1078,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 1079,
+   "type": "para",
+   "text": "Figura 5.2. Diagrama stărilor ciclului."
+  },
+  {
+   "id": 1080,
+   "type": "para",
+   "text": "Tabelul 5.1. Lista semnalelor de intrare/ieșire (15 DI și 7 DO utilizate din cele 16 + 16 ale modulului de la poz. 11)"
+  },
+  {
+   "id": 1081,
+   "type": "table",
+   "rows": [
+    [
+     "Semnal",
+     "Tip",
+     "Sursa / destinația"
+    ],
+    [
+     "referință axa Z, θ, R",
+     "DI ×3",
+     "senzori inductivi (poz. 17)"
+    ],
+    [
+     "limitator de cursă +/− pe Z, θ, R",
+     "prin releul de siguranță",
+     "poz. 16"
+    ],
+    [
+     "piesă în A",
+     "DI",
+     "senzor optic (poz. 19)"
+    ],
+    [
+     "presa liberă / piesă depusă",
+     "DI / DO",
+     "automatul presei"
+    ],
+    [
+     "prehensor închis / deschis / piesă prinsă",
+     "DI ×3",
+     "senzori prehensor (poz. 18)"
+    ],
+    [
+     "START, STOP, RESET, AUTO/MANUAL",
+     "DI ×4",
+     "butoane și comutator de mod (poz. 24)"
+    ],
+    [
+     "ușă gard închisă, oprire de urgență, releu de siguranță armat",
+     "DI ×3 (informative)",
+     "circuitul de siguranță"
+    ],
+    [
+     "prehensor: închide / deschide",
+     "DO ×2",
+     "electrovalvă 5/2"
+    ],
+    [
+     "lampă verde / galbenă / roșie, sirenă",
+     "DO ×4",
+     "coloana de semnalizare"
+    ],
+    [
+     "frâna Z",
+     "prin modulul de axă",
+     "SC-400-3 (Z)"
+    ],
+    [
+     "referințe de poziție, poziții reale, cupluri, stări, STO-feedback",
+     "EtherCAT",
+     "module de axă"
+    ]
+   ]
+  },
+  {
+   "id": 1082,
+   "type": "para",
+   "text": "5.4. Referențierea, limitele software și parametrii ciclului"
+  },
+  {
+   "id": 1083,
+   "type": "math",
+   "text": "sfr=vmax2/2a"
+  },
+  {
+   "id": 1084,
+   "type": "para",
+   "text": "La punerea în funcțiune, fiecare axă se referențiază pe senzorul inductiv cu viteză redusă (50 mm/s, respectiv 2°/s), apoi pe impulsul de zero al encoderului; offsetul se memorează în encoderul absolut multitură, iar la fiecare pornire ulterioară se verifică doar plauzibilitatea poziției față de senzorul de referință. Marja dintre limita software și limitatorul hard este o distanță de frânare (Îndrumar, pasul 5.4). Cu decelerația profilului, ⟦sfr=vmax2/2a⟧, pe axele Z și R:"
+  },
+  {
+   "id": 1085,
+   "type": "math",
+   "text": "sfr=vmax22 a=0,7522⋅2,81=0,10 m"
+  },
+  {
+   "id": 1086,
+   "type": "para",
+   "text": "⟦sfr=vmax22 a=0,7522⋅2,81=0,10 m⟧"
+  },
+  {
+   "id": 1087,
+   "type": "math",
+   "text": "sfr=vmax22 a=0,7522⋅2,25=0,125 m"
+  },
+  {
+   "id": 1088,
+   "type": "para",
+   "text": "⟦sfr=vmax22 a=0,7522⋅2,25=0,125 m⟧"
+  },
+  {
+   "id": 1089,
+   "type": "para",
+   "text": "iar pe axa θ, unghiul de frânare:"
+  },
+  {
+   "id": 1090,
+   "type": "math",
+   "text": "θfr=Ωmax22 ε=2,09422⋅4,19=0,52 rad"
+  },
+  {
+   "id": 1091,
+   "type": "para",
+   "text": "⟦θfr=Ωmax22 ε=2,09422⋅4,19=0,52 rad⟧"
+  },
+  {
+   "id": 1092,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 1093,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 1094,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 1095,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 1096,
+   "type": "para",
+   "text": "unde: ⟦vmax⟧ = 0,75 m/s — viteza maximă a axelor Z și R (§1.4); ⟦a⟧ = 2,81 m/s² (Z) și 2,25 m/s² (R) — accelerația profilului (§1.4); ⟦Ωmax⟧ = 2,094 rad/s și ε = 4,19 rad/s² — viteza și accelerația unghiulară ale axei θ (§1.4); 0,52 rad = 30°. Aceste distanțe sunt prea mari ca să fie lăsate ca rezervă mecanică. De aceea oprirea la limita software se parametrizează cu decelerația de oprire rapidă a convertorului, pe axele liniare de trei ori mai mare decât ⟦a⟧:"
+  },
+  {
+   "id": 1097,
+   "type": "math",
+   "text": "aqs=3 a=3⋅2,81=8,44 m/s2"
+  },
+  {
+   "id": 1098,
+   "type": "para",
+   "text": "⟦aqs=3 a=3⋅2,81=8,44 m/s2⟧"
+  },
+  {
+   "id": 1099,
+   "type": "math",
+   "text": "aqs=3 a=3⋅2,25=6,75 m/s2"
+  },
+  {
+   "id": 1100,
+   "type": "para",
+   "text": "⟦aqs=3 a=3⋅2,25=6,75 m/s2⟧"
+  },
+  {
+   "id": 1101,
+   "type": "math",
+   "text": "a"
+  },
+  {
+   "id": 1102,
+   "type": "para",
+   "text": "unde: ⟦a⟧ = 2,81 m/s² (Z) și 2,25 m/s² (R) — accelerația profilului (§1.4); factorul 3 — valoare adoptată, în intervalul 2–3 recomandat de Îndrumar (pasul 5.4). Pe Z, oprirea rapidă din coborâre cu piesă cere motorului menținerea plus de trei ori partea dinamică a cuplului. Partea dinamică la accelerația profilului, acoperitor cu randamentul la numitor:"
+  },
+  {
+   "id": 1103,
+   "type": "math",
+   "text": "Mdin=Fdin rredη+MJ=133,6⋅2,546⋅10-30,93+0,187=0,55 N·m"
+  },
+  {
+   "id": 1104,
+   "type": "para",
+   "text": "⟦Mdin=Fdin rredη+MJ=133,6⋅2,546⋅10-30,93+0,187=0,55 N·m⟧"
+  },
+  {
+   "id": 1105,
+   "type": "para",
+   "text": "iar cuplul cerut la oprirea rapidă:"
+  },
+  {
+   "id": 1106,
+   "type": "math",
+   "text": "M=Mhold+3 Mdin=1,28+3⋅0,55=2,9 N·m"
+  },
+  {
+   "id": 1107,
+   "type": "para",
+   "text": "⟦M=Mhold+3 Mdin=1,28+3⋅0,55=2,9 N·m⟧"
+  },
+  {
+   "id": 1108,
+   "type": "math",
+   "text": "Fdin"
+  },
+  {
+   "id": 1109,
+   "type": "math",
+   "text": "rred"
+  },
+  {
+   "id": 1110,
+   "type": "math",
+   "text": "MJ"
+  },
+  {
+   "id": 1111,
+   "type": "math",
+   "text": "Mhold"
+  },
+  {
+   "id": 1112,
+   "type": "math",
+   "text": "kMImax"
+  },
+  {
+   "id": 1113,
+   "type": "para",
+   "text": "unde: ⟦Fdin⟧ = 133,6 N — forța dinamică cu piesă (§2.3); ⟦rred⟧ = 2,546·10⁻³ m (§2.4.1); η = 0,93 (tabelul A.6); ⟦MJ⟧ = 0,187 N·m — cuplul dinamic al maselor rotative (§2.6); ⟦Mhold⟧ = 1,28 N·m — cuplul de menținere cu piesă (§2.6). Rezultatul este sub cei 4,2 N·m pe care îi permite curentul maxim al convertorului (⟦kMImax⟧, §4.2) și cu atât mai mult sub cei 7,16 N·m ai motorului ✓."
+  },
+  {
+   "id": 1114,
+   "type": "para",
+   "text": "Pe θ decelerația nu poate fi 3ε: cuplul la ieșirea reductorului ar fi (frecarea bazei ajută la frânare, de aceea se scade):"
+  },
+  {
+   "id": 1115,
+   "type": "math",
+   "text": "Mout=Jout⋅3ε-Mf0=15,08⋅12,57-8=182 N·m"
+  },
+  {
+   "id": 1116,
+   "type": "para",
+   "text": "⟦Mout=Jout⋅3ε-Mf0=15,08⋅12,57-8=182 N·m⟧"
+  },
+  {
+   "id": 1117,
+   "type": "para",
+   "text": "peste cuplul de vârf de 127 N·m al RA-25 ✗. Limita decelerației o dă reductorul:"
+  },
+  {
+   "id": 1118,
+   "type": "math",
+   "text": "εqs≤Mmax+Mf0Jout=127+815,08=8,9 rad/s2"
+  },
+  {
+   "id": 1119,
+   "type": "para",
+   "text": "⟦εqs≤Mmax+Mf0Jout=127+815,08=8,9 rad/s2⟧"
+  },
+  {
+   "id": 1120,
+   "type": "para",
+   "text": "deci luăm:"
+  },
+  {
+   "id": 1121,
+   "type": "math",
+   "text": "εqs=2 ε=2⋅4,19=8,38 rad/s2"
+  },
+  {
+   "id": 1122,
+   "type": "para",
+   "text": "⟦εqs=2 ε=2⋅4,19=8,38 rad/s2⟧"
+  },
+  {
+   "id": 1123,
+   "type": "math",
+   "text": "Jout"
+  },
+  {
+   "id": 1124,
+   "type": "math",
+   "text": "Mf0"
+  },
+  {
+   "id": 1125,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 1126,
+   "type": "para",
+   "text": "unde: ⟦Jout⟧ = 15,08 kg·m² — inerția coloanei cu piesă (§2.1); ε = 4,19 rad/s² (§1.4), deci 3ε = 12,57 rad/s²; ⟦Mf0⟧ = 8 N·m — cuplul de frecare al bazei (fișa individuală); ⟦Mmax⟧ = 127 N·m — cuplul repetat de vârf al RA-25 (tabelul A.5). La motor, oprirea rapidă cu 2ε cere doar:"
+  },
+  {
+   "id": 1127,
+   "type": "math",
+   "text": "M=Jout εqs-Mf0 ηredi+Jr+Jred εqs i=15,08⋅8,38-8⋅0,75120+1,13+0,413⋅10-4⋅8,38⋅120=0,9 N·m"
+  },
+  {
+   "id": 1128,
+   "type": "para",
+   "text": "⟦M=Jout εqs-Mf0 ηredi+Jr+Jred εqs i=15,08⋅8,38-8⋅0,75120+1,13+0,413⋅10-4⋅8,38⋅120=0,9 N·m⟧"
+  },
+  {
+   "id": 1129,
+   "type": "math",
+   "text": "εqs"
+  },
+  {
+   "id": 1130,
+   "type": "math",
+   "text": "ηred"
+  },
+  {
+   "id": 1131,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1132,
+   "type": "math",
+   "text": "Jr"
+  },
+  {
+   "id": 1133,
+   "type": "math",
+   "text": "Jred"
+  },
+  {
+   "id": 1134,
+   "type": "para",
+   "text": "unde: ⟦εqs⟧ = 8,38 rad/s² (adoptată mai sus); ⟦ηred⟧ = 0,75 și ⟦i⟧ = 120 — reductorul RA-25 (§2.4.3); ⟦Jr⟧ = 1,13·10⁻⁴ și ⟦Jred⟧ = 0,413·10⁻⁴ kg·m² — rotorul și reductorul (tabelele A.2, A.5); sarcina antrenează, deci randamentul înmulțește. Reductorul, nu motorul, limitează această axă. Distanțele de frânare cu decelerațiile de oprire rapidă devin:"
+  },
+  {
+   "id": 1135,
+   "type": "math",
+   "text": "sfr=vmax22 aqs=0,7522⋅8,44=0,033 m"
+  },
+  {
+   "id": 1136,
+   "type": "para",
+   "text": "⟦sfr=vmax22 aqs=0,7522⋅8,44=0,033 m⟧"
+  },
+  {
+   "id": 1137,
+   "type": "math",
+   "text": "sfr=vmax22 aqs=0,7522⋅6,75=0,042 m"
+  },
+  {
+   "id": 1138,
+   "type": "para",
+   "text": "⟦sfr=vmax22 aqs=0,7522⋅6,75=0,042 m⟧"
+  },
+  {
+   "id": 1139,
+   "type": "math",
+   "text": "θfr=Ωmax22 εqs=2,09422⋅8,38=0,26 rad"
+  },
+  {
+   "id": 1140,
+   "type": "para",
+   "text": "⟦θfr=Ωmax22 εqs=2,09422⋅8,38=0,26 rad⟧"
+  },
+  {
+   "id": 1141,
+   "type": "para",
+   "text": "iar timpii de oprire:"
+  },
+  {
+   "id": 1142,
+   "type": "math",
+   "text": "tqs=vmaxaqs=0,758,44=0,09 s"
+  },
+  {
+   "id": 1143,
+   "type": "para",
+   "text": "⟦tqs=vmaxaqs=0,758,44=0,09 s⟧"
+  },
+  {
+   "id": 1144,
+   "type": "math",
+   "text": "tqs=vmaxaqs=0,756,75=0,11 s"
+  },
+  {
+   "id": 1145,
+   "type": "para",
+   "text": "⟦tqs=vmaxaqs=0,756,75=0,11 s⟧"
+  },
+  {
+   "id": 1146,
+   "type": "math",
+   "text": "tqs=Ωmaxεqs=2,0948,38=0,25 s"
+  },
+  {
+   "id": 1147,
+   "type": "para",
+   "text": "⟦tqs=Ωmaxεqs=2,0948,38=0,25 s⟧"
+  },
+  {
+   "id": 1148,
+   "type": "math",
+   "text": "vmax"
+  },
+  {
+   "id": 1149,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 1150,
+   "type": "math",
+   "text": "aqs"
+  },
+  {
+   "id": 1151,
+   "type": "math",
+   "text": "εqs"
+  },
+  {
+   "id": 1152,
+   "type": "math",
+   "text": "L=S"
+  },
+  {
+   "id": 1153,
+   "type": "para",
+   "text": "unde: ⟦vmax⟧ = 0,75 m/s și ⟦Ωmax⟧ = 2,094 rad/s (§1.4); ⟦aqs⟧ = 8,44 m/s² (Z) și 6,75 m/s² (R), ⟦εqs⟧ = 8,38 rad/s² (θ) — decelerațiile de oprire rapidă (adoptate mai sus); 0,26 rad = 15°. Limitatoarele hard stau deci la 50 mm (respectiv 18°) după limitele software — peste cei 33 mm, 42 mm și 15° de frânare — iar tampoanele mecanice preiau restul. Lungimile șuruburilor (⟦L=S⟧ + 0,15 m, §2.4) cuprind aceste marje. Parametrii ciclului accesibili operatorului: coordonatele A și B (învățate prin jog), înălțimea de transport, timpii de prindere/eliberare; parametrii protejați (nivel „tehnolog”): vitezele, accelerațiile (≤ 4 m/s² la prehensor), limitarea șocului, limitele software."
+  },
+  {
+   "id": 1154,
+   "type": "para",
+   "text": "6. Protecții și siguranță"
+  },
+  {
+   "id": 1155,
+   "type": "para",
+   "text": "6.1. Protecțiile echipamentului"
+  },
+  {
+   "id": 1156,
+   "type": "math",
+   "text": "Imax"
+  },
+  {
+   "id": 1157,
+   "type": "math",
+   "text": "IN"
+  },
+  {
+   "id": 1158,
+   "type": "math",
+   "text": "1,5⋅Mmax"
+  },
+  {
+   "id": 1159,
+   "type": "para",
+   "text": "Pe alimentare: întreruptor automat 3P 10 A, protecție diferențială de tip B, filtru EMC în modulul de rețea, descărcătoare de supratensiune în tabloul halei. În modulele de axă se activează și se parametrizează: limitarea curentului la ⟦Imax⟧ al motorului (15,3 A pe Z și θ — peste cei 9 A ai convertorului SC-400-3, care rămâne limita efectivă, adică 4,2 N·m; 7,8 A pe R); modelul termic I²t al motorului cu ⟦IN⟧ și constanta de timp termică din catalog; supravegherea termistorului PTC al motorului; supra-/subtensiunea busului (prag chopper 780 V, oprire la 820 V); scurtcircuitul și defectul de pământ la ieșire; eroarea de urmărire (prag 2 mm pe axele liniare, 0,5° pe θ — detectează piesa blocată, coliziunea, transmisia defectă); limitarea de cuplu la ⟦1,5⋅Mmax⟧ calculat, care protejează transmisiile și piesa la coliziune; supravegherea encoderului. Limitele de cuplu parametrizate pe cele trei axe:"
+  },
+  {
+   "id": 1160,
+   "type": "math",
+   "text": "1,5 Mmax=1,5⋅1,94=2,9 N·m"
+  },
+  {
+   "id": 1161,
+   "type": "para",
+   "text": "⟦1,5 Mmax=1,5⋅1,94=2,9 N·m⟧"
+  },
+  {
+   "id": 1162,
+   "type": "math",
+   "text": "1,5 Mmax=1,5⋅0,87=1,3 N·m"
+  },
+  {
+   "id": 1163,
+   "type": "para",
+   "text": "⟦1,5 Mmax=1,5⋅0,87=1,3 N·m⟧"
+  },
+  {
+   "id": 1164,
+   "type": "math",
+   "text": "1,5 Mmax=1,5⋅0,27=0,4 N·m"
+  },
+  {
+   "id": 1165,
+   "type": "para",
+   "text": "⟦1,5 Mmax=1,5⋅0,27=0,4 N·m⟧"
+  },
+  {
+   "id": 1166,
+   "type": "math",
+   "text": "Mmax"
+  },
+  {
+   "id": 1167,
+   "type": "para",
+   "text": "unde: ⟦Mmax⟧ = 1,94 N·m (Z), 0,87 N·m (θ), 0,27 N·m (R) — cuplurile de vârf cerute, din diagramele de sarcină (tabelele 2.6–2.8); 1,5 — coeficientul ales din intervalul 1,2–1,5 recomandat de Îndrumar (pasul 6.1; valoare adoptată, ca oprirea rapidă să nu declanșeze limita). Pe θ limita de cuplu de la motor ține cuplul la ieșirea reductorului sub:"
+  },
+  {
+   "id": 1168,
+   "type": "math",
+   "text": "Mout=1,5 Mmax⋅i ηred=1,3⋅120⋅0,75=117 N·m"
+  },
+  {
+   "id": 1169,
+   "type": "para",
+   "text": "⟦Mout=1,5 Mmax⋅i ηred=1,3⋅120⋅0,75=117 N·m⟧"
+  },
+  {
+   "id": 1170,
+   "type": "math",
+   "text": "1,5 Mmax"
+  },
+  {
+   "id": 1171,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1172,
+   "type": "math",
+   "text": "ηred"
+  },
+  {
+   "id": 1173,
+   "type": "para",
+   "text": "unde: ⟦1,5 Mmax⟧ = 1,3 N·m — limita de cuplu de pe axa θ (calculată mai sus); ⟦i⟧ = 120 și ⟦ηred⟧ = 0,75 — reductorul RA-25 (§2.4.3); adică sub cei 127 N·m admiși de RA-25 ✓. Fără limitare, motorul ar putea produce la ieșire:"
+  },
+  {
+   "id": 1174,
+   "type": "math",
+   "text": "Mout=Mmax,mot i ηred=7,16⋅120⋅0,75=644 N·m"
+  },
+  {
+   "id": 1175,
+   "type": "para",
+   "text": "⟦Mout=Mmax,mot i ηred=7,16⋅120⋅0,75=644 N·m⟧"
+  },
+  {
+   "id": 1176,
+   "type": "math",
+   "text": "Mmax,mot"
+  },
+  {
+   "id": 1177,
+   "type": "para",
+   "text": "unde: ⟦Mmax,mot⟧ = 7,16 N·m — cuplul maxim al SM-08-075 (tabelul A.1); de cinci ori peste cuplul de vârf al reductorului — prima coliziune l-ar distruge. Limita de cuplu a opririi rapide (§5.4) se parametrizează separat, pentru că pe Z oprirea rapidă din coborâre cu piesă cere chiar 2,9 N·m, cât limita de coliziune, iar pe θ oprirea cu 2ε cere ≈ 0,9 N·m. Mecanic: tampoane elastice de capăt de cursă pe toate axele; supravegherea temperaturii reductorului armonic prin senzorul de temperatură al motorului θ (montaj comun). Frâna axei Z: comandată de modulul de axă cu secvența „cuplu → deschidere frână” la pornire și „oprire → închidere frână → tăiere cuplu” la oprire; test de frână automat la fiecare pornire a instalației — motorul aplică, cu frâna închisă, cuplul de test"
+  },
+  {
+   "id": 1178,
+   "type": "math",
+   "text": "1,3 Mhold=1,3⋅1,276=1,66 N·m"
+  },
+  {
+   "id": 1179,
+   "type": "para",
+   "text": "⟦1,3 Mhold=1,3⋅1,276=1,66 N·m⟧"
+  },
+  {
+   "id": 1180,
+   "type": "math",
+   "text": "Mhold"
+  },
+  {
+   "id": 1181,
+   "type": "math",
+   "text": "Mfr"
+  },
+  {
+   "id": 1182,
+   "type": "para",
+   "text": "unde: ⟦Mhold⟧ = 1,276 N·m — cuplul de menținere cu piesă (§2.6); 1,3 — coeficientul de test (valoare adoptată: peste cuplul de menținere, sub cuplul frânei), și verifică lipsa mișcării; la cădere de rețea frâna se închide fără tensiune și ține ⟦Mfr⟧ = 2,5 N·m (tabelul A.2) față de 1,28 N·m necesari."
+  },
+  {
+   "id": 1183,
+   "type": "para",
+   "text": "6.2. Funcțiile de siguranță"
+  },
+  {
+   "id": 1184,
+   "type": "para",
+   "text": "Pericolele identificate (ISO 12100): lovirea și strivirea operatorului de către brațul în mișcare, căderea axei Z, căderea piesei din prehensor, prinderea între braț și presă. Viteza prehensorului la brațul extins, tangențial:"
+  },
+  {
+   "id": 1185,
+   "type": "math",
+   "text": "vt=Ωmax Rmax=2,094⋅0,9=1,9 m/s"
+  },
+  {
+   "id": 1186,
+   "type": "para",
+   "text": "⟦vt=Ωmax Rmax=2,094⋅0,9=1,9 m/s⟧"
+  },
+  {
+   "id": 1187,
+   "type": "math",
+   "text": "Ωmax"
+  },
+  {
+   "id": 1188,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 1189,
+   "type": "para",
+   "text": "unde: ⟦Ωmax⟧ = 2,094 rad/s — viteza unghiulară maximă a coloanei (§1.4); ⟦Rmax⟧ = 0,9 m — raza maximă (fișa individuală); la care se adaugă 0,75 m/s radial (axa R, §1.4). Funcțiile de siguranță (fig. 6.1), proiectate la PL d, categoria 3 (ISO 13849-1), conform ISO 10218-1/-2:"
+  },
+  {
+   "id": 1190,
+   "type": "para",
+   "text": "Oprire de urgență de categoria 1 (EN 60204-1): butoanele (poz. 14, două canale NC) → releul de siguranță → cerere SS1 către modulele de axă (frânare controlată cu decelerația maximă, ≈ 0,3 s) → după 0,5 s, STO pe toate axele și închiderea frânei Z; a doua treaptă, contactorul principal (poz. 23) după 1 s."
+  },
+  {
+   "id": 1191,
+   "type": "para",
+   "text": "STO pe două canale la fiecare modul de axă, cu feedback de diagnoză la releul de siguranță; STO nu frânează axa Z — frâna mecanică este parte a funcției de siguranță (ieșire de siguranță separată pentru alimentarea frânei)."
+  },
+  {
+   "id": 1192,
+   "type": "para",
+   "text": "Protecția operatorului: gard cu ușă interblocată cu blocare (poz. 15); deschiderea ușii cere oprirea robotului (SS1 → STO), iar blocarea se eliberează numai la STO activ; în interiorul celulei, pentru reglaj, mod manual cu SLS (viteză limitată sigur ≤ 250 mm/s la prehensor), comandă cu acționare menținută (hold-to-run) de pe panoul mobil cu dispozitiv de validare (poz. 24). Limita SLS se parametrizează la motor; pe axa Z (și R), cu pasul șurubului:"
+  },
+  {
+   "id": 1193,
+   "type": "math",
+   "text": "n=60 vP=60⋅0,250,016=937,5 rot/min"
+  },
+  {
+   "id": 1194,
+   "type": "para",
+   "text": "⟦n=60 vP=60⋅0,250,016=937,5 rot/min⟧"
+  },
+  {
+   "id": 1195,
+   "type": "para",
+   "text": "pe axa θ, la coloană și la motor:"
+  },
+  {
+   "id": 1196,
+   "type": "math",
+   "text": "nθ=60 v2π Rmax=60⋅0,252π⋅0,9=2,65 rot/min"
+  },
+  {
+   "id": 1197,
+   "type": "para",
+   "text": "⟦nθ=60 v2π Rmax=60⋅0,252π⋅0,9=2,65 rot/min⟧"
+  },
+  {
+   "id": 1198,
+   "type": "math",
+   "text": "nmot=nθ i=2,65⋅120=318 rot/min"
+  },
+  {
+   "id": 1199,
+   "type": "para",
+   "text": "⟦nmot=nθ i=2,65⋅120=318 rot/min⟧"
+  },
+  {
+   "id": 1200,
+   "type": "math",
+   "text": "v"
+  },
+  {
+   "id": 1201,
+   "type": "math",
+   "text": "P"
+  },
+  {
+   "id": 1202,
+   "type": "math",
+   "text": "Rmax"
+  },
+  {
+   "id": 1203,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1204,
+   "type": "para",
+   "text": "deci pragurile SLS: ≈ 940 rot/min la motorul Z, ≈ 2,7 rot/min la coloană și ≈ 320 rot/min la motorul θ, unde: ⟦v⟧ = 0,25 m/s — viteza limitată sigur la prehensor (ISO 10218-1, viteza redusă de reglaj); ⟦P⟧ = 0,016 m — pasul șurubului (§2.4.1); ⟦Rmax⟧ = 0,9 m — raza la care se măsoară viteza prehensorului (fișa individuală); ⟦i⟧ = 120 — raportul reductorului (§2.4.3)."
+  },
+  {
+   "id": 1205,
+   "type": "para",
+   "text": "Limitarea cursei pe două trepte, cum cere caietul: limite software, apoi limitatoare hard NC cu acțiune pozitivă (poz. 16) → STO; tampoanele mecanice rămân ultima barieră, care absoarbe energia reziduală."
+  },
+  {
+   "id": 1206,
+   "type": "para",
+   "text": "Resetarea manuală de la butonul RESET, montat lângă ușa gardului, cu vedere asupra celulei; repornirea ciclului cere START."
+  },
+  {
+   "id": 1207,
+   "type": "para",
+   "text": ""
+  },
+  {
+   "id": 1208,
+   "type": "para",
+   "text": "Figura 6.1. Arhitectura funcțiilor de siguranță."
+  },
+  {
+   "id": 1209,
+   "type": "para",
+   "text": "6.3. Completarea listei de aparate și schema de siguranță"
+  },
+  {
+   "id": 1210,
+   "type": "para",
+   "text": "Componentele de siguranță sunt pozițiile 13–16 și 22–24 din tabelul 4.1; schema electrică de principiu a circuitului de siguranță (planșa anexată notei) arată cele două canale ale fiecărui dispozitiv de intrare, releul de siguranță cu ieșirile sale (STO ×3 în serie, frâna Z, contactorul principal, cererea SS1), circuitul de resetare și semnalizarea."
+  },
+  {
+   "id": 1211,
+   "type": "para",
+   "text": "Concluzii"
+  },
+  {
+   "id": 1212,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 1213,
+   "type": "math",
+   "text": "MN"
+  },
+  {
+   "id": 1214,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1215,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 1216,
+   "type": "math",
+   "text": "Mech"
+  },
+  {
+   "id": 1217,
+   "type": "para",
+   "text": "Soluția de acționare rezultată este: axa Z — servomotor SM-08-075 cu frână (0,75 kW, 2,39 N·m), șurub cu bile 16×16, ⟦Mech⟧ = 1,18 N·m (49 % din ⟦MN⟧), raportul inerțiilor 3,1; axa θ — servomotor SM-08-075 (0,75 kW), reductor armonic RA-25 cu ⟦i⟧ = 120, ⟦Mech⟧ = 0,30 N·m (13 %), raportul inerțiilor 9,6; axa R — servomotor SM-06-040 (0,4 kW, 1,27 N·m), șurub cu bile 16×16, ⟦Mech⟧ = 0,085 N·m (7 %), raportul inerțiilor 7,1; trei module de axă SC-400-3 pe magistrala de curent continuu comună, encodere absolute multitură, PLC cu funcții de mișcare pe EtherCAT, circuit de siguranță PL d cat. 3 cu oprire de urgență cat. 1, STO și frână supravegheată pe Z. Puterea instalată este de 1,9 kW, puterea mecanică medie de 77 W, productivitatea de 500 cicluri/h."
+  },
+  {
+   "id": 1218,
+   "type": "math",
+   "text": "i"
+  },
+  {
+   "id": 1219,
+   "type": "para",
+   "text": "Criteriile decisive au fost diferite la fiecare axă. La axa Z au decis frâna de menținere și cuplul de menținere din pauzele ciclului (55 % din pătratul cuplului echivalent): fără contragreutate, motorul „lucrează” și când axa stă. Am verificat și alternativa cu contragreutate completă (α = 1): cuplul echivalent ar scădea la aproximativ 0,46 N·m, dar masa accelerată s-ar dubla (87 kg), raportul inerțiilor motorului de 0,4 kW ar urca la 22 și tot la motorul de 0,75 kW am ajunge (raport 5,4); câștigul ar fi doar la încălzire și la frână, cu prețul unui mecanism suplimentar, așa că nu o recomandăm aici. La axa θ au decis jocul reductorului (planetarul standard dă 1,8 mm la prehensor, de 18 ori peste cerință; armonicul dă 0,26 mm, acceptabil cu compensare) și raportul inerțiilor (15 kg·m² la ieșire cer un rotor de cel puțin 1,1·10⁻⁴ kg·m² la ⟦i⟧ = 120), nu cuplul, care este de 8 ori sub cel nominal. La axa R a decis turația: pasul de 16 mm este cel mai mic care ține motorul sub 3000 rot/min la 0,75 m/s, iar motorul de 0,4 kW a fost preferat celui de 0,2 kW pentru raportul inerțiilor."
+  },
+  {
+   "id": 1220,
+   "type": "para",
+   "text": "Dacă timpul ciclului ar trebui redus cu 30 %, axa critică ar fi θ: accelerația centripetă și cea tangențială ar depăși 4 m/s² (timpul minim al rotației este 1,49 s față de 1,5 s din fișă), deci ar trebui redusă raza de lucru sau schimbat prehensorul cu unul cu forță de strângere mai mare. Pe standul de probe se vor verifica: răspunsul la treaptă al fiecărei axe după autotuning, temperatura motorului Z după o oră de ciclu continuu, eroarea de poziționare bidirecțională la B (compensarea mișcării pierdute a reductorului), funcționarea secvenței E-stop → SS1 → STO și a testului de frână."
+  },
+  {
+   "id": 1221,
+   "type": "para",
+   "text": "Bibliografie"
+  },
+  {
+   "id": 1222,
+   "type": "para",
+   "text": "Țurcanu A. AETRI — Proiect de an. Îndrumar de proiectare. UTM/FEIE, 2026."
+  },
+  {
+   "id": 1223,
+   "type": "para",
+   "text": "Țurcanu A. AETRI — suport de curs, temele 1–7. UTM/FEIE, 2026."
+  },
+  {
+   "id": 1224,
+   "type": "para",
+   "text": "Todos P. Acționarea electrică și automatizarea mecanismelor industriale tipice și a roboților. Manuscris, UTM, 2022."
+  },
+  {
+   "id": 1225,
+   "type": "para",
+   "text": "Toth-Tașcău M. Elemente de robotică. Ed. Politehnica, Timișoara, 2018."
+  },
+  {
+   "id": 1226,
+   "type": "para",
+   "text": "ISO 10218-1:2025; ISO 10218-2:2025. Robotică. Cerințe de siguranță. Partea 1: Roboți industriali; Partea 2: Aplicații și celule cu roboți industriali."
+  },
+  {
+   "id": 1227,
+   "type": "para",
+   "text": "ISO 13849-1:2023. Siguranța mașinilor. Părți ale sistemelor de comandă referitoare la siguranță. Partea 1: Principii generale de proiectare."
+  },
+  {
+   "id": 1228,
+   "type": "para",
+   "text": "EN 60204-1:2018. Echipamentul electric al mașinilor."
+  },
+  {
+   "id": 1229,
+   "type": "para",
+   "text": "IEC 61800-5-2:2016. Sisteme de acționare electrică cu viteză variabilă. Siguranță funcțională."
+  },
+  {
+   "id": 1230,
+   "type": "para",
+   "text": "Catalog didactic de componente, Îndrumar, anexa A (date sintetizate din cataloagele Delta ECMA/ASDA, Siemens 1FK7/SINAMICS, Beckhoff AM8000/AX8000, Neugart PLE, Harmonic Drive CSF, Hiwin)."
+  },
+  {
+   "id": 1231,
+   "type": "para",
+   "text": "Anexa A. Extrase de catalog pentru componentele alese"
+  },
+  {
+   "id": 1232,
+   "type": "table",
+   "rows": [
+    [
+     "Componenta",
+     "Date de catalog"
+    ],
+    [
+     "SM-08-075",
+     "⟦PN⟧ = 0,75 kW; ⟦nN⟧ = 3000 rot/min; ⟦nmax⟧ = 4500; ⟦MN⟧ = 2,39 N·m; ⟦Mmax⟧ = 7,16 N·m; ⟦IN⟧ = 5,1 A; ⟦Imax⟧ = 15,3 A; ⟦kM⟧ = 0,47 N·m/A; ⟦Jr⟧ = 1,13·10⁻⁴ kg·m²; frână 2,5 N·m, ⟦Jfr⟧ = 0,09·10⁻⁴; 2,9 kg; flanșă 80 mm"
+    ],
+    [
+     "SM-06-040",
+     "⟦PN⟧ = 0,4 kW; ⟦nN⟧ = 3000; ⟦nmax⟧ = 5000; ⟦MN⟧ = 1,27 N·m; ⟦Mmax⟧ = 3,82 N·m; ⟦IN⟧ = 2,6 A; ⟦kM⟧ = 0,49; ⟦Jr⟧ = 0,28·10⁻⁴; 1,4 kg; flanșă 60 mm"
+    ],
+    [
+     "RA-25",
+     "⟦i⟧ = 50…160; ⟦MN⟧ = 51 N·m (2000 rot/min); ⟦Mmax⟧ = 127 N·m; ⟦J⟧ = 0,413·10⁻⁴ kg·m²; η ≈ 0,75; ⟦nin,max⟧ = 5600; mișcare pierdută ≤ 1 arcmin; 1,5 kg"
+    ],
+    [
+     "ȘB 16×16",
+     "⟦d0⟧ = 16 mm; ⟦P⟧ = 16 mm; ⟦dr⟧ = 12,5 mm; ⟦Ca⟧ = 6400 N; ⟦C0a⟧ = 10 800 N; ⟦J'⟧ = 0,5·10⁻⁴ kg·m²/m; η = 0,93"
+    ],
+    [
+     "SC-400-3",
+     "3 × 400 V; ⟦IN⟧ = 3 A; ⟦Imax⟧ = 9 A (3 s); motoare ≤ 1 kW; chopper intern 100 W; ⟦Rmin⟧ = 100 Ω; ⟦Udc⟧ = 560 V; STO 2 canale; EtherCAT"
+    ],
+    [
+     "EA-20-12",
+     "encoder absolut multitură, 2²⁰ poziții/rot × 4096 ture"
+    ]
+   ]
+  },
+  {
+   "id": 1233,
+   "type": "para",
+   "text": ""
+  }
+ ]
+}
