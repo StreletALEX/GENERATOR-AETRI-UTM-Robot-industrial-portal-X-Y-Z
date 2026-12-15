@@ -66,7 +66,7 @@ if (dataFile) {
   console.log(`Variant ${variant} data loaded.`);
 }
 
-if (!variant) { console.error('Usage: node generate.js <variant>'); process.exit(1); }
+if (variant === null || isNaN(variant)) { console.error('Usage: node generate.js <variant>'); process.exit(1); }
 
 // ---------- create variant folder ----------
 const variantDir = path.join(BASE, `Varianta ${variant}`);
@@ -88,22 +88,9 @@ const unitsFile = path.join(ROOT, 'data', `units_${variant}.json`);
 // ---------- generate images first (apply.js embeds them) ----------
 console.log(`\n=== Generating variant ${variant} ===`);
 const plotDataPath = path.join(variantDir, '_plot_data.json');
-run('node', ['-e',
-  `const c=require('./compute');const V=c.compute(c.getInputs(${variant}));` +
-  `const d=Object.assign({},V.inp,{` +
-  `z_motor:V.motO?V.motO.tip:'',r_motor:V.motR.tip:'',` +
-  `i_red:V.red_ales.i,J0:V.inp.J0,Mf0:V.inp.Mf0,` +
-  `Tc:V.Tc,tZ:V.inp.tZ,tO:V.inp.tO,tR:V.inp.tR,tp:V.inp.tp,` +
-  `vZmax:V.kinZ.vmax,vRmax:V.kinR.vmax,Omega:V.Omega_max,` +
-  `aZ:V.kinZ.a,aR:V.kinR.a,eps:V.eps,` +
-  `FZmax:Math.abs(V.fz.rid_piesa[0]),FRmax:V.fr.dus[0],` +
-  `Mout_piesa:V.Mout_piesa,Mout_gol:V.Mout_gol,` +
-  `MechZ:V.Mech_Z,MechR:V.Mech_R,MechO:V.Mech_O,` +
-  `MmaxZ:V.Mmax_Z,MmaxR:V.Mmax_R,MmaxO:V.Mmax_O` +
-  `});require('fs').writeFileSync(${JSON.stringify(plotDataPath)}, JSON.stringify(d));`
-]);
+run('node', ['plot_data.js', String(variant), plotDataPath]);
 run('python', [path.join(ROOT, 'images', 'gen_images.py'), plotDataPath, variantDir]);
-fs.unlinkSync(plotDataPath);
+try { fs.unlinkSync(plotDataPath); } catch (e) {}
 
 // ---------- build + verify docx ----------
 run('node', ['apply.js', String(variant), docxPath]);

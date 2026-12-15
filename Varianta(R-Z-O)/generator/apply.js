@@ -96,11 +96,19 @@ function alignStarts(Cdoc, Cnew) {
 // Paired-open patterns use [^/]*[^/] so a self-closing tag (<w:p .../>) is
 // never consumed as an opening tag (which would swallow everything up to the
 // next closing tag).
-function findSpans(xml, tag) {
+function findSpans(xml, tag, includeSelfClosing) {
   const re = new RegExp(`<${tag}(?:\\s[^>]*[^/])?>[\\s\\S]*?<\\/${tag}>`, 'g');
   const spans = [];
   let mch;
   while ((mch = re.exec(xml)) !== null) spans.push({ s: mch.index, e: mch.index + mch[0].length });
+  if (includeSelfClosing) {
+    const selfRe = new RegExp(`<${tag}(?:\\s[^>\\s][^>]*)?/>`, 'g');
+    while ((mch = selfRe.exec(xml)) !== null) {
+      const already = spans.some(sp => mch.index >= sp.s && mch.index + mch[0].length <= sp.e);
+      if (!already) spans.push({ s: mch.index, e: mch.index + mch[0].length });
+    }
+    spans.sort((a, b) => a.s - b.s);
+  }
   return spans;
 }
 function findInnerSpans(spanXml, tag) {
@@ -341,7 +349,7 @@ function main() {
 
   const tblSpans = findSpans(xml, 'w:tbl');
   if (tblSpans.length !== tableUnits.length) throw new Error(`tbl spans ${tblSpans.length} != ${tableUnits.length}`);
-  const pSpansAll = findSpans(xml, 'w:p');
+  const pSpansAll = findSpans(xml, 'w:p', true);
   const pSpans = pSpansAll.filter(sp => !tblSpans.some(t => sp.s >= t.s && sp.e <= t.e));
   if (pSpans.length !== paraUnits.length) throw new Error(`para spans ${pSpans.length} != ${paraUnits.length}`);
 
@@ -379,10 +387,21 @@ function main() {
             const cellXml = rowXml.slice(cell.s, cell.e);
             let newCellXml = cellXml;
             const els = cellElements(cellXml);
-            const newTexts = redistributeEls(els, String(gen[ri][ci]));
-            if (newTexts !== null) {
-              newCellXml = applyEls(cellXml, els, newTexts);
-              stats.table++;
+            const cellText = els.map(elChar).join('');
+            const genText = String(gen[ri][ci]);
+            if (cellText === genText) { newCellXml = cellXml; }  // identical: keep
+            else {
+              try {
+                const newTexts = redistributeEls(els, genText);
+                if (newTexts !== null) {
+                  newCellXml = applyEls(cellXml, els, newTexts);
+                  stats.table++;
+                }
+              } catch (e) {
+                console.error(`WARN: table ${tbUnit.id} R${ri}C${ci}: ${e.message}`);
+                console.error(`  doc: ${JSON.stringify(cellText.slice(0, 60))}`);
+                console.error(`  gen: ${JSON.stringify(genText.slice(0, 60))}`);
+              }
             }
             rOut += rowXml.slice(cp, cell.s) + newCellXml;
             cp = cell.e;
@@ -403,11 +422,15 @@ function main() {
     } else {
       const pUnit = paraUnits[rg.idx];
       const gen = P[pUnit.id];
-      if (gen && !pUnit.text.startsWith('⟦')) {
+      const hasOMath = spanXml.includes('<m:oMath') || spanXml.includes('<m:oMathPara');
+      if (gen && !pUnit.text.startsWith('⟦') && !hasOMath) {
         const rebuilt = rebuildPara(spanXml, gen());
         if (rebuilt !== null) { outXml += rebuilt; stats.para++; }
         else outXml += spanXml;
       } else {
+        // paragraphs with inline math (⟦...⟧ or m:oMath) keep their original XML:
+        // rebuildPara would destroy the oMath structure. The slot-based math
+        // pass (below) handles the m:t text redistribution for these.
         outXml += spanXml;
       }
     }
@@ -419,7 +442,9 @@ function main() {
 
   // math pass over the (edited) xml
   {
-    const spans = findSpans(outXml, 'm:oMath');
+    const tblSpansOut = findSpans(outXml, 'w:tbl');
+    const allSpans = findSpans(outXml, 'm:oMath');
+    const spans = allSpans.filter(sp => !tblSpansOut.some(t => sp.s >= t.s && sp.e <= t.e));
     if (spans.length !== mathUnits.length) throw new Error(`math spans after edit ${spans.length} != ${mathUnits.length}`);
     let res = '';
     let mp = 0;
