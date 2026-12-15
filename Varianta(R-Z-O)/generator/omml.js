@@ -144,7 +144,7 @@ function splitTrailingUnit(nodes) {
   if (!last || last.type !== 'text') return nodes;
   // unit = letters/·/slashes, optionally ending in ² (or ASCII 2) as a real
   // exponent; an NBSP "(în gol)" / "(X)" suffix may follow the unit
-  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)(\u00A0\([^)]*\))?$/);
+  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009\u2005])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)(\u00A0\([^)]*\))?$/);
   if (!mch) return nodes;
   nodes.pop();
   if (mch[1]) nodes.push({ type: 'text', value: mch[1] });

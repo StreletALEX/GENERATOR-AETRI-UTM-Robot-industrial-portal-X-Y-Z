@@ -48,7 +48,7 @@ function build(V) {
   T(31, () => `R_{min}`);
 
   // ---------- §1.2 cycle ----------
-  T(41, () => `T_{c} = 4 t_{Z}+2max t_{θ}, t_{R}+2 t_{p} = 4⋅${f(inp.tZ,1)}+2max${f(inp.tO,1)};${f(inp.tR,1)}+2⋅${f(inp.tp,1)} = ${f(V.Tc,1)} s`);
+  T(41, () => `T_{c} = 4 t_{Z}+2max \\left(t_{θ}, t_{R}\\right)+2 t_{p} = 4⋅${f(inp.tZ,1)}+2max\\left(${f(inp.tO,1)}; ${f(inp.tR,1)}\\right)+2⋅${f(inp.tp,1)} = ${f(V.Tc,1)} s`);
   T(43, () => `t_{Z}`);
   T(44, () => `t_{θ}`);
   T(45, () => `t_{R}`);
@@ -256,8 +256,8 @@ function build(V) {
   T(366, () => `J'`);
   T(367, () => `L`);
   T(368, () => `J_{c}`);
-  T(370, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_piesa)}⋅2,546⋅10^{-3}^2=${f(V.mSZ_piesa * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
-  T(372, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_gol)}⋅2,546⋅10^{-3}^2=${f(V.mSZ_gol * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(370, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_piesa)}⋅\\left(2,546⋅10^{-3}\\right)^2=${f(V.mSZ_piesa * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(372, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_gol)}⋅\\left(2,546⋅10^{-3}\\right)^2=${f(V.mSZ_gol * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(374, () => `m_{ΣZ}`);
   T(375, () => `r_{red}`);
   T(378, () => `n_{s}`);
@@ -301,8 +301,8 @@ function build(V) {
   // R screw inertia
   T(427, () => `J_{s}=J' L=0,5⋅10^{-4}⋅${fN(rr.L)}=${f(V.Js_R * 1e4, 3)}⋅10^{-4} kg·m2`);
   T(429, () => `J_{c}`);
-  T(431, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_piesa)}⋅2,546⋅10^{-3}^2=${f(V.mSR_piesa * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
-  T(433, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_gol)}⋅2,546⋅10^{-3}^2=${f(V.mSR_gol * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(431, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_piesa)}⋅\\left(2,546⋅10^{-3}\\right)^2=${f(V.mSR_piesa * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(433, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_gol)}⋅\\left(2,546⋅10^{-3}\\right)^2=${f(V.mSR_gol * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(435, () => `J'`);
   T(436, () => `L`);
   T(437, () => `m_{ΣR}`);
