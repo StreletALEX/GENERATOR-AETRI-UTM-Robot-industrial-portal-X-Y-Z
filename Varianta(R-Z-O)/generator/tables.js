@@ -4,7 +4,19 @@
 // ⟦…⟧ (the marker used by extract.js for math inside a table cell) and may carry
 // the same linear math markup as templates.js ({num/den}, _{…}, ^{…}).
 const { f, fN, fi } = require('./templates');
+const { makeMathSpan } = require('./omml');
 const CAT = require('./data/catalog.json');
+
+// linearized text of the OMML generated from math markup (m:t contents in
+// document order) - exactly what extract.js reads back from the written docx
+const linMath = (markup) => {
+  let out = '';
+  for (const m of makeMathSpan(markup).matchAll(/<m:t>([\s\S]*?)<\/m:t>/g)) {
+    out += m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  }
+  return out;
+};
 
 const MIN = '\u2212';                              // real minus, as in the exemplu
 const SUP0 = '\u2070', SUP2 = '\u00B2', SUP9 = '\u2079';
@@ -143,7 +155,7 @@ function buildTables(V) {
       `⟦C_{0a}/2⟧ = ${fN(zr.C0a_adm)} N`,
       `≥ ${f(FmaxZ, 0)} N`, v361(zr.C0a_adm >= FmaxZ)],
     ['durabilitate (2.9, 2.10)',
-      `⟦F_{m}⟧ = ${fN(V.lifeZ.Fm_d)} N, ⟦n_{m}⟧ = ${fiG(nmD)} rot/min; ⟦L_{10}=${fN(zr.Ca)}/${fN(V.lifeZ.Fm_d)}^3${DOT}10^6⟧ = ${f(L10g, 2)}·10^9 rot; ⟦L_{10h}⟧ = ${f(L10g, 2)}·10^9/(60${MDOT}${fiG(nmD)}) = ${fiG(V.lifeZ.L10h)} h`,
+      `⟦F_{m}⟧ = ${fN(V.lifeZ.Fm_d)} N, ⟦n_{m}⟧ = ${fiG(nmD)} rot/min; ⟦L_{10}=${fN(zr.Ca)}/${fN(V.lifeZ.Fm_d)}^3${DOT}10^6⟧ = ${f(L10g, 2)}·10${SUP9} rot; ⟦L_{10h}⟧ = ${f(L10g, 2)}·10${SUP9}/(60${MDOT}${fiG(nmD)}) = ${fiG(V.lifeZ.L10h)} h`,
       `≥ ${fiG(inp.Lh)} h`, v361(V.lifeZ.L10h >= inp.Lh)],
   ];
 
@@ -378,6 +390,13 @@ function buildTables(V) {
     ['SC-400-3', `${cv.alim.replace('×', ' × ')}; ${sy('IN')} = ${cv.IN} A; ${sy('Imax')} = ${cv.Imax} A (3 s); motoare ≤ ${fN(cv.Pmotor_max_kW)} kW; chopper intern ${cv.Pbr_W} W; ${sy('Rmin')} = ${cv.Rmin_ohm} Ω; ${sy('Udc')} = ${cv.Udc} V; STO 2 canale; EtherCAT`],
     [enc.tip, `encoder ${enc.fel}, 2${SUP2}${SUP0} poziții/rot × ${enc.ture} ture`],
   ];
+
+  // Cells whose OMML math apply.js keeps unchanged: the ⟦…⟧ markers must be
+  // the linearized text extract.js reads back from the document, not the
+  // markup. Convert every marker group through the same OMML pipeline.
+  for (const id of Object.keys(T)) {
+    T[id] = T[id].map(row => row.map(cell => String(cell).replace(/⟦([\s\S]*?)⟧/g, (m, mk) => '⟦' + linMath(mk) + '⟧')));
+  }
 
   return T;
 }

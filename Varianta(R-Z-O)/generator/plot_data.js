@@ -7,26 +7,38 @@ const outPath = process.argv[3];
 if (!outPath) { console.error('usage: node plot_data.js <variant> <output.json>'); process.exit(1); }
 const V = c.compute(c.getInputs(v));
 const inp = V.inp;
+
+// chosen motor candidates (for MJ)
+const candZ = V.motCandZ.find(x => x.verdict);
+const candR = V.motCandR.find(x => x.verdict);
+const candO = V.motCandO.find(x => x.verdict);
+
+// per-segment motor moments: M = MF ± MJ (acc: +, unif: 0, frân: -)
+const seg3 = (segs, MJ) => segs.map(s => s.MF + s.acc * MJ);
+const f3 = a => a.map(x => Number(x.toFixed(3)));
+
 const d = Object.assign({}, inp, {
-  z_motor: V.motO ? V.motO.tip : '',
-  r_motor: V.motR ? V.motR.tip : '',
-  i_red: V.red_ales ? V.red_ales.i : 0,
-  Tc: V.Tc,
-  vZmax: V.kinZ.vmax, vRmax: V.kinR.vmax, Omega: V.Omega_max,
-  aZ: V.kinZ.a, aR: V.kinR.a, eps: V.eps,
-  FZmax: Math.abs(V.fz.rid_piesa[0]),
-  FRmax: V.fr.dus[0],
-  Mout_piesa: V.Mout_piesa, Mout_gol: V.Mout_gol,
+  tZ: inp.tZ, tO: inp.tO, tR: inp.tR, tp: inp.tp,
+  // Z axis: 4 strokes × 3 portions (cob_gol, rid_piesa, cob_piesa, rid_gol)
+  Z_cob_gol:   f3(seg3(V.segsZ.slice(0, 3),  candZ.MJ)),
+  Z_rid_piesa: f3(seg3(V.segsZ.slice(3, 6),  candZ.MJ)),
+  Z_cob_piesa: f3(seg3(V.segsZ.slice(6, 9),  candZ.MJ)),
+  Z_rid_gol:   f3(seg3(V.segsZ.slice(9, 12), candZ.MJ)),
+  Mho_p: V.Mho_p, Mho_g: V.Mho_g,
+  // θ axis: 2 strokes × 3 portions
+  TH_cu_piesa: f3(seg3(V.segsO.slice(0, 3), candO.MJ)),
+  TH_gol:      f3(seg3(V.segsO.slice(3, 6), candO.MJ)),
+  // R axis: 2 strokes × 3 portions
+  R_cu_piesa:  f3(seg3(V.segsR.slice(0, 3), candR.MJ)),
+  R_gol:       f3(seg3(V.segsR.slice(3, 6), candR.MJ)),
+  // motor info
+  MN_Z: V.motZ.MN, motZ_tip: V.motZ.tip,
+  MN_O: V.motO.MN, motO_tip: V.motO.tip,
+  MN_R: V.motR.MN, motR_tip: V.motR.tip,
+  // summary (for reference lines / debug)
   MechZ: V.Mech_Z, MechR: V.Mech_R, MechO: V.Mech_O,
   MmaxZ: V.Mmax_Z, MmaxR: V.Mmax_R, MmaxO: V.Mmax_O,
-  Jout_piesa: V.Jout_piesa, Jout_gol: V.Jout_gol,
-  mSZ_piesa: V.mSZ_piesa, mSZ_gol: V.mSZ_gol,
-  mSR_piesa: V.mSR_piesa, mSR_gol: V.mSR_gol,
-  FfZ: V.FfZ, FfR_piesa: V.FfR_piesa, FfR_gol: V.FfR_gol,
-  FG_piesa: V.FG_piesa, FG_gol: V.FG_gol,
-  FdinZ_piesa: V.FdinZ_piesa, FdinZ_gol: V.FdinZ_gol,
-  FdinR_piesa: V.FdinR_piesa, FdinR_gol: V.FdinR_gol,
-  rred: V.surubZ ? V.surubZ.rred : 0.002546,
+  Tc: V.Tc,
 });
 fs.writeFileSync(outPath, JSON.stringify(d));
 console.log(`plot data written: ${outPath}`);

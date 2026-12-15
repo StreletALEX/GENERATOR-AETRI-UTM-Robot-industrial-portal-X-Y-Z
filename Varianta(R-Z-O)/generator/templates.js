@@ -128,8 +128,8 @@ function build(V) {
   T(174, () => `m_{g}`);
   T(175, () => `m_{p}`);
   T(176, () => `R_{max}`);
-  T(177, () => `m_{R} r_{R}^2`);
-  T(178, () => `\\left(m_{g}+m_{p}\\right) R_{max}^2`);
+  T(177, () => `m_{R}r_{R}^2`);
+  T(178, () => `\\left(m_{g}+m_{p}\\right)R_{max}^2`);
 
   // ---------- §2.2 statics ----------
   T(183, () => `F_{f}=μ m_{ΣR} g+F_{0R}=${fN(inp.mu)}⋅${fN(V.mSR_gol)}⋅9,81+${fN(inp.F0R)}=${f(V.FfR_gol,1)} N`);
@@ -390,7 +390,7 @@ function build(V) {
     return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mZ['Jr_1e-4'], 2)}-${f(mZ['Jfr_1e-4'], 2)}⋅10-4=${f(Jsum - mZ['Jr_1e-4'] - mZ['Jfr_1e-4'], 2)}⋅10-4 kg·m2`;
   });
   T(541, () => `J_{red}`);
-  T(542, () => `i^2`);
+  T(542, () => `i^{2}`);
   T(543, () => `J_{out}/i^2`);
   T(545, () => {
     const mO = V.motO;
@@ -425,7 +425,7 @@ function build(V) {
     const Jsum = V.Js_R * 1e4 + Jc2 + m;
     return `J_{ext}=J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(V.Js_R * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
   });
-  T(570, () => `M_{i}=M_{F,i}+J_{r}+J_{fr}+J_{red}+J_{tr}+J_{c}/i^2 ε_{mot,i}`);
+  T(570, () => `M_{i}=M_{F,i}+J_{r}+J_{fr}+J_{red}+J_{tr}+J_{c}/i^2ε_{mot,i}`);
   T(571, () => `M_{J}`);
   T(572, () => `F`);
   T(574, () => `F`);
@@ -678,7 +678,7 @@ function build(V) {
   T(805, () => `J_{ext}`);
   T(806, () => `J_{r}`);
   T(807, () => `M_{ech}`);
-  T(808, () => `k_{amb} M_{N}`);
+  T(808, () => `k_{amb}M_{N}`);
   T(810, () => `{M_{ech}/M_{N}}={${f(V.Mech_O, 2)}/${f(V.motO.MN, 2)}}=${f(V.Mech_O / V.motO.MN, 2)}`);
   T(813, () => `1,2 M_{max}=1,2⋅${f(V.Mmax_O, 2)}=${f(1.2 * V.Mmax_O, 2)} N·m≤M_{max,mot}=${f(V.motO.Mmax, 2)} N·m`);
   T(815, () => `M_{max}`);
@@ -702,7 +702,7 @@ function build(V) {
   T(838, () => `k_{M}`);
   T(839, () => `J_{r}`);
   T(840, () => `M_{ech}`);
-  T(841, () => `k_{amb} M_{N}`);
+  T(841, () => `k_{amb}M_{N}`);
   T(843, () => `{M_{ech}/M_{N}}={${ftr(V.Mech_R, 3)}/${f(V.motR.MN, 2)}}=${f(V.Mech_R / V.motR.MN, 2)}`);
   T(846, () => `1,2 M_{max}=1,2⋅${ftr(V.Mmax_R, 2)}=${ftr(1.2 * V.Mmax_R, 2)} N·m≤M_{max,mot}=${f(V.motR.Mmax, 2)} N·m`);
   T(848, () => `M_{max}`);
@@ -819,7 +819,7 @@ function build(V) {
   T(999, () => `P_{br,med}={∑E_{gen}/T_{c}}={${Eg_p + Eg_g}/${f(V.Tc, 1)}}=${f((Eg_p + Eg_g) / V.Tc, 0)} W`);
   T(1001, () => `∑E_{gen}`);
   T(1002, () => `T_{c}`);
-  T(1003, () => `F_{G} v_{max}`);
+  T(1003, () => `F_{G}v_{max}`);
   const Pgen = Math.round(V.FG_piesa * 10) / 10 * V.kinZ.vmax;   // 466,0⋅0,75 = 349,5 W
   T(1005, () => `P_{gen,max}=F_{G} v_{max}=${f(V.FG_piesa, 1)}⋅${f(V.kinZ.vmax, 2)}=${f(Pgen, 0)} W`);
   T(1007, () => `F_{G}`);
@@ -859,7 +859,7 @@ function build(V) {
   T(1062, () => `c`);
   const Jr_i2 = mZ['Jr_1e-4'] * 1e-4 * rd.i ** 2;   // 1,627 kg·m²
   T(1064, () => `J_{r} i^2=${fN(mZ['Jr_1e-4'])}⋅10-4⋅${rd.i}^2=${fN(Jr_i2, 1)} kg·m2`);
-  T(1067, () => `f_{e}={1/2π} c {1/J_{r} i^2+1/J_{out}}={1/2π} 10^4⋅{1/${fN(Jr_i2, 1)}+1/${f(V.Jout_piesa, 2)}}=${f(Math.sqrt(1e4 * (1 / Jr_i2 + 1 / V.Jout_piesa)) / (2 * Math.PI), 0)} Hz`);
+  T(1067, () => `f_{e}={1/2π} √{c \\left({1/J_{r} i^2}+{1/J_{out}}\\right)}={1/2π} √{10^4⋅\\left({1/${fN(Jr_i2, 1)}}+{1/${f(V.Jout_piesa, 2)}}\\right)}=${f(Math.sqrt(1e4 * (1 / Jr_i2 + 1 / V.Jout_piesa)) / (2 * Math.PI), 0)} Hz`);
   T(1069, () => `J_{r}`);
   T(1070, () => `i`);
   T(1071, () => `c`);
@@ -884,7 +884,7 @@ function build(V) {
   T(1109, () => `r_{red}`);
   T(1110, () => `M_{J}`);
   T(1111, () => `M_{hold}`);
-  T(1112, () => `k_{M} I_{max}`);
+  T(1112, () => `k_{M}I_{max}`);
   T(1115, () => `M_{out}=J_{out}⋅3ε-M_{f0}=${f(V.Jout_piesa, 2)}⋅${f(3 * V.eps, 2)}-${fN(inp.Mf0)}=${f(r2(V.Jout_piesa) * r2(3 * V.eps) - inp.Mf0, 0)} N·m`);
   T(1118, () => `ε_{qs}≤{M_{max}+M_{f0}/J_{out}}={${rd.Mmax}+${fN(inp.Mf0)}/${f(V.Jout_piesa, 2)}}=${f(Math.floor((rd.Mmax + inp.Mf0) / V.Jout_piesa * 10) / 10, 1)} rad/s2`);
   T(1121, () => `ε_{qs}=2 ε=2⋅${f(V.eps, 2)}=${f(2 * V.eps, 2)} rad/s2`);

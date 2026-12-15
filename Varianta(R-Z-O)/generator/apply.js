@@ -386,6 +386,14 @@ function main() {
           cellSpans.forEach((cell, ci) => {
             const cellXml = rowXml.slice(cell.s, cell.e);
             let newCellXml = cellXml;
+            // cells holding inline math: keep the original XML. cellElements()
+            // only sees w:t slots, so aligning it against gen text that carries
+            // ⟦…⟧ math markers duplicates them; the math pass handles m:t.
+            if (cellXml.includes('<m:oMath') || cellXml.includes('<m:oMathPara')) {
+              rOut += rowXml.slice(cp, cell.s) + cellXml;
+              cp = cell.e;
+              return;
+            }
             const els = cellElements(cellXml);
             const cellText = els.map(elChar).join('');
             const genText = String(gen[ri][ci]);
