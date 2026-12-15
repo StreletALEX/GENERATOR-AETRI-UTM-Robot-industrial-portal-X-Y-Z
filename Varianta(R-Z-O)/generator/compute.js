@@ -43,6 +43,10 @@ function compute(inp) {
   V.eps = 9 * V.dTheta / (2 * inp.tO * inp.tO);          // 4,19 rad/s²
   V.at_Rmax = V.eps * inp.Rmax;                          // 3,77 m/s²
   V.ac_Rmax = V.Omega_max ** 2 * inp.Rmax;               // 3,95 m/s²
+  // θ tmin: binding of the tangential (ε·Rmax ≤ aadm) and centripetal (Ω²·Rmax ≤ aadm) constraints
+  V.tminO_t = Math.sqrt(9 * V.dTheta * inp.Rmax / (2 * inp.aadm));          // 1,456 s
+  V.tminO_c = (3 * V.dTheta / 2) * Math.sqrt(inp.Rmax / inp.aadm);          // 1,490 s
+  V.tminO = Math.max(V.tminO_t, V.tminO_c);                                 // 1,49 s
 
   // ---------- §2.1 supply ----------
   V.faze = inp.U_retea === 230 ? 1 : 3;
@@ -100,8 +104,7 @@ function compute(inp) {
   const nAdm = 0.95 * nN;                                // 2850 rot/min
   const screws = CAT.suruburi_SB;
   const fn = 18.9, fk = 20.4;                            // încastrat–rezemat (uzual)
-  const screw = (S, vmax, strokesPerCycle, tA) => {
-    // pitch candidates from the catalog (unique pitches, smallest first); choose the
+  const screw = (S, vmax, strokesPerCycle, tA) => {    // pitch candidates from the catalog (unique pitches, smallest first); choose the
     // smallest pitch whose ns <= 0.95 nN; prefer the d0=16 entry (as in the exemplu)
     const pitches = [...new Set(screws.map(s => s.P))].sort((a, b) => a - b);
     const idx = pitches.findIndex(P => 60 * vmax / (P / 1000) <= nAdm);
@@ -121,7 +124,8 @@ function compute(inp) {
     r.d0ns = r.d0 * r.ns;                     // 45 000 mm·rot/min
     r.ncr = fn * r.dr / (r.Lc_mm ** 2) * 1e7; // 9450 (Z) / 6562 (R)
     r.ncr_adm = 0.8 * r.ncr;
-    r.Fk = fk * r.dr ** 4 / (r.Lc_mm ** 2) * 1e4;   // 19 920 (Z) / 13 830 (R)
+    r.Fk = fk * r.dr ** 4 / (r.Lc_mm ** 2) * 1e4;
+    r.Fk = Math.round(r.Fk / 10) * 10;             // exemplu rounds to nearest 10 N
     r.Fk_adm = 0.5 * r.Fk;
     r.C0a_adm = r.C0a / 2;                   // 5400
     r.ti = tA / 3;
@@ -131,6 +135,45 @@ function compute(inp) {
   };
   V.surubZ = screw(inp.hZ, V.kinZ.vmax, 4, inp.tZ);
   V.surubR = screw(inp.SR, V.kinR.vmax, 2, inp.tR);
+
+  // ---------- §2.4 equivalent load and life (display conventions as in the exemplu) ----------
+  // F values per stroke segment (acc, uniform, braking), as in T249/T252
+  V.fz = {
+    cob_gol:   [V.FZ.cob_gol.sFG + V.FZ.cob_gol.Ff + V.FZ.cob_gol.din, V.FZ.cob_gol.sFG + V.FZ.cob_gol.Ff, V.FZ.cob_gol.sFG + V.FZ.cob_gol.Ff - V.FZ.cob_gol.din],
+    rid_piesa: [V.FZ.rid_piesa.sFG + V.FZ.rid_piesa.Ff + V.FZ.rid_piesa.din, V.FZ.rid_piesa.sFG + V.FZ.rid_piesa.Ff, V.FZ.rid_piesa.sFG + V.FZ.rid_piesa.Ff - V.FZ.rid_piesa.din],
+    cob_piesa: [V.FZ.cob_piesa.sFG + V.FZ.cob_piesa.Ff + V.FZ.cob_piesa.din, V.FZ.cob_piesa.sFG + V.FZ.cob_piesa.Ff, V.FZ.cob_piesa.sFG + V.FZ.cob_piesa.Ff - V.FZ.cob_piesa.din],
+    rid_gol:   [V.FZ.rid_gol.sFG + V.FZ.rid_gol.Ff + V.FZ.rid_gol.din, V.FZ.rid_gol.sFG + V.FZ.rid_gol.Ff, V.FZ.rid_gol.sFG + V.FZ.rid_gol.Ff - V.FZ.rid_gol.din],
+  };
+  V.fr = {
+    dus:     [V.FR.dus_piesa.Ff + V.FR.dus_piesa.din, V.FR.dus_piesa.Ff, V.FR.dus_piesa.Ff - V.FR.dus_piesa.din],
+    intors:  [V.FR.intors_gol.Ff + V.FR.intors_gol.din, V.FR.intors_gol.Ff, V.FR.intors_gol.Ff - V.FR.intors_gol.din],
+  };
+  // cubic-mean equivalent load over the cycle: cbrt(Σ|F|³·n·ti / Σn·ti)
+  const fmean = (strokes, scr) => {
+    let sum = 0, nsum = 0;
+    const ns = [scr.ns_rampa, scr.ns, scr.ns_rampa];
+    for (const st of strokes) st.forEach((Fv, i) => {
+      sum += Math.abs(Fv) ** 3 * ns[i] * scr.ti;
+      nsum += ns[i] * scr.ti;
+    });
+    return { Fm: Math.cbrt(sum / nsum), nsum };
+  };
+  // life with the exemplu's display-rounded intermediates: L10 from the rounded Fm,
+  // L10h from the 2-decimal L10 and the floored nm, rounded up to 100 h
+  const life = (scr, Fm, FmDec) => {
+    const Fm_d = Number(Fm.toFixed(FmDec));
+    const L10 = (scr.Ca / Fm_d) ** 3 * 1e6;
+    const L10_d = Math.round(L10 / 1e9 * 100) / 100 * 1e9;
+    const nm_d = Math.floor(scr.nm);
+    const L10h = Math.ceil(L10_d / (60 * nm_d) / 100) * 100;
+    return { Fm_d, L10, L10_d, nm_d, L10h };
+  };
+  const fmZ = fmean([V.fz.cob_gol, V.fz.rid_piesa, V.fz.cob_piesa, V.fz.rid_gol], V.surubZ);
+  V.FmZ = fmZ.Fm; V.lifeZ = life(V.surubZ, V.FmZ, 0);      // Fm 451 N, L10h 57 300 h
+  V.surubZ.lifeL10 = V.lifeZ.L10_d;
+  const fmR = fmean([V.fr.dus, V.fr.intors], V.surubR);
+  V.FmR = fmR.Fm; V.lifeR = life(V.surubR, V.FmR, 1);      // Fm 42,4 N, L10h 1,1·10^8 h
+  V.surubR.lifeL10 = V.lifeR.L10_d;
 
   // ---------- §2.4 θ reducer ----------
   // exemplu candidates: planetary, backlash in arcmin; pick smallest Δs_joc with nmot <= 0.95 nN

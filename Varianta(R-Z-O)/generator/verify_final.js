@@ -10,9 +10,9 @@ const paraT = require('./para_templates');
 const { buildTables } = require('./tables');
 const { canonMath } = require('./omml');
 
-const v = parseInt(process.argv[2] || '13', 10);
-// working folder: the R-Z-O variant folder by default; override with the LUCRARE_DIR env var
-const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..');
+const v = parseInt(process.argv[2] || '0', 10);
+// working folder: the R-Z-O Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
 const SRC = path.join(BASE, 'Varianta 0 Exemplu.docx');   // read-only worked example (baseline)
 const OUT = process.argv[3] || path.join(BASE, `Varianta ${v}`, `Varianta ${v}.docx`);
 
@@ -22,7 +22,7 @@ const P = paraT.build(V);
 const TB = buildTables(V);
 
 const srcUnits = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'units.json'), 'utf8')).units;
-const outUnits = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', v === 13 ? 'units_out.json' : `units_${v}.json`), 'utf8')).units;
+const outUnits = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', `units_${v}.json`), 'utf8')).units;
 
 let fail = 0;
 const bad = (msg) => { fail++; if (fail <= 20) console.log('FAIL:', msg); };
@@ -96,7 +96,7 @@ console.log('table cells checked:', cellN);
 {
   const zo = new AdmZip(OUT);
   const core = zo.readAsText(zo.getEntry('docProps/core.xml'));
-  if (!core.includes(`(varianta ${v})`)) bad(`core.xml title missing "(varianta ${v})": ${JSON.stringify(core.slice(0, 400))}`);
+  if (!core.includes(`varianta ${v}`)) bad(`core.xml title missing "varianta ${v}": ${JSON.stringify(core.slice(0, 400))}`);
   else console.log('core.xml title OK');
 }
 

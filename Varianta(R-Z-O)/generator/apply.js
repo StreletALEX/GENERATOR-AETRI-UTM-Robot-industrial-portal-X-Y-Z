@@ -1,15 +1,15 @@
-// apply.js — build the variant-N docx from the variant-20 source by surgical
+// apply.js — build the variant-N docx from the Varianta 0 exemplu by surgical
 // text replacement: math (m:t slots), paragraphs (w:t), tables (cells), core props.
 // Slot redistribution uses a char-level LCS alignment between the doc text and
 // the regenerated text, so fractions/subscripts/OMML structure are preserved.
-// usage: node apply.js [variant]   (default 13)
+// usage: node apply.js [variant] [output.docx]
 const fs = require('fs');
 const AdmZip = require('adm-zip');
 const path = require('path');
 
-const v = parseInt(process.argv[2] || '13', 10);
-// working folder: the R-Z-O variant folder by default; override with the LUCRARE_DIR env var
-const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..');
+const v = parseInt(process.argv[2] || '0', 10);
+// working folder: the R-Z-O Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
 const SRC = path.join(BASE, 'Varianta 0 Exemplu.docx');   // read-only worked example (baseline)
 const OUT = process.argv[3] || path.join(BASE, `Varianta ${v}`, `Varianta ${v}.docx`);
 
@@ -96,11 +96,19 @@ function alignStarts(Cdoc, Cnew) {
 // Paired-open patterns use [^/]*[^/] so a self-closing tag (<w:p .../>) is
 // never consumed as an opening tag (which would swallow everything up to the
 // next closing tag).
-function findSpans(xml, tag) {
+function findSpans(xml, tag, includeSelfClosing) {
   const re = new RegExp(`<${tag}(?:\\s[^>]*[^/])?>[\\s\\S]*?<\\/${tag}>`, 'g');
   const spans = [];
   let mch;
   while ((mch = re.exec(xml)) !== null) spans.push({ s: mch.index, e: mch.index + mch[0].length });
+  if (includeSelfClosing) {
+    const selfRe = new RegExp(`<${tag}(?:\\s[^>\\s][^>]*)?/>`, 'g');
+    while ((mch = selfRe.exec(xml)) !== null) {
+      const already = spans.some(sp => mch.index >= sp.s && mch.index + mch[0].length <= sp.e);
+      if (!already) spans.push({ s: mch.index, e: mch.index + mch[0].length });
+    }
+    spans.sort((a, b) => a.s - b.s);
+  }
   return spans;
 }
 function findInnerSpans(spanXml, tag) {
@@ -341,7 +349,7 @@ function main() {
 
   const tblSpans = findSpans(xml, 'w:tbl');
   if (tblSpans.length !== tableUnits.length) throw new Error(`tbl spans ${tblSpans.length} != ${tableUnits.length}`);
-  const pSpansAll = findSpans(xml, 'w:p');
+  const pSpansAll = findSpans(xml, 'w:p', true);
   const pSpans = pSpansAll.filter(sp => !tblSpans.some(t => sp.s >= t.s && sp.e <= t.e));
   if (pSpans.length !== paraUnits.length) throw new Error(`para spans ${pSpans.length} != ${paraUnits.length}`);
 
@@ -378,11 +386,30 @@ function main() {
           cellSpans.forEach((cell, ci) => {
             const cellXml = rowXml.slice(cell.s, cell.e);
             let newCellXml = cellXml;
+            // cells holding inline math: keep the original XML. cellElements()
+            // only sees w:t slots, so aligning it against gen text that carries
+            // ⟦…⟧ math markers duplicates them; the math pass handles m:t.
+            if (cellXml.includes('<m:oMath') || cellXml.includes('<m:oMathPara')) {
+              rOut += rowXml.slice(cp, cell.s) + cellXml;
+              cp = cell.e;
+              return;
+            }
             const els = cellElements(cellXml);
-            const newTexts = redistributeEls(els, String(gen[ri][ci]));
-            if (newTexts !== null) {
-              newCellXml = applyEls(cellXml, els, newTexts);
-              stats.table++;
+            const cellText = els.map(elChar).join('');
+            const genText = String(gen[ri][ci]);
+            if (cellText === genText) { newCellXml = cellXml; }  // identical: keep
+            else {
+              try {
+                const newTexts = redistributeEls(els, genText);
+                if (newTexts !== null) {
+                  newCellXml = applyEls(cellXml, els, newTexts);
+                  stats.table++;
+                }
+              } catch (e) {
+                console.error(`WARN: table ${tbUnit.id} R${ri}C${ci}: ${e.message}`);
+                console.error(`  doc: ${JSON.stringify(cellText.slice(0, 60))}`);
+                console.error(`  gen: ${JSON.stringify(genText.slice(0, 60))}`);
+              }
             }
             rOut += rowXml.slice(cp, cell.s) + newCellXml;
             cp = cell.e;
@@ -403,11 +430,15 @@ function main() {
     } else {
       const pUnit = paraUnits[rg.idx];
       const gen = P[pUnit.id];
-      if (gen && !pUnit.text.startsWith('⟦')) {
+      const hasOMath = spanXml.includes('<m:oMath') || spanXml.includes('<m:oMathPara');
+      if (gen && !pUnit.text.startsWith('⟦') && !hasOMath) {
         const rebuilt = rebuildPara(spanXml, gen());
         if (rebuilt !== null) { outXml += rebuilt; stats.para++; }
         else outXml += spanXml;
       } else {
+        // paragraphs with inline math (⟦...⟧ or m:oMath) keep their original XML:
+        // rebuildPara would destroy the oMath structure. The slot-based math
+        // pass (below) handles the m:t text redistribution for these.
         outXml += spanXml;
       }
     }
@@ -419,7 +450,9 @@ function main() {
 
   // math pass over the (edited) xml
   {
-    const spans = findSpans(outXml, 'm:oMath');
+    const tblSpansOut = findSpans(outXml, 'w:tbl');
+    const allSpans = findSpans(outXml, 'm:oMath');
+    const spans = allSpans.filter(sp => !tblSpansOut.some(t => sp.s >= t.s && sp.e <= t.e));
     if (spans.length !== mathUnits.length) throw new Error(`math spans after edit ${spans.length} != ${mathUnits.length}`);
     let res = '';
     let mp = 0;
@@ -463,7 +496,7 @@ function main() {
     if (entry.isDirectory) continue;
     let data;
     if (entry.entryName === 'word/document.xml') data = Buffer.from(outXml, 'utf8');
-    else if (entry.entryName === 'docProps/core.xml') data = Buffer.from(zip.readAsText(entry).replace('(varianta 20)', `(varianta ${v})`), 'utf8');
+    else if (entry.entryName === 'docProps/core.xml') data = Buffer.from(zip.readAsText(entry).replace('<dc:title></dc:title>', `<dc:title>Proiect robot cilindric (R-Z-θ) — varianta ${v}</dc:title>`), 'utf8');
     else if (mediaReplace[entry.entryName] && fs.existsSync(mediaReplace[entry.entryName])) {
       data = fs.readFileSync(mediaReplace[entry.entryName]);
       mediaN++;

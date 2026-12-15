@@ -21,6 +21,11 @@ function parse(markup) {
       nodes.push({ type: 'subsup', base: last.base, exp: last.exp, idx: val });
       return;
     }
+    // fraction / radical / delimiter as base: {a/b}^3 -> sSup(frac, 3)
+    if (last && (last.type === 'frac' || last.type === 'sqrt' || last.type === 'delim' || last.type === 'subsup')) {
+      nodes.push({ type, baseNode: last, [key]: val });
+      return;
+    }
     if (last && last.type === 'text' && last.value.length > 0) {
       // base: the trailing number ("2·0,9^2" -> "0,9") or the last character ("2a_{adm}" -> "a")
       const numM = last.value.match(/[0-9][0-9,]*$/);
@@ -96,14 +101,18 @@ function nodeToOMML(node) {
       return '<m:f><m:fPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:fPr>' +
         '<m:num>' + genOMML(node.num) + '</m:num>' +
         '<m:den>' + genOMML(node.den) + '</m:den></m:f>';
-    case 'sup':
+    case 'sup': {
+      const supBase = node.baseNode ? nodeToOMML(node.baseNode) : wrapText(node.base);
       return '<m:sSup><m:sSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:sSupPr>' +
-        '<m:e>' + wrapText(node.base) + '</m:e>' +
+        '<m:e>' + supBase + '</m:e>' +
         '<m:sup>' + genOMML(node.exp) + '</m:sup></m:sSup>';
-    case 'sub':
+    }
+    case 'sub': {
+      const subBase = node.baseNode ? nodeToOMML(node.baseNode) : wrapText(node.base);
       return '<m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:sSubPr>' +
-        '<m:e>' + wrapText(node.base) + '</m:e>' +
+        '<m:e>' + subBase + '</m:e>' +
         '<m:sub>' + genOMML(node.idx) + '</m:sub></m:sSub>';
+    }
     case 'subsup':
       return '<m:sSubSup><m:sSubSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:sSubSupPr>' +
         '<m:e>' + wrapText(node.base) + '</m:e>' +
@@ -135,7 +144,7 @@ function splitTrailingUnit(nodes) {
   if (!last || last.type !== 'text') return nodes;
   // unit = letters/·/slashes, optionally ending in ² (or ASCII 2) as a real
   // exponent; an NBSP "(în gol)" / "(X)" suffix may follow the unit
-  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)(\u00A0\([^)]*\))?$/);
+  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009\u2005])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)(\u00A0\([^)]*\))?$/);
   if (!mch) return nodes;
   nodes.pop();
   if (mch[1]) nodes.push({ type: 'text', value: mch[1] });
@@ -164,6 +173,10 @@ function canonMath(s) {
   return String(s)
     .replace(/\\sqrt/g, '').replace(/\u221A/g, '')
     .replace(/\\left\(/g, '').replace(/\\right\)/g, '')
+    // unwrap ^{...} and _{...} BEFORE fraction-group processing so that
+    // "/" in exponents (like ^{1/3}) is preserved, not stripped as a fraction bar
+    .replace(/\^\{([^}]*)\}/g, '^$1')
+    .replace(/_\{([^}]*)\}/g, '_$1')
     .replace(/\{(?:[^{}]|\{[^}]*\})*\}/g, function(m) { return m.replace(/[{}]/g, '').replace(/\//g, ''); })
     .replace(/_/g, '').replace(/\^/g, '')
     .replace(/[{}]/g, '')
