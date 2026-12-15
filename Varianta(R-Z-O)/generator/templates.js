@@ -196,7 +196,7 @@ function build(V) {
   T(277, () => `n_{s}={60 v_{max}/P}={60⋅${f(V.kinZ.vmax,2)}/0,016}=${ffi(zr.ns)} rot/min`);
   T(279, () => `v_{max}`);
   T(280, () => `P`);
-  T(282, () => `r_{red}={P/2π}={0,016/2π}=${f(zr.rred * 1000, 3)}⋅10-3 m`);
+  T(282, () => `r_{red}={P/2π}={0,016/2π}=${f(zr.rred * 1000, 3)}⋅10^{-3} m`);
   T(284, () => `P`);
   T(286, () => `L=S+0,15=${fN(inp.hZ)}+0,15=${fN(zr.L)} m`);
   T(288, () => `L_{c}=S+0,10=${fN(inp.hZ)}+0,10=${fN(zr.Lc_mm / 1000)} m`);
@@ -234,11 +234,11 @@ function build(V) {
   T(337, () => `t_{i}`);
   T(338, () => `t_{Z}/3`);
   T(339, () => `T_{c}`);
-  T(341, () => `F_{m}={∑F_{i}^3 n_{i} t_{i}/∑n_{i} t_{i}}^1/3`);
+  T(341, () => `F_{m}={∑F_{i}^3 n_{i} t_{i}/∑n_{i} t_{i}}^{1/3}`);
   T(343, () => {
     const terms = [V.fz.cob_gol, V.fz.rid_piesa, V.fz.cob_piesa, V.fz.rid_gol]
       .flatMap(st => st.map((Fv, i) => `${f(Math.abs(Fv), 1)}^3⋅${i === 1 ? nu : nr}`)).join('+');
-    return `F_{m}={${terms}⋅${f(zr.ti, 4)}/4⋅${nr}+${nu}+${nr}⋅${f(zr.ti, 4)}}^1/3=${f(V.lifeZ.Fm_d, 0)} N`;
+    return `F_{m}={${terms}⋅${f(zr.ti, 4)}/4⋅${nr}+${nu}+${nr}⋅${f(zr.ti, 4)}}^{1/3}=${f(V.lifeZ.Fm_d, 0)} N`;
   });
   T(345, () => `F_{i}`);
   T(346, () => `n_{i}`);
@@ -252,12 +252,12 @@ function build(V) {
   T(357, () => `L_{10h}`);
   T(358, () => `L_{h}`);
   // Z screw inertia
-  T(364, () => `J_{s}=J' L=0,5⋅10-4⋅${fN(zr.L)}=${f(V.Js_Z * 1e4, 3)}⋅10-4 kg·m2`);
+  T(364, () => `J_{s}=J' L=0,5⋅10^{-4}⋅${fN(zr.L)}=${f(V.Js_Z * 1e4, 3)}⋅10^{-4} kg·m2`);
   T(366, () => `J'`);
   T(367, () => `L`);
   T(368, () => `J_{c}`);
-  T(370, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_piesa)}⋅2,546⋅10-3^2=${f(V.mSZ_piesa * zr.rred ** 2 * 1e4, 2)}⋅10-4 kg·m2`);
-  T(372, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_gol)}⋅2,546⋅10-3^2=${f(V.mSZ_gol * zr.rred ** 2 * 1e4, 2)}⋅10-4 kg·m2`);
+  T(370, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_piesa)}⋅2,546⋅10^{-3}^2=${f(V.mSZ_piesa * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(372, () => `m_{ΣZ} r_{red}^2=${fN(V.mSZ_gol)}⋅2,546⋅10^{-3}^2=${f(V.mSZ_gol * zr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(374, () => `m_{ΣZ}`);
   T(375, () => `r_{red}`);
   T(378, () => `n_{s}`);
@@ -271,11 +271,11 @@ function build(V) {
   T(389, () => `n_{cr}={f_{n} d_{r}/L_{c}^2}⋅10^7={18,9⋅12,5/${f(rr.Lc_mm, 0)}^2}⋅10^7=${f(rr.ncr, 0)} rot/min`);
   T(391, () => `F_{k}={f_{k} d_{r}^4/L_{c}^2}⋅10^4={20,4⋅12,5^4/${f(rr.Lc_mm, 0)}^2}⋅10^4=${fi(rr.Fk)} N`);
   T(393, () => `n_{m}={∑n_{i} t_{i}/T_{c}}={2⋅${nr}+${nu}+${nr}⋅${f(rr.ti, 4)}/7,2}=${fnm(rr.nm)} rot/min`);
-  T(395, () => `F_{m}={∑F_{i}^3 n_{i} t_{i}/∑n_{i} t_{i}}^1/3`);
+  T(395, () => `F_{m}={∑F_{i}^3 n_{i} t_{i}/∑n_{i} t_{i}}^{1/3}`);
   T(397, () => {
     const terms = [V.fr.dus, V.fr.intors]
       .flatMap(st => st.map((Fv, i) => `${f(Math.abs(Fv), 1)}^3⋅${i === 1 ? nu : nr}`)).join('+');
-    return `F_{m}={${terms}⋅${f(rr.ti, 4)}/2⋅${nr}+${nu}+${nr}⋅${f(rr.ti, 4)}}^1/3=${f(V.lifeR.Fm_d, 1)} N`;
+    return `F_{m}={${terms}⋅${f(rr.ti, 4)}/2⋅${nr}+${nu}+${nr}⋅${f(rr.ti, 4)}}^{1/3}=${f(V.lifeR.Fm_d, 1)} N`;
   });
   T(399, () => `L_{10}={C_{a}/F_{m}}^3⋅10^6={${fN(rr.Ca)}/${f(V.lifeR.Fm_d, 1)}}^3⋅10^6=${f(V.lifeR.L10_d / 1e12, 2)}⋅10^12 rotații`);
   T(401, () => `L_{10h}={L_{10}/60 n_{m}}={${f(V.lifeR.L10_d / 1e12, 2)}⋅10^12/60⋅${fnm(rr.nm)}}=${f(V.lifeR.L10h / 1e8, 1)}⋅10^8 h`);
@@ -299,10 +299,10 @@ function build(V) {
   T(423, () => `L_{10h}`);
   T(424, () => `L_{h}`);
   // R screw inertia
-  T(427, () => `J_{s}=J' L=0,5⋅10-4⋅${fN(rr.L)}=${f(V.Js_R * 1e4, 3)}⋅10-4 kg·m2`);
+  T(427, () => `J_{s}=J' L=0,5⋅10^{-4}⋅${fN(rr.L)}=${f(V.Js_R * 1e4, 3)}⋅10^{-4} kg·m2`);
   T(429, () => `J_{c}`);
-  T(431, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_piesa)}⋅2,546⋅10-3^2=${f(V.mSR_piesa * rr.rred ** 2 * 1e4, 2)}⋅10-4 kg·m2`);
-  T(433, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_gol)}⋅2,546⋅10-3^2=${f(V.mSR_gol * rr.rred ** 2 * 1e4, 2)}⋅10-4 kg·m2`);
+  T(431, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_piesa)}⋅2,546⋅10^{-3}^2=${f(V.mSR_piesa * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(433, () => `m_{ΣR} r_{red}^2=${fN(V.mSR_gol)}⋅2,546⋅10^{-3}^2=${f(V.mSR_gol * rr.rred ** 2 * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(435, () => `J'`);
   T(436, () => `L`);
   T(437, () => `m_{ΣR}`);
@@ -336,8 +336,8 @@ function build(V) {
   T(480, () => `joc`);
   T(481, () => `R_{max}`);
   T(483, () => `1/i`);
-  T(485, () => `{J_{out}/i^2}={${f(V.Jout_piesa, 2)}/${V.red_ales.i}^2}=${f(V.Jout_i2_piesa * 1e4, 2)}⋅10-4 kg·m2`);
-  T(487, () => `{J_{out}/i^2}={${f(V.Jout_gol, 2)}/${V.red_ales.i}^2}=${f(V.Jout_i2_gol * 1e4, 2)}⋅10-4 kg·m2`);
+  T(485, () => `{J_{out}/i^2}={${f(V.Jout_piesa, 2)}/${V.red_ales.i}^2}=${f(V.Jout_i2_piesa * 1e4, 2)}⋅10^{-4} kg·m2`);
+  T(487, () => `{J_{out}/i^2}={${f(V.Jout_gol, 2)}/${V.red_ales.i}^2}=${f(V.Jout_i2_gol * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(490, () => `ε_{mot}=ε i=${f(V.eps, 2)}⋅${V.red_ales.i}=${fi(V.eps_mot_theta)} rad/s2`);
   T(492, () => `Ω_{mot}=Ω_{max} i=${f(V.Omega_max, 3)}⋅${V.red_ales.i}=${fi(V.Omega_mot_theta)} rad/s`);
   T(494, () => `J_{out}`);
@@ -349,8 +349,8 @@ function build(V) {
   T(502, () => `M_{F}=M_{out}/i η_{red}`);
   T(503, () => `M_{out} η_{red}/i`);
   T(505, () => `ε_{mot}=a/r_{red}`);
-  T(507, () => `ε_{mot}={a/r_{red}}={${f(V.kinZ.a, 2)}/${f(zr.rred * 1000, 3)}⋅10-3}=${fi(V.kinZ.a / zr.rred)} rad/s2`);
-  T(509, () => `ε_{mot}={a/r_{red}}={${f(V.kinR.a, 2)}/${f(rr.rred * 1000, 3)}⋅10-3}=${fi(V.kinR.a / rr.rred)} rad/s2`);
+  T(507, () => `ε_{mot}={a/r_{red}}={${f(V.kinZ.a, 2)}/${f(zr.rred * 1000, 3)}⋅10^{-3}}=${fi(V.kinZ.a / zr.rred)} rad/s2`);
+  T(509, () => `ε_{mot}={a/r_{red}}={${f(V.kinR.a, 2)}/${f(rr.rred * 1000, 3)}⋅10^{-3}}=${fi(V.kinR.a / rr.rred)} rad/s2`);
   T(511, () => `a`);
   T(512, () => `r_{red}`);
   T(513, () => `ε_{mot}`);
@@ -365,12 +365,12 @@ function build(V) {
   T(524, () => {
     const mZ = V.motZ, m = V.mSZ_piesa * zr.rred ** 2 * 1e4;
     const Jsum = mZ['Jr_1e-4'] + mZ['Jfr_1e-4'] + V.Js_Z * 1e4 + Jc2 + m;
-    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
+    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10^{-4}=${f(Jsum, 2)}⋅10^{-4} kg·m2`;
   });
   T(527, () => {
     const mZ = V.motZ, m = V.mSZ_piesa * zr.rred ** 2 * 1e4;
     const Jsum = mZ['Jr_1e-4'] + mZ['Jfr_1e-4'] + V.Js_Z * 1e4 + Jc2 + m;
-    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mZ['Jr_1e-4'], 2)}-${f(mZ['Jfr_1e-4'], 2)}⋅10-4=${f(Jsum - mZ['Jr_1e-4'] - mZ['Jfr_1e-4'], 2)}⋅10-4 kg·m2`;
+    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mZ['Jr_1e-4'], 2)}-${f(mZ['Jfr_1e-4'], 2)}⋅10^{-4}=${f(Jsum - mZ['Jr_1e-4'] - mZ['Jfr_1e-4'], 2)}⋅10^{-4} kg·m2`;
   });
   T(529, () => `J_{r}`);
   T(530, () => `J_{fr}`);
@@ -382,12 +382,12 @@ function build(V) {
   T(537, () => {
     const mZ = V.motZ, m = V.mSZ_gol * zr.rred ** 2 * 1e4;
     const Jsum = mZ['Jr_1e-4'] + mZ['Jfr_1e-4'] + V.Js_Z * 1e4 + Jc2 + m;
-    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
+    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10^{-4}=${f(Jsum, 2)}⋅10^{-4} kg·m2`;
   });
   T(539, () => {
     const mZ = V.motZ, m = V.mSZ_gol * zr.rred ** 2 * 1e4;
     const Jsum = mZ['Jr_1e-4'] + mZ['Jfr_1e-4'] + V.Js_Z * 1e4 + Jc2 + m;
-    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mZ['Jr_1e-4'], 2)}-${f(mZ['Jfr_1e-4'], 2)}⋅10-4=${f(Jsum - mZ['Jr_1e-4'] - mZ['Jfr_1e-4'], 2)}⋅10-4 kg·m2`;
+    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mZ['Jr_1e-4'], 2)}-${f(mZ['Jfr_1e-4'], 2)}⋅10^{-4}=${f(Jsum - mZ['Jr_1e-4'] - mZ['Jfr_1e-4'], 2)}⋅10^{-4} kg·m2`;
   });
   T(541, () => `J_{red}`);
   T(542, () => `i^{2}`);
@@ -395,22 +395,22 @@ function build(V) {
   T(545, () => {
     const mO = V.motO;
     const Jsum = mO['Jr_1e-4'] + V.red_ales.Jred_1e4 + V.Jout_i2_piesa * 1e4;
-    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{out}/i^2}=${f(mO['Jr_1e-4'], 2)}+0+${f(V.red_ales.Jred_1e4, 3)}+${f(V.Jout_i2_piesa * 1e4, 2)}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
+    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{out}/i^2}=${f(mO['Jr_1e-4'], 2)}+0+${f(V.red_ales.Jred_1e4, 3)}+${f(V.Jout_i2_piesa * 1e4, 2)}⋅10^{-4}=${f(Jsum, 2)}⋅10^{-4} kg·m2`;
   });
   T(547, () => {
     const mO = V.motO;
     const Jsum = mO['Jr_1e-4'] + V.red_ales.Jred_1e4 + V.Jout_i2_piesa * 1e4;
-    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mO['Jr_1e-4'], 2)}-0⋅10-4=${f(Jsum - mO['Jr_1e-4'], 2)}⋅10-4 kg·m2`;
+    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mO['Jr_1e-4'], 2)}-0⋅10^{-4}=${f(Jsum - mO['Jr_1e-4'], 2)}⋅10^{-4} kg·m2`;
   });
   T(550, () => {
     const mR = V.motR, m = V.mSR_piesa * rr.rred ** 2 * 1e4;
     const Jsum = mR['Jr_1e-4'] + V.Js_R * 1e4 + Jc2 + m;
-    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mR['Jr_1e-4'], 2)}+0+0+${f(V.Js_R * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
+    return `J_{Σ}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(mR['Jr_1e-4'], 2)}+0+0+${f(V.Js_R * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10^{-4}=${f(Jsum, 2)}⋅10^{-4} kg·m2`;
   });
   T(552, () => {
     const mR = V.motR, m = V.mSR_piesa * rr.rred ** 2 * 1e4;
     const Jsum = mR['Jr_1e-4'] + V.Js_R * 1e4 + Jc2 + m;
-    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mR['Jr_1e-4'], 2)}-0⋅10-4=${f(Jsum - mR['Jr_1e-4'], 2)}⋅10-4 kg·m2`;
+    return `J_{ext}=J_{Σ}-J_{r}-J_{fr}=${f(Jsum, 2)}-${f(mR['Jr_1e-4'], 2)}-0⋅10^{-4}=${f(Jsum - mR['Jr_1e-4'], 2)}⋅10^{-4} kg·m2`;
   });
   T(554, () => `J_{r}`);
   T(555, () => `J_{red}`);
@@ -419,11 +419,11 @@ function build(V) {
   T(558, () => `J_{tr}=J_{s}`);
   T(559, () => `J_{c}`);
   T(560, () => `m r_{tr}^2`);
-  T(562, () => `J_{ext}=J_{red}+{J_{out}/i^2}=${f(V.red_ales.Jred_1e4, 3)}+${f(V.Jout_i2_gol * 1e4, 2)}⋅10-4=${f(V.red_ales.Jred_1e4 + V.Jout_i2_gol * 1e4, 2)}⋅10-4 kg·m2`);
+  T(562, () => `J_{ext}=J_{red}+{J_{out}/i^2}=${f(V.red_ales.Jred_1e4, 3)}+${f(V.Jout_i2_gol * 1e4, 2)}⋅10^{-4}=${f(V.red_ales.Jred_1e4 + V.Jout_i2_gol * 1e4, 2)}⋅10^{-4} kg·m2`);
   T(564, () => {
     const m = V.mSR_gol * rr.rred ** 2 * 1e4;
     const Jsum = V.Js_R * 1e4 + Jc2 + m;
-    return `J_{ext}=J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(V.Js_R * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10-4=${f(Jsum, 2)}⋅10-4 kg·m2`;
+    return `J_{ext}=J_{tr}+{J_{c}/i^2}+{m r_{tr}^2/i^2}=${f(V.Js_R * 1e4, 3)}+${f(V.Jc * 1e4, 3)}+{${f(m, 2)}/1^2}⋅10^{-4}=${f(Jsum, 2)}⋅10^{-4} kg·m2`;
   });
   T(570, () => `M_{i}=M_{F,i}+J_{r}+J_{fr}+J_{red}+J_{tr}+J_{c}/i^2ε_{mot,i}`);
   T(571, () => `M_{J}`);
@@ -431,12 +431,12 @@ function build(V) {
   T(574, () => `F`);
   T(576, () => {
     const F = V.FZ.rid_piesa.sFG + V.FZ.rid_piesa.Ff + V.FZ.rid_piesa.din;
-    return `M_{F}={F r_{red}/η}={${f(F, 1)}⋅${f(zr.rred * 1000, 3)}⋅10-3/${fN(zr.eta)}}=${f(F * zr.rred / zr.eta, 3)} N·m`;
+    return `M_{F}={F r_{red}/η}={${f(F, 1)}⋅${f(zr.rred * 1000, 3)}⋅10^{-3}/${fN(zr.eta)}}=${f(F * zr.rred / zr.eta, 3)} N·m`;
   });
   T(578, () => `F`);
   T(580, () => {
     const F = V.FZ.cob_piesa.sFG + V.FZ.cob_piesa.Ff - V.FZ.cob_piesa.din;
-    return `M_{F}=F r_{red} η=${f(F, 1)}⋅${f(zr.rred * 1000, 3)}⋅10-3⋅${fN(zr.eta)}=${f(F * zr.rred * zr.eta, 3)} N·m`;
+    return `M_{F}=F r_{red} η=${f(F, 1)}⋅${f(zr.rred * 1000, 3)}⋅10^{-3}⋅${fN(zr.eta)}=${f(F * zr.rred * zr.eta, 3)} N·m`;
   });
   T(582, () => `F`);
   T(583, () => `r_{red}`);
@@ -445,7 +445,7 @@ function build(V) {
   T(587, () => {
     const mZ = V.motZ, eps = Math.round(V.kinZ.a / zr.rred);
     const MJ = (mZ['Jr_1e-4'] + mZ['Jfr_1e-4'] + V.Js_Z * 1e4 + Jc2) * 1e-4 * eps;
-    return `M_{J}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2} ε_{mot}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(Jc2, 1)}⋅10-4⋅${fi(eps)}=${f(MJ, 3)} N·m`;
+    return `M_{J}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2} ε_{mot}=${f(mZ['Jr_1e-4'], 2)}+${f(mZ['Jfr_1e-4'], 2)}+0+${f(V.Js_Z * 1e4, 3)}+${f(Jc2, 1)}⋅10^{-4}⋅${fi(eps)}=${f(MJ, 3)} N·m`;
   });
   T(589, () => `J_{r}`);
   T(590, () => `J_{fr}`);
@@ -471,8 +471,8 @@ function build(V) {
   T(602, () => `M_{F}`);
   T(603, () => `M_{J}`);
   T(604, () => `M_{J}`);
-  T(609, () => `M_{ho}={F_{G} r_{red}/η}={${f(V.FG_piesa, 1)}⋅${f(zr.rred * 1000, 3)}⋅10-3/${fN(zr.eta)}}=${f(V.Mho_p, 3)} N·m`);
-  T(611, () => `M_{ho}={F_{G} r_{red}/η}={${f(V.FG_gol, 1)}⋅${f(zr.rred * 1000, 3)}⋅10-3/${fN(zr.eta)}}=${f(V.Mho_g, 3)} N·m`);
+  T(609, () => `M_{ho}={F_{G} r_{red}/η}={${f(V.FG_piesa, 1)}⋅${f(zr.rred * 1000, 3)}⋅10^{-3}/${fN(zr.eta)}}=${f(V.Mho_p, 3)} N·m`);
+  T(611, () => `M_{ho}={F_{G} r_{red}/η}={${f(V.FG_gol, 1)}⋅${f(zr.rred * 1000, 3)}⋅10^{-3}/${fN(zr.eta)}}=${f(V.Mho_g, 3)} N·m`);
   T(613, () => `F_{G}`);
   T(614, () => `r_{red}`);
   T(615, () => `t_{hold,p}=t_{hold,g}`);
@@ -506,7 +506,7 @@ function build(V) {
   T(638, () => {
     const mO = V.motO, eps = Math.round(V.eps_mot_theta);
     const MJ = (mO['Jr_1e-4'] + V.red_ales.Jred_1e4) * 1e-4 * eps;
-    return `M_{J}=J_{r}+J_{fr}+J_{red} ε_{mot}=${f(mO['Jr_1e-4'], 2)}+0+${f(V.red_ales.Jred_1e4, 3)}⋅10-4⋅${fi(eps)}=${f(MJ, 3)} N·m`;
+    return `M_{J}=J_{r}+J_{fr}+J_{red} ε_{mot}=${f(mO['Jr_1e-4'], 2)}+0+${f(V.red_ales.Jred_1e4, 3)}⋅10^{-4}⋅${fi(eps)}=${f(MJ, 3)} N·m`;
   });
   T(641, () => {
     const MF = Number((Number(f(V.Mout_piesa, 1).replace(',', '.')) / (V.red_ales.i * 0.75)).toFixed(3));
@@ -535,12 +535,12 @@ function build(V) {
   T(659, () => `M_{max,θ}`);
   T(662, () => {
     const F = V.FR.dus_piesa.Ff + V.FR.dus_piesa.din;
-    return `M_{F}={F r_{red}/η}={${f(F, 1)}⋅${f(rr.rred * 1000, 3)}⋅10-3/${fN(rr.eta)}}=${f(F * rr.rred / rr.eta, 3)} N·m`;
+    return `M_{F}={F r_{red}/η}={${f(F, 1)}⋅${f(rr.rred * 1000, 3)}⋅10^{-3}/${fN(rr.eta)}}=${f(F * rr.rred / rr.eta, 3)} N·m`;
   });
   T(665, () => {
     const mR = V.motR, eps = Math.round(V.kinR.a / rr.rred);
     const MJ = (mR['Jr_1e-4'] + V.Js_R * 1e4 + Jc2) * 1e-4 * eps;
-    return `M_{J}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2} ε_{mot}=${f(mR['Jr_1e-4'], 2)}+0+0+${f(V.Js_R * 1e4, 3)}+${f(Jc2, 1)}⋅10-4⋅${fi(eps)}=${f(MJ, 3)} N·m`;
+    return `M_{J}=J_{r}+J_{fr}+J_{red}+J_{tr}+{J_{c}/i^2} ε_{mot}=${f(mR['Jr_1e-4'], 2)}+0+0+${f(V.Js_R * 1e4, 3)}+${f(Jc2, 1)}⋅10^{-4}⋅${fi(eps)}=${f(MJ, 3)} N·m`;
   });
   T(668, () => {
     const F = V.FR.dus_piesa.Ff + V.FR.dus_piesa.din;
@@ -858,7 +858,7 @@ function build(V) {
   T(1061, () => `i_{q}`);
   T(1062, () => `c`);
   const Jr_i2 = mZ['Jr_1e-4'] * 1e-4 * rd.i ** 2;   // 1,627 kg·m²
-  T(1064, () => `J_{r} i^2=${fN(mZ['Jr_1e-4'])}⋅10-4⋅${rd.i}^2=${fN(Jr_i2, 1)} kg·m2`);
+  T(1064, () => `J_{r} i^2=${fN(mZ['Jr_1e-4'])}⋅10^{-4}⋅${rd.i}^2=${fN(Jr_i2, 1)} kg·m2`);
   T(1067, () => `f_{e}={1/2π} √{c \\left({1/J_{r} i^2}+{1/J_{out}}\\right)}={1/2π} √{10^4⋅\\left({1/${fN(Jr_i2, 1)}}+{1/${f(V.Jout_piesa, 2)}}\\right)}=${f(Math.sqrt(1e4 * (1 / Jr_i2 + 1 / V.Jout_piesa)) / (2 * Math.PI), 0)} Hz`);
   T(1069, () => `J_{r}`);
   T(1070, () => `i`);
@@ -878,7 +878,7 @@ function build(V) {
   T(1099, () => `a_{qs}=3 a=3⋅${f(V.kinR.a, 2)}=${f(3 * V.kinR.a, 2)} m/s2`);
   T(1101, () => `a`);
   // M_J from §2.6 chain is displayed as 0,187 in the exemplu (upstream rounding differs)
-  T(1103, () => `M_{din}=F_{din} {r_{red}/η}+M_{J}={${f(V.FdinZ_piesa, 1)}⋅${f(zr.rred * 1000, 3)}⋅10-3/${fN(V.surubZ.eta)}}+0,187=${f(V.FdinZ_piesa * zr.rred / V.surubZ.eta + 0.187, 2)} N·m`);
+  T(1103, () => `M_{din}=F_{din} {r_{red}/η}+M_{J}={${f(V.FdinZ_piesa, 1)}⋅${f(zr.rred * 1000, 3)}⋅10^{-3}/${fN(V.surubZ.eta)}}+0,187=${f(V.FdinZ_piesa * zr.rred / V.surubZ.eta + 0.187, 2)} N·m`);
   T(1106, () => `M=M_{hold}+3 M_{din}=${f(V.Mho_p, 2)}+3⋅0,55=${f(r2(V.Mho_p) + 1.65, 1)} N·m`);
   T(1108, () => `F_{din}`);
   T(1109, () => `r_{red}`);
@@ -895,7 +895,7 @@ function build(V) {
     const epsqs = 2 * V.eps;
     const Jr = mZ['Jr_1e-4'] * 1e-4, Jred = rd.Jred_1e4 * 1e-4;
     const Mres = (V.Jout_piesa * epsqs - inp.Mf0) * 0.75 / rd.i + (Jr + Jred) * epsqs * rd.i;
-    return `M={\\left(J_{out} ε_{qs}-M_{f0}\\right) η_{red}/i}+{J_{r}+J_{red}} ε_{qs} i=${f(V.Jout_piesa, 2)}⋅${f(epsqs, 2)}-${fN(inp.Mf0)}⋅{0,75/${rd.i}}+${fN(mZ['Jr_1e-4'])}+${fN(rd.Jred_1e4, 3)}⋅10-4⋅${f(epsqs, 2)}⋅${rd.i}=${f(Mres, 1)} N·m`;
+    return `M={\\left(J_{out} ε_{qs}-M_{f0}\\right) η_{red}/i}+{J_{r}+J_{red}} ε_{qs} i=${f(V.Jout_piesa, 2)}⋅${f(epsqs, 2)}-${fN(inp.Mf0)}⋅{0,75/${rd.i}}+${fN(mZ['Jr_1e-4'])}+${fN(rd.Jred_1e4, 3)}⋅10^{-4}⋅${f(epsqs, 2)}⋅${rd.i}=${f(Mres, 1)} N·m`;
   });
   T(1129, () => `ε_{qs}`);
   T(1130, () => `η_{red}`);
