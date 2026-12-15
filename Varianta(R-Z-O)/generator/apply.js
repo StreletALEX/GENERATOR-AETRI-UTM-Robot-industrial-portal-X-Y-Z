@@ -1,15 +1,15 @@
-// apply.js — build the variant-N docx from the variant-20 source by surgical
+// apply.js — build the variant-N docx from the Varianta 0 exemplu by surgical
 // text replacement: math (m:t slots), paragraphs (w:t), tables (cells), core props.
 // Slot redistribution uses a char-level LCS alignment between the doc text and
 // the regenerated text, so fractions/subscripts/OMML structure are preserved.
-// usage: node apply.js [variant]   (default 13)
+// usage: node apply.js [variant] [output.docx]
 const fs = require('fs');
 const AdmZip = require('adm-zip');
 const path = require('path');
 
-const v = parseInt(process.argv[2] || '13', 10);
-// working folder: the R-Z-O variant folder by default; override with the LUCRARE_DIR env var
-const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..');
+const v = parseInt(process.argv[2] || '0', 10);
+// working folder: the R-Z-O Lucrare/ by default; override with the LUCRARE_DIR env var
+const BASE = process.env.LUCRARE_DIR || path.join(__dirname, '..', 'Lucrare');
 const SRC = path.join(BASE, 'Varianta 0 Exemplu.docx');   // read-only worked example (baseline)
 const OUT = process.argv[3] || path.join(BASE, `Varianta ${v}`, `Varianta ${v}.docx`);
 
@@ -463,7 +463,7 @@ function main() {
     if (entry.isDirectory) continue;
     let data;
     if (entry.entryName === 'word/document.xml') data = Buffer.from(outXml, 'utf8');
-    else if (entry.entryName === 'docProps/core.xml') data = Buffer.from(zip.readAsText(entry).replace('(varianta 20)', `(varianta ${v})`), 'utf8');
+    else if (entry.entryName === 'docProps/core.xml') data = Buffer.from(zip.readAsText(entry).replace('<dc:title></dc:title>', `<dc:title>Proiect robot cilindric (R-Z-θ) — varianta ${v}</dc:title>`), 'utf8');
     else if (mediaReplace[entry.entryName] && fs.existsSync(mediaReplace[entry.entryName])) {
       data = fs.readFileSync(mediaReplace[entry.entryName]);
       mediaN++;
