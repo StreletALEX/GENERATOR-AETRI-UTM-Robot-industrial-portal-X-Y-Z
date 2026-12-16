@@ -51,8 +51,18 @@ function parse(markup) {
     if (markup[i] === '{') {
       const g = parseGroup(markup, i + 1);
       const inner = g.content;
-      if (inner.includes('/')) {
-        const slashIdx = inner.indexOf('/');
+      // the fraction bar is the first '/' at brace/paren depth 0: a '/' inside a
+      // nested {...} or \left(...\right) span is literal text (e.g. {\\left(2π/i\\right) R_{max}/2^{20}})
+      let slashIdx = -1, d = 0, j = 0;
+      while (j < inner.length) {
+        if (inner[j] === '{') { d++; j++; }
+        else if (inner[j] === '}') { d--; j++; }
+        else if (inner.startsWith('\\left(', j)) { d++; j += 6; }
+        else if (inner.startsWith('\\right)', j)) { d--; j += 7; }
+        else if (inner[j] === '/' && d === 0) { slashIdx = j; break; }
+        else j++;
+      }
+      if (slashIdx >= 0) {
         flushText();
         nodes.push({ type: 'frac', num: inner.slice(0, slashIdx), den: inner.slice(slashIdx + 1) });
         i = g.end + 1;
@@ -79,13 +89,33 @@ function parse(markup) {
       nodes.push({ type: 'sqrt', radicand: g.content });
       i = g.end + 1;
     } else if (markup.startsWith('\\left(', i)) {
-      const close = markup.indexOf('\\right)', i + 6);
-      if (close < 0) { textBuf += markup[i]; i++; }
+      // nested delimiters: scan with depth so \left( ... \left( ... \right) ... \right) works
+      let depth = 1, j = i + 6;
+      while (j < markup.length && depth > 0) {
+        if (markup.startsWith('\\left(', j)) { depth++; j += 6; }
+        else if (markup.startsWith('\\right)', j)) { depth--; j += 7; }
+        else j++;
+      }
+      if (depth !== 0) { textBuf += markup[i]; i++; }
       else {
         flushText();
-        nodes.push({ type: 'delim', content: markup.slice(i + 6, close) });
-        i = close + 7;
+        nodes.push({ type: 'delim', content: markup.slice(i + 6, j - 7) });
+        i = j;
       }
+    } else if (markup.startsWith('\\sum', i)) {
+      // n-ary summation: the ∑ char lives in m:naryPr (invisible to flat text
+      // extraction), only the subscript and the summand extract as text
+      i += 4;
+      let sub = '';
+      if (markup[i] === '_') {
+        if (i + 1 < markup.length && markup[i + 1] === '{') { const g = parseGroup(markup, i + 2); sub = g.content; i = g.end + 1; }
+        else if (i + 1 < markup.length) { sub = markup[i + 1]; i += 2; }
+        else i++;
+      }
+      let content = '';
+      if (markup[i] === '{') { const g = parseGroup(markup, i + 1); content = g.content; i = g.end + 1; }
+      flushText();
+      nodes.push({ type: 'nary', chr: '\u2211', sub, content });
     } else if (markup.startsWith('\\pi', i)) { textBuf += '\u03C0'; i += 4; }
     else if (markup.startsWith('\\cdot', i)) { textBuf += '\u00B7'; i += 5; }
     else { textBuf += markup[i]; i++; }
@@ -125,6 +155,14 @@ function nodeToOMML(node) {
     case 'delim':
       return '<m:d><m:dPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:dPr><m:e>' +
         genOMML(node.content) + '</m:e></m:d>';
+    // \sum_{i}{M} -> m:nary mirroring the source document: ∑ in naryPr (not
+    // extracted as text), sub/sup/e contents extracted, upper limit hidden
+    case 'nary':
+      return '<m:nary><m:naryPr><m:chr m:val="\u2211"/><m:limLoc m:val="undOvr"/><m:supHide m:val="1"/>' +
+        '<m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr></m:naryPr>' +
+        '<m:sub>' + genOMML(node.sub) + '</m:sub>' +
+        '<m:sup/>' +
+        '<m:e>' + genOMML(node.content) + '</m:e></m:nary>';
     // trailing unit, upright (plain style) as in the source document: "m/s", "s"
     case 'unit':
       return '<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t>' + esc(node.value) + '</m:t></m:r>';
@@ -144,7 +182,7 @@ function splitTrailingUnit(nodes) {
   if (!last || last.type !== 'text') return nodes;
   // unit = letters/·/slashes, optionally ending in ² (or ASCII 2) as a real
   // exponent; an NBSP "(în gol)" / "(X)" suffix may follow the unit
-  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009\u2005])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)(\u00A0\([^)]*\))?$/);
+  const mch = last.value.match(/^([\s\S]*[\u00A0\u2009\u2005 ])([A-Za-z\u00B7]+(?:\/[A-Za-z]+)*(?:\u00B2|2)?)([\u00A0 ]\([^)]*\))?$/);
   if (!mch) return nodes;
   nodes.pop();
   if (mch[1]) nodes.push({ type: 'text', value: mch[1] });
@@ -172,18 +210,36 @@ function makeMathSpan(markup) {
 function canonMath(s) {
   return String(s)
     .replace(/\\sqrt/g, '').replace(/\u221A/g, '')
-    .replace(/\\left\(/g, '').replace(/\\right\)/g, '')
+    // \sum renders as m:nary: the ∑ char lives in naryPr (never extracted as
+    // text), only its subscript and summand are — so drop the token, keep "i"
+    .replace(/\\sum/g, '')
     // unwrap ^{...} and _{...} BEFORE fraction-group processing so that
     // "/" in exponents (like ^{1/3}) is preserved, not stripped as a fraction bar
     .replace(/\^\{([^}]*)\}/g, '^$1')
     .replace(/_\{([^}]*)\}/g, '_$1')
-    .replace(/\{(?:[^{}]|\{[^}]*\})*\}/g, function(m) { return m.replace(/[{}]/g, '').replace(/\//g, ''); })
+    // process brace groups BEFORE stripping \left(...\right): inside a group a
+    // '/' is a fraction bar (dropped — stacked fractions extract without it),
+    // except when it is literal text inside \left(...\right) at brace depth 0
+    .replace(/\{(?:[^{}]|\{[^}]*\})*\}/g, function(m) {
+      const inner = m.slice(1, -1);
+      let out = '', d = 0, b = 0, j = 0;
+      while (j < inner.length) {
+        if (inner.startsWith('\\left(', j)) { d++; j += 6; continue; }
+        if (inner.startsWith('\\right)', j)) { d--; j += 7; continue; }
+        if (inner[j] === '{') { b++; out += inner[j]; j++; continue; }
+        if (inner[j] === '}') { b--; out += inner[j]; j++; continue; }
+        if (inner[j] === '/' && !(b === 0 && d > 0)) { j++; continue; }
+        out += inner[j]; j++;
+      }
+      return out.replace(/[{}]/g, '');
+    })
+    .replace(/\\left\(/g, '').replace(/\\right\)/g, '')
     .replace(/_/g, '').replace(/\^/g, '')
     .replace(/[{}]/g, '')
     .replace(/\u00B2/g, '2').replace(/\u00B3/g, '3')
     .replace(/\u2070/g, '0').replace(/[\u2074-\u2079]/g, d => String(d.charCodeAt(0) - 0x2070))
     .replace(/\u207B/g, '-')
-    .replace(/[\s\u00A0\u2009]/g, '');
+    .replace(/[\s\u00A0\u2009\u200B]/g, '');
 }
 
 module.exports = { parse, genOMML, makeMathSpan, canonMath };
