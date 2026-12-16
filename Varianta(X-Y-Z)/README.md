@@ -85,7 +85,7 @@ Lucrare/             working + versioned folder: template, varianta.csv, generat
 
 ## Links
 
-- **GitHub repo:** https://github.com/StreletALEX/GENERATOR-AETRI-UTM-Robot-industrial-portal-X-Y-Z
+- **GitHub repo:** https://github.com/StreletALEX/GENERATOR-Laborator-AETRI-UTM-Robot-industrial-portal-XYZ-RZO
 - **Google Sheets (own calculations):** https://docs.google.com/spreadsheets/d/1bRw9yzjg03oeN_UIkqtAu2Wey8ANcNXVui0gPObW4Vw/edit?usp=sharing
 - **Îndrumar PDF:** `Lucrare/AETRI_Proiect_de_an_Indrumar_*.pdf`
 - **Source template (read-only, never edit):** `Lucrare/Proiect_Varianta20_verificat.docx`
