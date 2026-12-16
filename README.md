@@ -1,4 +1,4 @@
-# GENERATOR-AETRI-UTM-Robot-industrial
+# GENERATOR-Laborator-AETRI-UTM-Robot-industrial-portal-XYZ-RZO
 
 Two **self-contained project generators** for the AETRI UTM course (*Acționări Electrice* —
 proiect de an, Îndrumar AETRI). Each one takes a robot variant's input data and produces the

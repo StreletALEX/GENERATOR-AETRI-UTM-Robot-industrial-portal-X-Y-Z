@@ -131,7 +131,7 @@ Lucrare/             working + versioned folder
 
 ## Links
 
-- **GitHub repo:** https://github.com/StreletALEX/GENERATOR-AETRI-UTM-Robot-industrial-portal-X-Y-Z
+- **GitHub repo:** https://github.com/StreletALEX/GENERATOR-Laborator-AETRI-UTM-Robot-industrial-portal-XYZ-RZO
 - **Îndrumar PDF:** `Lucrare/AETRI_Proiect_de_an_Indrumar_*.pdf`
 - **Source template (read-only, never edit):** `Lucrare/Varianta 0 Exemplu.docx`
 - **Portal (X-Y-Z) generator:** `../Varianta(X-Y-Z)/README.md`
