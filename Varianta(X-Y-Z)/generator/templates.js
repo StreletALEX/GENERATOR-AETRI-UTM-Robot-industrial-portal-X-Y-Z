@@ -123,11 +123,12 @@ function build(V) {
   Y.ax = 'ΣY'; Y.m_piesa_ref = V.mSY_piesa; Y.m_gol_ref = V.mSY_gol;
   X.ax = 'ΣX'; X.m_piesa_ref = V.mSX_piesa; X.m_gol_ref = V.mSX_gol;
   const belt = (P, A, S, Fmax) => {
+    if (P.dp) T(P.dp, () => `d_{p} = {z·p/π} = {${A.z_ales}·10/π} = ${f(A.dp, 2)} mm`);
     T(P.nr, () => `n_{r} = {60 v_{max}/π d_{p}} = {60·${f(A.vmax4,4)}/π·${f(A.dp_m, 5)}} = ${f(A.nr,1)} rot/min`);
     T(P.nmot12, () => `nmot=nr i=${f(A.nr,1)}·${A.i}=${fi(A.nmot)} rot/min`);
-    T(P.nmot16, () => `nmot=nr i=${f(A.nr,1)}·${A.i_next}=${fi(A.nr_full * A.i_next)} rot/min`);
+    if (P.nmot16) T(P.nmot16, () => `nmot=nr i=${f(A.nr,1)}·${A.i_next}=${fi(A.nr_full * A.i_next)} rot/min`);
     T(P.rred, () => `r_{red} = {d_{p}/2i} = {${f(A.dp_m, 5)}/2·${A.i}} = ${f(A.rred*1e3,3)}·10^{-3} m`);
-    T(P.Mout, () => `Mout=Fmax dp2 ηc=${f(Fmax,1)}·${f(A.dp_m, 5)}2·0,96=${f(A.Mout_peak,2)} N·m`);
+    T(P.Mout, () => `M_{out} = {F_{max}·d_{p}/2·η_{c}} = {${f(Fmax,1)}·${f(A.dp_m, 5)}/2·0,96} = ${f(A.Mout_peak,2)} N·m`);
     T(P.Mout12, () => `1,2 Mout=1,2·${f(A.Mout_peak,2)}=${f(A.Mout_peak_12,1)} N·m`);
     T(P.Mech, () => `Mout,ech=∑iMout,i2 tiTc=${f(A.ti,4)}·${A.Mout_faze.map(M => f(Math.abs(M),2)).join('2+')}2${f(V.Tc,1)}=${f(A.Mout_ech,1)} N·m`);
     T(P.Fbelt, () => `1,3 Fmax=1,3·${f(Fmax,1)}=${fi(A.F_belt_min)} N`);
@@ -136,27 +137,117 @@ function build(V) {
     T(P.Lmij, () => `L1=L2=S+0,32=${fN(S)}+0,32=${f(A.L_mij,2)} m`);
     T(P.c25, () => `c=csp1L1+1L2=0,62·106·1${f(A.L_mij,2)}+1${f(A.L_mij,2)}=${m10(A.belt['AT10-25'].c_mid,2,6)} N/m`);
     T(P.fe25, () => `fe = {1/2π}·√{{${f(A.belt['AT10-25'].c_mid / 1e6, 2)}·10⁶/${fN(A.m_piesa_ref)}}} = ${f(A.belt['AT10-25'].fe_mid,1)} Hz`);
-    T(P.c32, () => `c=csp1L1+1L2=${f(A.belt[V.belt_ales].csp,2)}·106·1${f(A.L_mij,2)}+1${f(A.L_mij,2)}=${m10(A.belt[V.belt_ales].c_mid,2,6)} N/m`);
-    T(P.fe32, () => `fe = {1/2π}·√{{${f(A.belt[V.belt_ales].c_mid / 1e6, 2)}·10⁶/${fN(A.m_piesa_ref)}}} = ${f(A.belt[V.belt_ales].fe_mid,1)} Hz`);
-    T(P.mcurea, () => `mcurea=2 S+0,3 m'=2·${fN(S)}+0,3·${fN(V.mp_belt)}=${f(A.mcurea,3)} kg`);
-    T(P.Jcurea, () => `mcureadp22=${f(A.mcurea,3)}\u00B7${f(A.dp_m / 2, 5)}2=${m10(A.Jcurea,1,-4)} kg\u00B7m2`);
-    T(P.mr2p, () => `m${A.ax}dp22=${fN(A.m_piesa_ref)}\u00B7${f(A.dp_m / 2, 5)}2=${f(A.mr2_piesa,4)} kg\u00B7m2`);
-    T(P.mr2g, () => `m${A.ax}dp22=${fN(A.m_gol_ref)}\u00B7${f(A.dp_m / 2, 5)}2=${f(A.mr2_gol,4)} kg\u00B7m2`);
-    T(P.Jtri2, () => `{J_{tr}+J_{c}/i^2} = {\\left(${f(A.Jroti/1e-4,1)}+${f(A.Jcurea/1e-4,1)}+0,2\\right)·10^{-4}/${A.i}^2} = ${f(A.Jtr_plus_Jc_i2*1e4,2)}·10^{-4} kg·m2`);
+    T(P.c32, () => { const b32 = A.belt[V.belt_ales]; return `c=csp1L1+1L2=${f(b32.csp,2)}·106·1${f(A.L_mij,2)}+1${f(A.L_mij,2)}=${m10(b32.c_mid,2,6)} N/m`; });
+    T(P.fe32, () => { const b32 = A.belt[V.belt_ales]; return `fe = {1/2π}·√{{${f(b32.c_mid / 1e6, 2)}·10⁶/${fN(A.m_piesa_ref)}}} = ${f(b32.fe_mid,1)} Hz`; });
+    if (P.mr) {
+      // SB-Y + CD-X (mersul exemplului): roțile se calculează aici — mr → Jroți;
+      // mcurea și Jcurea trec în proză (paragrafele 401/406)
+      T(P.mr, () => `m_{r} = {ρ·π·d_{p}^2·b/4} = {7850·π·${f(A.dp_m, 5)}^2·${f(A.bw, 3)}/4} = ${f(A.mr, 2)} kg`);
+      T(P.Jroti, () => `J_{roti} = {m_{r}·d_{p}^2/4} = {${f(Math.round(A.mr * 100) / 100, 2)}·${f(A.dp_m, 5)}^2/4} = ${f(Math.round(A.mr * 100) / 100 * (A.dp_m / 2) ** 2 / 1e-4, 1)}·10^{-4} kg·m^{2}`);
+    } else {
+      T(P.mcurea, () => `mcurea=2 S+0,3 m'=2·${fN(S)}+0,3·${fN(V.mp_belt)}=${f(A.mcurea,3)} kg`);
+      T(P.Jcurea, () => `mcureadp22=${f(A.mcurea,3)}\u00B7${f(A.dp_m / 2, 5)}2=${m10(A.Jcurea,1,-4)} kg\u00B7m2`);
+    }
+    T(P.mr2p, () => `m_{${A.ax}}·(d_{p}/2)^{2} = ${fN(A.m_piesa_ref)}·${f(A.dp_m / 2, 5)}^{2} = ${f(A.mr2_piesa,4)} kg·m^{2}`);
+    T(P.mr2g, () => `m_{${A.ax}}·(d_{p}/2)^{2} = ${fN(A.m_gol_ref)}·${f(A.dp_m / 2, 5)}^{2} = ${f(A.mr2_gol,4)} kg·m^{2}`);
+    T(P.Jtri2, () => `{J_{tr}+J_{c}/i^2} = {\\left(${f((P.mr ? Math.round(A.mr * 100) / 100 : A.mr) * (A.dp_m / 2) ** 2 / 1e-4, 1)}+${f(A.Jcurea/1e-4,1)}+${f(A.Jc/1e-4,1)}\\right)·10^{-4}/${A.i}^2} = ${f(A.Jtr_plus_Jc_i2*1e4,2)}·10^{-4} kg·m2`);
     T(P.mr2i2, () => `{m r_{tr}^2/i^2} = {${f(A.mr2_piesa,4)}/${A.i}^2} = ${f(A.mr2_i2_piesa*1e4,2)}·10^{-4} kg·m²`);
   };
-  belt({ nr: 267, nmot12: 270, nmot16: 272, rred: 275, Mout: 282, Mout12: 285, Mech: 288, Fbelt: 299, cCapat: 302, feCapat: 304, Lmij: 307, c25: 310, fe25: 312, c32: 315, fe32: 317, mcurea: 328, Jcurea: 331, mr2p: 334, mr2g: 336, Jtri2: 339, mr2i2: 342 }, Y, inp.SY, V.Fmax_Y);
-  belt({ nr: 348, nmot12: 351, nmot16: 353, rred: 356, Mout: 363, Mout12: 366, Mech: 369, Fbelt: 373, cCapat: 376, feCapat: 378, Lmij: 381, c25: 384, fe25: 386, c32: 389, fe32: 391, mcurea: 396, Jcurea: 399, mr2p: 402, mr2g: 404, Jtri2: 407, mr2i2: 410 }, X, inp.SX, V.Fmax_X);
-  T(263, () => `dp=z pπ=${Y.z_ales}·10π=${f(Y.dp, 2)} mm`);
-  T(292, () => `\u0394sjoc=joc60\u00B7\u03C0180\u00B7dp2=1060\u00B7\u03C0180\u00B7${f(Y.dp / 2, 2)}=${f(Y.ds_joc_std,3)} mm`);
-  T(295, () => `\u0394sjoc=joc60\u00B7\u03C0180\u00B7dp2=560\u00B7\u03C0180\u00B7${f(Y.dp / 2, 2)}=${f(Y.ds_joc_R,3)} mm`);
-  T(322, () => `mr=\u03C1 \u03C0dp22b=7850\u00B7\u03C0\u00B7${f(Y.dp_m / 2, 5)}\u00B2\u00B7${f(V.bw_Y,3)}=${f(Y.mr,2)} kg`);
-  T(325, () => `Jro\u021Bi=2\u00B712 mrdp22=2\u00B712\u00B7${f(Y.mr,2)}\u00B7${f(Y.dp_m / 2, 5)}\u00B2=${m10(Y.Jroti,1,-4)} kg\u00B7m2`);
+  if (Y.tip === 'CD') {
+    belt({ nr: 267, nmot12: 270, nmot16: 272, rred: 275, Mout: 282, Mout12: 285, Mech: 288, Fbelt: 299, cCapat: 302, feCapat: 304, Lmij: 307, c25: 310, fe25: 312, c32: 315, fe32: 317, mcurea: 328, Jcurea: 331, mr2p: 334, mr2g: 336, Jtri2: 339, mr2i2: 342 }, Y, inp.SY, V.Fmax_Y);
+    T(263, () => `dp=z pπ=${Y.z_ales}·10π=${f(Y.dp, 2)} mm`);
+    T(292, () => `\u0394sjoc=joc60\u00B7\u03C0180\u00B7dp2=${Y.rp_joc_std}60\u00B7\u03C0180\u00B7${f(Y.dp / 2, 2)}=${f(Y.ds_joc_std,3)} mm`);
+    T(295, () => `\u0394sjoc=joc60\u00B7\u03C0180\u00B7dp2=${Y.rp_joc_R}60\u00B7\u03C0180\u00B7${f(Y.dp / 2, 2)}=${f(Y.ds_joc_R,3)} mm`);
+    T(322, () => `mr=\u03C1 \u03C0dp22b=7850\u00B7\u03C0\u00B7${f(Y.dp_m / 2, 5)}\u00B2\u00B7${f(V.bw_Y,3)}=${f(Y.mr,2)} kg`);
+    T(325, () => `Jro\u021Bi=2\u00B712 mrdp22=2\u00B712\u00B7${f(Y.mr,2)}\u00B7${f(Y.dp_m / 2, 5)}\u00B2=${m10(Y.Jroti,1,-4)} kg\u00B7m2`);
+  } else {
+    // §2.4.2 Y: șurub cu bile (SB), montat direct pe motor (i = 1) — mersul exemplului:
+    // pașii 16/20/25 → alegere → rred → L → [tabel pași] → Lc → d0n → ncr (ales + ȘB 20×20)
+    // → 0,8ncr → Fk → 0,5Fk → C0a/2 → nm → Fm → L10 → L10h → Js → Jc → mr2 p/g
+    // → raportul 25/16 → pătrat → Jext p/g
+    const yC = (P) => Y.candidates.find(c => c.P === P);
+    const sc20 = yC(20).sc;                       // șurubul de comparație: ȘB 20×20
+    const nsY = (P) => fi(yC(P).ns);
+    // exponenți dinamici pentru L10/L10h (exemplu: 2,41·10¹² rotații; 8,0·10⁷ h)
+    const L10e = Math.floor(Math.log10(Y.L10));
+    let Lh1e = Math.floor(Math.log10(Y.L10h));
+    let Lh1m = Y.L10h / 10 ** Lh1e;
+    if (Lh1m >= 9.95) { Lh1e++; Lh1m = Y.L10h / 10 ** Lh1e; }
+    // Lc afișat cu o zecimală când e suficient (exemplu: 1,0 m, nu 1 m)
+    const LcD = (Math.round(Y.Lc * 100) % 10 === 0) ? f(Y.Lc, 1) : fN(Y.Lc, 2);
+    T(263, () => `n_{s} = {60·v_{max}/P} = {60·${f(Y.vmax4,4)}/0,016} = ${nsY(16)} rot/min`);
+    T(267, () => `n_{s} = {60·v_{max}/P} = {60·${f(Y.vmax4,4)}/0,020} = ${nsY(20)} rot/min`);
+    T(270, () => `n_{s} = {60·v_{max}/P} = {60·${f(Y.vmax4,4)}/0,025} = ${nsY(25)} rot/min`);
+    T(272, () => `r_{red} = {P/2π} = {${f(Y.P / 1000, 3)}/2π} = ${f(Y.rred*1e3,3)}·10^{-3} m`);
+    T(275, () => `L = S_{Y}+0,15 = ${fN(inp.SY)}+0,15 = ${fN(Y.L)} m`);
+    T(282, () => `L_{c} = S_{Y}+0,10 = ${fN(inp.SY)}+0,10 = ${LcD} m`);
+    T(285, () => `d_{0}·n_{s} = ${Y.surub.d0}·${fi(Y.ns)} = ${fi(Math.round(Y.ns) * Y.surub.d0)} mm·rot/min`);
+    T(288, () => `n_{cr} = {f_{n}·d_{r}/L_{c}^2}·10^7 = {18,9·${f(Y.surub.dr,1)}/${fi(Y.Lc_mm)}^2}·10^7 = ${fi(Y.ncr)} rot/min`);
+    T(292, () => `n_{cr} = {f_{n}·d_{r}/L_{c}^2}·10^7 = {18,9·${f(sc20.dr,1)}/${fi(Y.Lc_mm)}^2}·10^7 = ${fi(yC(20).ncr)} rot/min`);
+    T(295, () => `0,8·n_{cr} = 0,8·${fi(Y.ncr)} = ${fi(Y.ncr_adm)} rot/min`);
+    T(299, () => `F_{k} = {f_{k}·d_{r}^4/L_{c}^2}·10^4 = {20,4·${f(Y.surub.dr,1)}^4/${fi(Y.Lc_mm)}^2}·10^4 = ${fi(Y.Fk)} N`);
+    T(302, () => `0,5·F_{k} = 0,5·${fi(Y.Fk)} = ${fi(Y.Fk_adm)} N`);
+    T(304, () => `C_{0a}/2 = {${fi(Y.surub.C0a)}/2} = ${fi(Y.C0a_adm)} N`);
+    T(307, () => `n_{m} = {∑n_{i} t_{i}/T_{c}} = {2·\\left(${fi(Math.round(Y.ns/2))}+${fi(Y.ns)}+${fi(Math.round(Y.ns/2))}\\right)·${f(Y.ti,4)}/${f(V.Tc,1)}} = ${f(Y.nm,1)} rot/min`);
+    T(310, () => `F_{m} = ∛\\left({∑|F_{i}|^3·n_{i}·t_{i}/∑n_{i}·t_{i}}\\right)`);
+    T(312, () => `= ∛\\left({${Y.F_faze.map((Fv, i) => `${f(Math.abs(Fv),1)}^3·${fi(i % 3 === 1 ? Y.ns : Y.ns/2)}`).join('+')}/2·${fi(Y.ns/2)}+${fi(Y.ns)}+${fi(Y.ns/2)}}\\right) = ${f(Y.Fm,1)} N`);
+    T(315, () => `L_{10} = (C_{a}/F_{m})^3·10^6 = (${fi(Y.surub.Ca)}/${f(Y.Fm,1)})^3·10^6 = ${f(Y.L10/10**L10e,2)}·10^{${L10e}} rotații`);
+    T(317, () => `L_{10h} = {L_{10}/60·n_{m}} = {${f(Y.L10/10**L10e,2)}·10^{${L10e}}/60·${f(Y.nm,1)}} = ${f(Lh1m,1)}·10^{${Lh1e}} h`);
+    T(322, () => `J_{s} = J′·L = ${f(Y.surub['Jp_1e-4'],1)}·10^{-4}·${f(Y.L,2)} = ${f(Y.Js/1e-4,2)}·10^{-4} kg·m^{2}`);
+    T(325, () => `J_{c} = ${f(Y.Jc/1e-4,1)}·10^{-4} kg·m^{2}`);
+    T(328, () => `m_{ΣY}·r_{red}^{2} = ${fN(V.mSY_piesa)}·${f(Y.rred*1e3,3)}^{2}·10^{-6} = ${f(Y.mr2_piesa/1e-4,2)}·10^{-4} kg·m^{2}`);
+    T(331, () => `m_{ΣY}·r_{red}^{2} = ${fN(V.mSY_gol)}·${f(Y.rred*1e3,3)}^{2}·10^{-6} = ${f(Y.mr2_gol/1e-4,2)}·10^{-4} kg·m^{2}`);
+    T(334, () => `r_{red}(25)/r_{red}(16) = {${Y.P}/16} = ${f(Y.P/16,2)}`);
+    T(336, () => `({${Y.P}/16})^{2} = ${f((Y.P/16)**2,2)}`);
+    T(339, () => `J_{ext} = J_{s}+J_{c}+m_{ΣY}·r_{red}^{2} = \\left(${f((Y.Js+Y.Jc)/1e-4,2)}+${f(Y.mr2_piesa/1e-4,2)}\\right)·10^{-4} = ${f(V.Jext_Y/1e-4,1)}·10^{-4} kg·m^{2}`);
+    T(342, () => `J_{ext} = J_{s}+J_{c}+m_{ΣY}·r_{red}^{2} = \\left(${f((Y.Js+Y.Jc)/1e-4,2)}+${f(Y.mr2_gol/1e-4,2)}\\right)·10^{-4} = ${f(V.Jext_Y_gol/1e-4,1)}·10^{-4} kg·m^{2} (în gol)`);
+  }
+  if (X.tip === 'CD') {
+    // §2.4.3 X (belt): mersul exemplului — dp → nr → nmot → rred, comparația i_next în proză
+    // coada de inerții: la SB-Y roțile intră aici (mr/Jroți, ca în exemplu, mcurea în proză);
+    // la belt-belt (v20) rămân mcurea/Jcurea — roțile sunt deja în §2.4.2
+    const tailX = Y.tip === 'CD'
+      ? { mcurea: 396, Jcurea: 399, mr2p: 402, mr2g: 404, Jtri2: 407, mr2i2: 410 }
+      : { mr: 396, Jroti: 399, mr2p: 402, mr2g: 404, Jtri2: 407, mr2i2: 410 };
+    belt({ dp: 348, nr: 351, nmot12: 353, rred: 356, Mout: 363, Mout12: 366, Mech: 369, Fbelt: 373, cCapat: 376, feCapat: 378, Lmij: 381, c25: 384, fe25: 386, c32: 389, fe32: 391, ...tailX }, X, inp.SX, V.Fmax_X);
+  } else {
+    // §2.4.3 X: cremalieră cu pinion (CR) + reductor RP-060
+    T(348, () => `n_{r} = {60 v_{max}/π d_{p}} = {60·${f(X.vmax4,4)}/π·${f(X.dp_m,3)}} = ${f(X.nr,1)} rot/min`);
+    T(351, () => `n_{mot} = n_{r}·i = ${f(X.nr,1)}·${X.i} = ${fi(X.nmot)} rot/min`);
+    T(353, () => `n_{mot} = n_{r}·i = ${f(X.nr,1)}·${X.i_next} = ${fi(X.nr*X.i_next)} rot/min`);
+    T(356, () => `r_{red} = {d_{p}/2i} = {${f(X.dp_m,3)}/2·${X.i}} = ${f(X.rred*1e3,3)}·10^{-3} m`);
+    T(363, () => `M_{out} = {F_{max}·d_{p}/2·η_{c}} = {${f(V.Fmax_X,1)}·${f(X.dp_m,3)}/2·0,95} = ${f(X.Mout_peak,2)} N·m`);
+    T(366, () => `1,2·M_{out} = 1,2·${f(X.Mout_peak,2)} = ${f(X.Mout_peak_12,1)} N·m`);
+    T(369, () => `M_{out,ech} = {∑M_{out,i}^{2}·t_{i}/T_{c}} = {${f(X.ti,4)}·\\left(${X.Mout_faze.map(M => f(Math.abs(M),2)).join('^{2}+')}^{2}\\right)/${f(V.Tc,1)}} = ${f(X.Mout_ech,1)} N·m`);
+    T(373, () => `1,3·F_{max} = 1,3·${f(V.Fmax_X,1)} = ${fi(X.F_13)} N`);
+    T(376, () => `Δs_{joc} = {joc·π·d_{p}/2·60·180} = {${X.rp_joc_std}·π·${f(X.dp,0)}/2·60·180} = ${f(X.ds_joc_std,3)} mm`);
+    T(378, () => `Δs_{joc} = {joc·π·d_{p}/2·60·180} = {${X.rp_joc_R}·π·${f(X.dp,0)}/2·60·180} = ${f(X.ds_joc_R,3)} mm`);
+    // comparația cu curea respinsă — tiparul exemplului: L1=L2 → c/fe pentru două curele → judecată
+    const Lmij = (inp.SX + 0.3) / 2;                          // m — mijlocul cursei
+    const c25m = 0.62e6 * (2 / Lmij);                         // AT10-25, ambele ramuri
+    const fe25m = Math.sqrt(c25m / V.mSX_piesa) / (2 * Math.PI);
+    const c32m = 0.80e6 * (2 / Lmij);                         // AT10-32
+    const fe32m = Math.sqrt(c32m / V.mSX_piesa) / (2 * Math.PI);
+    const c75m = 1.9e6 * (2 / Lmij);                          // AT10-75 (cea mai rigidă — în proză)
+    const fe75m = Math.sqrt(c75m / V.mSX_piesa) / (2 * Math.PI);
+    T(381, () => `L1=L2=S+0,32=${fN(inp.SX)}+0,32=${f(Lmij,2)} m`);
+    T(384, () => `c=csp1L1+1L2=0,62·106·1${f(Lmij,2)}+1${f(Lmij,2)}=${m10(c25m,2,6)} N/m`);
+    T(386, () => `fe = {1/2π}·√{{${f(c25m / 1e6, 2)}·10⁶/${fN(V.mSX_piesa)}}} = ${f(fe25m,1)} Hz`);
+    T(389, () => `c=csp1L1+1L2=0,80·106·1${f(Lmij,2)}+1${f(Lmij,2)}=${m10(c32m,2,6)} N/m`);
+    T(391, () => `fe = {1/2π}·√{{${f(c32m / 1e6, 2)}·10⁶/${fN(V.mSX_piesa)}}} = ${f(fe32m,1)} Hz`);
+    // inerțiile — ordinea exemplului: mr → Jpinion → mr2 piesă/gol → (Jtr+Jc)/i² → m·rtr²/i²
+    T(396, () => `m_{r} = {ρ·π·d_{p}^2·b/4} = {7850·π·${f(X.dp_m/2,4)}^2·${f(X.b_pinion,3)}/4} = ${f(X.mr,2)} kg`);
+    T(399, () => `J_{pinion} = {m_{r}·d_{p}^2/8} = {${f(X.mr,2)}·${f(X.dp_m/2,4)}^2/8} = ${f(X.Jpinion/1e-3,2)}·10^{-3} kg·m^{2}`);
+    T(402, () => `m_{ΣX}·d_{p}^2/4 = ${fN(V.mSX_piesa)}·${f(X.dp_m/2,4)}^2/4 = ${f(X.mr2_piesa,3)} kg·m^{2}`);
+    T(404, () => `m_{ΣX}·d_{p}^2/4 = ${fN(V.mSX_gol)}·${f(X.dp_m/2,4)}^2/4 = ${f(X.mr2_gol,3)} kg·m^{2}`);
+    T(407, () => `{J_{tr}+J_{c}/i^2} = {\\left(${f(X.Jpinion/1e-3,2)}+0,2\\right)·10^{-3}/${X.i}^2} = ${f(X.Jtr_plus_Jc_i2*1e4,2)}·10^{-4} kg·m2`);
+    T(410, () => `{m r_{tr}^2/i^2} = {${f(X.mr2_piesa,3)}/${X.i}^2} = ${f(X.mr2_i2_piesa*1e3,2)}·10^{-3} kg·m²`);
+  }
 
   // ---------- §2.5 reduction ----------
   T(416, () => `εmot=arred=${f(kZ.a,3)}2,5465·10-3=${fi(V.eps_Z)} rad/s2`);
   T(418, () => `εmot=arred=${f(kY.a,3)}${m10(Y.rred,4,-3)}=${fi(V.eps_Y)} rad/s2`);
-  T(420, () => `εmot=arred=${f(kX.a,3)}${m10(X.rred,4,-3)}=${fi(V.eps_X)} rad/s2`);
+  T(420, () => `ε_{mot} = {a/r_{red}} = {${f(kX.a,3)}/${f(X.rred*1e3,4)}·10^{(-3)}} = ${fi(V.eps_X)} rad/s^{2}`);
   T(423, () => `Ωmot=2π nmot60=2π·${fi(V.ns)}60=${f(V.Omega_Z,1)} rad/s`);
   T(425, () => `Ωmot=2π nmot60=2π·${fi(Y.nmot)}60=${f(V.Omega_Y,1)} rad/s`);
   T(427, () => `Ωmot=2π nmot60=2π·${fi(X.nmot)}60=${f(V.Omega_X,1)} rad/s`);
@@ -165,17 +256,29 @@ function build(V) {
   const JtrZ = V.Js / 1e-4;
   T(431, () => `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mZ['Jr_1e-4'],2)}+${f(mZ['Jfr_1e-4'],2)}+0+{${f(JtrZ,3)}+0,2/1^2}+{${f(V.mr2_Z_piesa/1e-4,2)}/1^2}\\right)·10^{-4}=${f(D.JS_Z*1e4,2)}·10^{-4} kg·m2`);
   T(434, () => `Jext=JΣ-Jr-Jfr=${f(D.JS_Z/1e-4,2)}-${f(mZ['Jr_1e-4'],2)}-${f(mZ['Jfr_1e-4'],2)}·10-4=${e4c(V.Jext_Z)} kg·m2`);
-  T(438, () => `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mY['Jr_1e-4'],2)}+0+0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_piesa/1e-4,2)}\\right)·10^{-4}=${f(D.JS_Y*1e4,2)}·10^{-4} kg·m2`);
+  T(438, () => Y.tip === 'SB'
+    ? `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mY['Jr_1e-4'],2)}+0+0+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_piesa/1e-4,2)}\\right)·10^{-4}=${f(D.JS_Y*1e4,2)}·10^{-4} kg·m2`
+    : `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mY['Jr_1e-4'],2)}+0+0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_piesa/1e-4,2)}\\right)·10^{-4}=${f(D.JS_Y*1e4,2)}·10^{-4} kg·m2`);
   T(440, () => `Jext=JΣ-Jr-Jfr=${f(D.JS_Y/1e-4,2)}-${f(mY['Jr_1e-4'],2)}-0·10-4=${e4c(V.Jext_Y)} kg·m2`);
-  T(442, () => `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_gol/1e-4,2)}\\right)·10^{-4}=${f(V.Jext_Y_gol*1e4,2)}·10^{-4} kg·m2 (în gol)`);
-  T(445, () => `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mX['Jr_1e-4'],2)}+0+0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_piesa/1e-4,2)}\\right)·10^{-4}=${f(D.JS_X*1e4,2)}·10^{-4} kg·m2`);
+  T(442, () => Y.tip === 'SB'
+    ? `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(0+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_gol/1e-4,1)}\\right)·10^{-4}=${f(V.Jext_Y_gol*1e4,1)}·10^{-4} kg·m2 (în gol)`
+    : `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}+${f(Y.mr2_i2_gol/1e-4,2)}\\right)·10^{-4}=${f(V.Jext_Y_gol*1e4,2)}·10^{-4} kg·m2 (în gol)`);
+  T(445, () => X.tip === 'CR'
+    ? `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mX['Jr_1e-4'],2)}+0+${fN(X.Jred_input/1e-4)}+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_piesa/1e-4,1)}\\right)·10^{-4}=${f(D.JS_X*1e4,1)}·10^{-4} kg·m2`
+    : `J_{Σ}=J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${f(mX['Jr_1e-4'],2)}+0+0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_piesa/1e-4,2)}\\right)·10^{-4}=${f(D.JS_X*1e4,2)}·10^{-4} kg·m2`);
   T(447, () => `Jext=JΣ-Jr-Jfr=${f(D.JS_X/1e-4,2)}-${f(mX['Jr_1e-4'],2)}-0·10-4=${e4c(V.Jext_X)} kg·m2`);
-  T(449, () => `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_gol/1e-4,2)}\\right)·10^{-4}=${f(V.Jext_X_gol*1e4,2)}·10^{-4} kg·m2 (în gol)`);
+  T(449, () => X.tip === 'CR'
+    ? `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(${fN(X.Jred_input/1e-4)}+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_gol/1e-4,1)}\\right)·10^{-4}=${f(V.Jext_X_gol*1e4,1)}·10^{-4} kg·m2 (în gol)`
+    : `J_{ext}=J_{red}+{J_{tr}+J_{c}/i^2}+{m r_{tr}^2/i^2}=\\left(0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}+${f(X.mr2_i2_gol/1e-4,2)}\\right)·10^{-4}=${f(V.Jext_X_gol*1e4,2)}·10^{-4} kg·m2 (în gol)`);
 
   // ---------- §2.6 load diagrams ----------
   T(459, () => `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mZ['Jr_1e-4'],2)}+${f(mZ['Jfr_1e-4'],2)}+0+${f((V.Js+V.Jc)/1e-4,3)}\\right)·10^{-4}·${fi(V.eps_Z)} = ${f(D.MJ_Z,3)} N·m`);
-  T(461, () => `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mY['Jr_1e-4'],2)}+0+0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_Y)} = ${f(D.MJ_Y,3)} N·m`);
-  T(463, () => `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mX['Jr_1e-4'],2)}+0+0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_X)} = ${f(D.MJ_X,3)} N·m`);
+  T(461, () => Y.tip === 'SB'
+    ? `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mY['Jr_1e-4'],2)}+0+0+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_Y)} = ${f(D.MJ_Y,3)} N·m`
+    : `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mY['Jr_1e-4'],2)}+0+0,08+${f(Y.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_Y)} = ${f(D.MJ_Y,3)} N·m`);
+  T(463, () => X.tip === 'CR'
+    ? `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mX['Jr_1e-4'],2)}+0+${fN(X.Jred_input/1e-4)}+${f(X.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_X)} = ${f(D.MJ_X,3)} N·m`
+    : `M_{J} = \\left(J_{r}+J_{fr}+J_{red}+{J_{tr}+J_{c}/i^2}\\right) ε_{mot} = \\left(${f(mX['Jr_1e-4'],2)}+0+0,08+${f(X.Jtr_plus_Jc_i2/1e-4,2)}\\right)·10^{-4}·${fi(V.eps_X)} = ${f(D.MJ_X,3)} N·m`);
   T(467, () => `MF=F rredη=${f(V.F_Z.rid_piesa_acc,1)}·2,546·10-30,93=${f(D.Z[3].MF,3)} N·m`);
   T(470, () => `MF=F rred η=${f(V.F_Z.cob_piesa_frn,1)}·2,546·10-3·0,93=${f(D.Z[8].MF,3)} N·m`);
   T(473, () => `M=MF+MJ=${f(D.Z[3].MF,3)}+${f(D.MJ_Z,3)}=${f(D.Z[3].M,3)} N·m`);
@@ -185,18 +288,26 @@ function build(V) {
   T(489, () => `Mech=∑Mi2 tiTc`);
   T(491, () => `=${tiZdisp()}·${D.Z.map(r => f(Math.abs(r.M),3)).join('2+')}2+${f(V.thold_p,1)}·${f(D.Mhold_p,3)}2+${f(V.thold_g,1)}·${f(D.Mhold_g,3)}2${f(V.Tc,1)}=${f(D.Mech_Z,2)} N·m`);
   T(495, () => `Mhold=FG rredη=${f(V.FG_fara_cw,1)}·2,546·10-30,93=${f(D.Mhold_fara_cw,2)} N·m`);
-  T(499, () => `MF=F rredηc ηred=${f(V.F_Y.dus_acc,1)}·${m10(Y.rred,3,-3)}0,96·0,94=${f(D.Y[0].MF,3)} N·m`);
+  T(499, () => Y.tip === 'SB'
+    ? `M_{F} = {F·r_{red}/η} = {${f(V.F_Y.dus_acc,1)}·${f(Y.rred*1e3,3)}·10^{-3}/${f(Y.eta,2)}} = ${f(D.Y[0].MF,3)} N·m`
+    : `MF=F rredηc ηred=${f(V.F_Y.dus_acc,1)}·${m10(Y.rred,3,-3)}0,96·0,94=${f(D.Y[0].MF,3)} N·m`);
   T(502, () => `M=MF+MJ=${f(D.Y[0].MF,3)}+${f(D.MJ_Y,3)}=${f(D.Y[0].M,3)} N·m`);
-  T(506, () => `MF=F rredηc ηred=${f(V.F_X.dus_acc,1)}·${m10(X.rred,3,-3)}0,96·0,94=${f(D.X[0].MF,3)} N·m`);
+  T(506, () => X.tip === 'CR'
+    ? `M_{F} = {F·r_{red}/η_{c}·η_{red}} = {${f(V.F_X.dus_acc,1)}·${f(X.rred*1e3,3)}·10^{-3}/0,95·${f(X.eta_red,2)}} = ${f(D.X[0].MF,3)} N·m`
+    : `M_{F} = {F·r_{red}/η_{c}·η_{red}} = {${f(V.F_X.dus_acc,1)}·${m10(X.rred,3,-3)}/0,96·${f(X.eta_red,2)}} = ${f(D.X[0].MF,3)} N·m`);
   T(509, () => `M=MF+MJ=${f(D.X[0].MF,3)}+${f(D.MJ_X,3)}=${f(D.X[0].M,3)} N·m`);
   T(516, () => `Mech=∑Mi2 tiTc=${f(Y.ti,4)}·${D.Y.map(r => f(Math.abs(r.M),3)).join('2+')}2${f(V.Tc,1)}=${f(D.Mech_Y,2)} N·m`);
   T(519, () => `Mech=∑Mi2 tiTc=${f(X.ti,4)}·${D.X.map(r => f(Math.abs(r.M),3)).join('2+')}2${f(V.Tc,1)}=${f(D.Mech_X,2)} N·m`);
   T(525, () => `P=Fmax vmaxη=${f(V.Fmax_Z,1)}·${f(kZ.vmax,3)}0,93=${fi(V.Fmax_Z*kZ.vmax/V.surub.eta)} W`);
-  T(527, () => `P=Fmax vmaxηc ηred=${f(V.Fmax_Y,1)}·${f(kY.vmax,3)}0,96·0,94=${fi(V.Fmax_Y*kY.vmax/V.eta_lant)} W`);
-  T(529, () => `P=Fmax vmaxηc ηred=${f(V.Fmax_X,1)}·${f(kX.vmax,3)}0,96·0,94=${fi(V.Fmax_X*kX.vmax/V.eta_lant)} W`);
+  T(527, () => Y.tip === 'SB'
+    ? `P = {F_{max}·v_{max}/η} = {${f(V.Fmax_Y,1)}·${f(kY.vmax,3)}/${f(Y.eta,2)}} = ${fi(V.Fmax_Y*kY.vmax/Y.eta)} W`
+    : `P=Fmax vmaxηc ηred=${f(V.Fmax_Y,1)}·${f(kY.vmax,3)}0,96·${f(Y.eta_red,2)}=${fi(V.Fmax_Y*kY.vmax/Y.eta)} W`);
+  T(529, () => X.tip === 'CR'
+    ? `P = {F_{max}·v_{max}/η_{c}·η_{red}} = {${f(V.Fmax_X,1)}·${f(kX.vmax,3)}/0,95·${f(X.eta_red,2)}} = ${fi(V.Fmax_X*kX.vmax/X.eta)} W`
+    : `P=Fmax vmaxηc ηred=${f(V.Fmax_X,1)}·${f(kX.vmax,3)}0,96·${f(X.eta_red,2)}=${fi(V.Fmax_X*kX.vmax/X.eta)} W`);
 
   // ---------- §3 motors ----------
-  const rat = (Jext, Jr) => `JextJr=${f(Jext/1e-4,2)}${fN(Jr)}=${f(Jext/(Jr*1e-4),1)}`;
+  const rat = (Jext, Jr) => `J_{ext}/J_{r} = {${f(Jext/1e-4,2)}/${fN(Jr)}} = ${f(Jext/(Jr*1e-4),1)}`;
   // Z: first candidate passing cuplu+turație+frână with rap<=20 (excl. SM-10-150), and the adopted motor
   const candsZ = V.candZ.filter(c => c.brake_ok && D.Mech_Z <= 1.0 * c.m.MN && 1.2 * D.Mmax_Z <= c.m.Mmax && V.ns <= c.m.nN && c.rap <= 20 && c.m.tip !== 'SM-10-150');
   const firstZ = candsZ[0] || { m: { 'Jr_1e-4': 0.28 } };
@@ -215,11 +326,11 @@ function build(V) {
   T(577, () => `MechMN=${f(D.Mech_Y,2)}${f(mY.MN,2)}=${f(D.Mech_Y/mY.MN,2)}`);
   T(580, () => `1,2 Mmax=1,2·${f(D.Mmax_Y,2)}=${f(1.2*D.Mmax_Y,2)} N·m≤Mmax,mot=${f(mY.Mmax,2)} N·m`);
   T(583, () => `Pvârf=Mmax Ωmot=${f(D.Mmax_Y,3)}·${f(V.Omega_Y,1)}=${fi(D.Pvarf_Y)} W`);
-  T(588, () => rat(V.Jext_X, 1.13));
-  T(590, () => rat(V.Jext_X, mX.tip === 'SM-10-100' ? mX['Jr_1e-4'] : 2.65));
-  T(592, () => rat(V.Jext_X, mX.tip === 'SM-10-100' ? 3.6 : mX['Jr_1e-4']));
+  T(588, () => rat(V.Jext_X, X.tip === 'CR' ? 2.65 : 1.13));
+  T(590, () => X.tip === 'CR' ? rat(V.Jext_X, mX['Jr_1e-4']) : rat(V.Jext_X, mX.tip === 'SM-10-100' ? mX['Jr_1e-4'] : 2.65));
+  T(592, () => X.tip === 'CR' ? rat(V.Jext_X, mX['Jr_1e-4']) : rat(V.Jext_X, mX.tip === 'SM-10-100' ? 3.6 : mX['Jr_1e-4']));
   T(595, () => rat(V.Jext_X_gol, mX['Jr_1e-4']));
-  T(598, () => `MechMN=${f(D.Mech_X,2)}${f(mX.MN,2)}=${f(D.Mech_X/mX.MN,2)}`);
+  T(598, () => `M_{ech}/M_{N} = {${f(D.Mech_X,2)}/${f(mX.MN,2)}} = ${f(D.Mech_X/mX.MN,2)}`);
   T(601, () => `1,2 Mmax=1,2·${f(D.Mmax_X,2)}=${f(1.2*D.Mmax_X,2)} N·m≤Mmax,mot=${f(mX.Mmax,2)} N·m`);
   T(604, () => `Pvârf=Mmax Ωmot=${f(D.Mmax_X,3)}·${f(V.Omega_X,1)}=${fi(D.Pvarf_X)} W`);
   T(608, () => `Mout,echMN=${f(X.Mout_ech,1)}18=${f(X.Mout_ech/18,2)}`);
@@ -244,7 +355,9 @@ function build(V) {
   cur({ e: 645, v: 647, b: 649 }, D.Mech_Z, D.Mmax_Z, mZ.kM);
   cur({ e: 652, v: 654, b: 656 }, D.Mech_Y, D.Mmax_Y, mY.kM);
   cur({ e: 659, v: 661, b: 663 }, D.Mech_X, D.Mmax_X, mX.kM);
-  T(666, () => `kM Imax=${f(mX.kM,2)}·${fi(V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
+  T(666, () => (Y.tip === 'SB' || X.tip === 'CR')
+    ? `kM Imax=${f(mZ.kM,2)}·${fi(V.conv_ales_Z.Imax)}=${f(V.kM_Imax_Z,2)} N·m`
+    : `kM Imax=${f(mX.kM,2)}·${fi(V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
   T(671, () => `Egen=FG hZ+12 m vmax2=${f(V.FG_piesa,1)}·${fN(inp.hZ)}+12·${fN(V.mSZ_piesa)}·${f(kZ.vmax,3)}2=${fi(V.Egen_Z_piesa)} J`);
   T(674, () => `Egen=FG hZ+12 m vmax2=${f(V.FG_gol,1)}·${fN(inp.hZ)}+12·${fN(V.mSZ_gol)}·${f(kZ.vmax,3)}2=${fi(V.Egen_Z_gol)} J`);
   T(677, () => `∑Egen=${fi(V.Egen_Z_piesa)}+${fi(V.Egen_Z_gol)}=${fi(V.Egen_Z_tot)} J`);
@@ -253,13 +366,26 @@ function build(V) {
   T(686, () => `E = {1/2} m_{ΣX} v_{max}^2 = {1/2}·${fN(V.mSX_piesa)}·${f(kX.vmax,3)}^2 = ${fi(V.Ekin_X)} J`);
   T(689, () => `E = {1/2} m_{ΣY} v_{max}^2 = {1/2}·${fN(V.mSY_piesa)}·${f(kY.vmax,3)}^2 = ${fi(V.Ekin_Y)} J`);
   T(692, () => `∑E=${fi(V.Egen_Z_tot)}+2·${fi(V.Ekin_X)}+2·${fi(V.Ekin_Y)}=${fi(V.Ebr_tot)} J`);
-  T(695, () => `Pbr,med=∑ETc=${fi(V.Ebr_tot)}${f(V.Tc,1)}=${fi(V.Pbr_med)} W`);
+  T(695, () => `P_{br,med} = {∑E/T_{c}} = {${fi(V.Ebr_tot)}/${f(V.Tc,1)}} = ${fi(V.Pbr_med)} W`);
   T(698, () => `P=Fdin-Ff vmax=${f(V.FdinX_piesa,1)}-${f(V.FfX_piesa,1)}·${f(kX.vmax,3)}=${fi(V.Pbr_X)} W`);
   T(703, () => `Δs5=${fN(inp.ds)}5=${f(inp.ds/5,2)} mm`);
   T(706, () => `Δsrez=P220=161${TH}048${TH}576=${m10(V.dsr_Z,1,-5)} mm`);
-  T(709, () => `Δsrez=π dp/i220=π·${f(Y.dp, 2)}/${Math.min(Y.i, X.i)}1${TH}048${TH}576=${m10(V.dsr_XY,1,-5)} mm`);
-  T(713, () => `Fc=${f(V.Fmax_X,1)}${m10(X.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_X_mm,2)} mm (X)`);
-  T(715, () => `Fc=${f(V.Fmax_Y,1)}${m10(Y.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_Y_mm,2)} mm (Y)`);
+  T(709, () => Y.tip === 'SB'
+    ? `Δs_{rez} = {P/2^20} = {${Y.P}/1${TH}048${TH}576} = ${m10(V.dsr_XY,1,-5)} mm`
+    : `Δsrez=π dp/i220=π·${f(Y.dp, 2)}/${Math.min(Y.i, X.i)}1${TH}048${TH}576=${m10(V.dsr_XY,1,-5)} mm`);
+  T(713, () => {
+    if (X.tip === 'CD') return `Fc=${f(V.Fmax_X,1)}${m10(X.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_X_mm,2)} mm (X)`;
+    const A = Math.PI * Math.pow(Y.surub.dr / 2000, 2);            // m²
+    const dlt = V.Fmax_Y * Y.L / (2.1e11 * A) * 1000;              // mm
+    return `δ = {F·L/E·A} = {${f(V.Fmax_Y,1)}·${f(Y.L,2)}/2,1·10^{11}·${f(A/1e-4,1)}·10^{-4}} = ${f(dlt,3)} mm (Y)`;
+  });
+  T(715, () => {
+    if (Y.tip === 'CD') return `Fc=${f(V.Fmax_Y,1)}${m10(Y.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_Y_mm,2)} mm (Y)`;
+    if (Y.tip !== 'SB') return `Fc=${f(V.Fmax_Y,1)}${m10(Y.belt[V.belt_ales].c_mid,2,6)}=${f(V.alung_Y_mm,2)} mm (Y)`;
+    const A = Math.PI * Math.pow(V.surub.dr / 2000, 2);            // m²
+    const dlt = V.Fmax_Z * V.L_surub / (2.1e11 * A) * 1000;        // mm
+    return `δ = {F·L/E·A} = {${f(V.Fmax_Z,1)}·${f(V.L_surub,2)}/2,1·10^{11}·${f(A/1e-4,2)}·10^{-4}} = ${f(dlt,3)} mm (Z)`;
+  });
   T(720, () => `S=Pinstηcosφ·0,7=${f(V.Pinst,2)}0,85·0,9·0,7=${f(V.S_aparent/1e3,1)} kVA`);
   T(723, () => inp.U_retea === 230
     ? `I = {S/U} = {${fi(V.S_aparent)}/${inp.U_retea}} = ${f(V.I_linie,1)} A`
@@ -271,23 +397,29 @@ function build(V) {
   T(747, () => `s_{fr} = {v_{max}^2/2a} = {${f(kZ.vmax,3)}^2/2·${f(kZ.a,2)}} = ${f(V.sfr_Z,2)} m`);
   T(749, () => `s_{fr} = {v_{max}^2/2a} = {${f(kY.vmax,3)}^2/2·${f(kY.a,2)}} = ${f(V.sfr_Y,2)} m`);
   T(751, () => `s_{fr} = {v_{max}^2/2a} = {${f(kX.vmax,3)}^2/2·${f(kX.a,2)}} = ${f(V.sfr_X,2)} m`);
-  T(754, () => `kM Imax=${f(mX.kM,2)}·${fi(V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
+  T(754, () => `kM Imax=${f(mX.kM,2)}·${fi(X.tip === 'CR' ? V.conv_ales_X.Imax : V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
   T(756, () => `aqs=kM Imax rredJΣ=${f(V.kM_Imax_X,2)}·${m10(X.rred,3,-3)}${f(D.JS_X/1e-4,2)}·10-4=${f(V.aqs_X,1)} m/s2`);
   T(759, () => `s_{fr} = {v_{max}^2/2 a_{qs}} = {${f(kX.vmax,3)}^2/2·${f(V.aqs_X,1)}} = ${f(V.sfr_qs_X,2)} m`);
   T(762, () => `sfr+0,03=${f(V.sfr_qs_X,2)}+0,03=${f(V.marja_X,2)} m`);
-  T(768, () => `kM Imax=${f(mX.kM,2)}·${fi(V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
+  T(768, () => `kM Imax=${f(mX.kM,2)}·${fi(X.tip === 'CR' ? V.conv_ales_X.Imax : V.conv_ales.Imax)}=${f(V.kM_Imax_X,2)} N·m`);
   T(771, () => `{k_{M} I_{max}/M_{max}} = {${f(V.kM_Imax_X,2)}/${f(D.Mmax_X,2)}} = ${f(V.kM_Imax_X/D.Mmax_X,1)}`);
   T(773, () => `{k_{M} I_{max}/M_{max}} = {${f(V.kM_Imax_Y,2)}/${f(D.Mmax_Y,2)}} = ${f(V.kM_Imax_Y/D.Mmax_Y,1)}`);
   T(776, () => `1,5 Mmax=1,5·${f(D.Mmax_Z,2)}=${f(V.lim_Z,2)} N·m`);
   T(778, () => `1,5 Mmax=1,5·${f(D.Mmax_Y,2)}=${f(V.lim_Y,2)} N·m`);
   T(780, () => `1,5 Mmax=1,5·${f(D.Mmax_X,2)}=${f(V.lim_X,2)} N·m`);
-  T(783, () => `Mout=1,5 Mmax·i ηred=${f(V.lim_X,2)}·${X.i}·0,94=${fi(V.Mout_lim_X)} N·m`);
+  T(783, () => `Mout=1,5 Mmax·i ηred=${f(V.lim_X,2)}·${X.i}·${f(X.eta_red,2)}=${fi(V.Mout_lim_X)} N·m`);
   T(786, () => `1,3 Mhold=1,3·${f(D.Mhold_p,3)}=${f(V.test_fruna,2)} N·m`);
   T(789, () => `Mhold=FG rredη=${f(V.FG_piesa,1)}·2,546·10-30,93=${f(D.Mhold_p,2)} N·m`);
   T(794, () => `E = {1/2} m_{ΣX} v_{max}^2 = {1/2}·${fN(V.mSX_piesa)}·${f(kX.vmax,3)}^2 = ${fi(V.Ekin_X)} J`);
   T(797, () => `n=60 vP=60·0,250,016=937,5 rot/min`);
-  T(800, () => `nr=60 vπ dp=60·0,25π·${f(Y.dp_m, 5)}=${f(60 * 0.25 / (Math.PI * Y.dp_m), 1)} rot/min`);
-  T(802, () => `nmot=nr i=46,9·${Y.i}=${fi(60 * 0.25 / (Math.PI * Y.dp / 1000) * Y.i)} rot/min`);
+  if (Y.tip === 'SB') {
+    // v15: Y screw SLS (motor speed = screw speed, i = 1)
+    T(800, () => `n_{mot} = {60·v_{SLS}/P} = {60·0,25/${f(Y.P / 1000, 3)}} = ${fi(V.SLS_nmot)} rot/min`);
+    T(802, () => `nmot=nr i=${f(V.SLS_nr_X, 1)}·${X.i}=${fi(V.SLS_nmot_X)} rot/min`);
+  } else {
+    T(800, () => `nr=60 vπ dp=60·0,25π·${f(Y.dp_m, 5)}=${f(60 * 0.25 / (Math.PI * Y.dp_m), 1)} rot/min`);
+    T(802, () => `nmot=nr i=${f(V.SLS_nr_X, 1)}·${X.i}=${fi(V.SLS_nmot_X)} rot/min`);
+  }
   T(811, () => `a = {9S/2t^2} = {9·${fN(inp.SX)}/2·${f(V.tX_whatif,2)}^2} = ${f(V.a_whatif,1)} m/s2`);
   T(814, () => `a = {9S/2t^2} = {9·${fN(inp.SX)}/2·${f(V.tX_fez,1)}^2} = ${f(V.a_fez,2)} m/s2`);
 
