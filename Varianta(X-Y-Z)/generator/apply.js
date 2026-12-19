@@ -379,7 +379,18 @@ function main() {
             const cellXml = rowXml.slice(cell.s, cell.e);
             let newCellXml = cellXml;
             const els = cellElements(cellXml);
-            const newTexts = redistributeEls(els, String(gen[ri][ci]));
+            let newTexts;
+            try {
+              newTexts = redistributeEls(els, String(gen[ri][ci]));
+            } catch (e) {
+              // heavily fragmented cell (template formatting runs for sub/superscripts)
+              // with entirely different content: plain rebuild — the first text element
+              // takes the whole new text, the others are emptied; br/tab keep their char
+              const firstT = els.findIndex(el => el.kind === 't');
+              newTexts = els.map((el, k) =>
+                el.kind !== 't' ? elChar(el) : (k === firstT ? String(gen[ri][ci]) : ''));
+              console.warn(`note: table ${tbUnit.id} row ${ri} cell ${ci} rebuilt plainly (fragmented slots)`);
+            }
             if (newTexts !== null) {
               newCellXml = applyEls(cellXml, els, newTexts);
               stats.table++;

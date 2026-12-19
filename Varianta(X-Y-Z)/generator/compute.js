@@ -22,6 +22,7 @@ function getInputs(v) {
     hZ: 0.4, tZ: 0.9, mZ: 22, F0Z: 40,
     alpha: 0.5, mu: 0.01, tp: 0.5, aadm: 3, ds: 0.2, Lh: 20000, Tamb: 25,
     U_retea: 400, // 3×400 V
+    N_min: 350, // cerința tehnologului din fișa variantei-model
     trans_X: 'CD', trans_Y: 'CD', trans_Z: 'SB', // curea dințată + reductor; șurub cu bile
   };
   if (v == 13) return {
@@ -31,6 +32,7 @@ function getInputs(v) {
     hZ: 0.35, tZ: 0.8, mZ: 18, F0Z: 35,
     alpha: 0.5, mu: 0.01, tp: 0.5, aadm: 4, ds: 0.15, Lh: 20000, Tamb: 25,
     U_retea: 400,
+    N_min: 350, // ca în documentul livrat (varianta-model)
     trans_X: 'CD', trans_Y: 'CD', trans_Z: 'SB',
   };
   // fallback: data-driven variants stored in variants.json
@@ -44,6 +46,8 @@ function getInputs(v) {
   if (v == 18) return {"mp":20,"mg":6,"SX":2.5,"tX":3.2,"mX":100,"F0X":90,"SY":1,"tY":1.6,"mY":35,"F0Y":45,"hZ":0.5,"tZ":1.1,"mZ":30,"alpha":1,"F0Z":50,"?":0.01,"tp":0.7,"aadm":2.5,"ds":0.3,"Lh":25000,"Tamb":40,"mu":0.01,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":18};
   if (v == 12) return {"mp":15,"mg":5,"SX":3,"tX":3,"mX":90,"F0X":80,"SY":1.2,"tY":1.5,"mY":30,"F0Y":40,"hZ":0.5,"tZ":1,"mZ":25,"alpha":0.5,"F0Z":45,"mu":0.01,"tp":0.6,"aadm":3,"ds":0.3,"Lh":25000,"Tamb":40,"U_retea":400,"trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":12};
   if (v == 17) return {"mp":2,"mg":1,"SX":1.2,"tX":3,"mX":12,"F0X":15,"SY":0.6,"tY":2.4,"mY":6,"F0Y":10,"hZ":0.25,"tZ":1.4,"mZ":5,"alpha":0.5,"F0Z":10,"mu":0.05,"tp":0.6,"aadm":1.5,"ds":0.1,"Lh":15000,"Tamb":25,"U_retea":230,"faze":1,"alim":"1×230 V","trans_X":"CD","trans_Y":"CD","trans_Z":"SB","varianta":17};
+  if (v == 15) return {"mp":30,"mg":8,"SX":2.5,"tX":3.5,"mX":120,"F0X":100,"SY":1,"tY":1.8,"mY":45,"F0Y":50,"hZ":0.6,"tZ":1.4,"mZ":40,"alpha":1,"F0Z":70,"mu":0.01,"tp":0.8,"aadm":2,"ds":0.5,"Lh":25000,"Tamb":25,"U_retea":400,"faze":3,"alim":"3×400 V","trans_X":"CD","trans_Y":"SB","trans_Z":"SB","varianta":15};
+  if (v == 21) return {"mp":10,"mg":3,"SX":1.8,"tX":2.2,"mX":70,"F0X":60,"SY":0.9,"tY":1.3,"mY":22,"F0Y":30,"hZ":0.35,"tZ":0.8,"mZ":18,"alpha":0.5,"F0Z":35,"mu":0.01,"tp":0.5,"aadm":4,"ds":0.15,"Lh":20000,"Tamb":25,"trans_Y":"SB","U_retea":400,"faze":3,"alim":"3×400 V","trans_X":"CD","trans_Z":"SB","varianta":21};
   throw new Error('unknown variant');
 }
 
@@ -52,6 +56,7 @@ function compute(inp) {
   V.inp = inp;
 
   // ---------- §1.2 cycle ----------
+  V.N_min = inp.N_min || null;                                 // cerință de productivitate din fișă (opțională)
   V.Tc = 4 * inp.tZ + 2 * Math.max(inp.tX, inp.tY) + 2 * inp.tp;         // 9,8 / 8,9
   V.N_cicluri = 3600 / V.Tc;                                              // 367 / ~404
   V.thold_p = Math.max(inp.tX, inp.tY) + inp.tp;
@@ -187,46 +192,52 @@ function compute(inp) {
   V.mr2_Z_piesa = V.mSZ_piesa * V.rred_Z ** 2;
   V.mr2_Z_gol = V.mSZ_gol * V.rred_Z ** 2;
 
-  // ---------- §2.4.2 / §2.4.3 axes Y, X: belt + planetary gearbox ----------
-  const eta_c = CAT.constant.eta_curea;                     // 0.96
-  const eta_red2 = 0.94;                                    // 2-stage RP
-  V.eta_lant = eta_c * eta_red2;                            // 0.902
+  // ---------- §2.4.2 / §2.4.3 axes Y, X: transmission per fișa ----------
+  // CD = curea dințată + reductor planetar; SB = șurub cu bile (i = 1); CR = cremalieră + reductor
+  const eta_c = CAT.constant.eta_curea;                     // 0,96
+  const eta_cr = CAT.constant.eta_cremaliera;               // 0,95
+  const eta_red1 = CAT.RP_randamente['1_treapta'];           // 0,97 (1 treaptă)
+  const eta_red2 = 0.94;                                    // 2 trepte RP
+  V.eta_lant = eta_c * eta_red2;                            // belt chain η (CD variants)
   const ratios2 = CAT.RP_rapoarte['2_trepte'];              // [12,16,20,...]
+  const allRatios = [...CAT.RP_rapoarte['1_treapta'], ...ratios2];
   const beltAxis = (kin, S, m_piesa, m_gol, Fmax, Ff_piesa, Ff_gol, F) => {
     const A = {};
+    A.tip = 'CD';
+    A.Jc = V.Jc;                                             // coupling default (0,2·10⁻⁴); the motor flange may raise it to 0,6·10⁻⁴
     A.vmax4 = Number(kin.vmax.toFixed(4));                  // doc uses 4-dec vmax here
     A.S = S; A.m_piesa = m_piesa;
-    // adopted wheel = z with the largest nmot (all catalog ratios)
-    let _bestZ = 20, _bestN = 0;
-    const _allRatios = [...CAT.RP_rapoarte['1_treapta'], ...CAT.RP_rapoarte['2_trepte']];
-    for (const _z of [20, 25, 32, 40]) {
-      const _dp = _z * 10 / Math.PI;
-      const _nr = 60 * A.vmax4 / (Math.PI * _dp / 1000);
-      let _i = _allRatios[0];
-      for (const _r of _allRatios) { if (_nr * _r <= V.n_lim) _i = _r; else break; }
-      const _nmot = _nr * _i;
-      if (_nmot >= _bestN) { _bestN = _nmot; _bestZ = _z; }
-    }
-    A.z_ales = _bestZ;
-    A.dp = A.z_ales * 10 / Math.PI;                         // mm
-    A.dp_m = A.dp / 1000;
-    A.wheels = CAT.roti_AT10_z.map(z => {
+    // table of wheels (the AT10 wheels of the catalog extract: 20, 25, 32, 40):
+    // for each z, the largest catalog ratio keeping nmot <= limit
+    const allRatiosAdopt = [...CAT.RP_rapoarte['1_treapta'], ...CAT.RP_rapoarte['2_trepte']];
+    A.wheels = [20, 25, 32, 40].map(z => {
       const dp = z * 10 / Math.PI;                          // mm
       const nr = 60 * A.vmax4 / (Math.PI * dp / 1000);
-      // largest ratio keeping nmot <= limit
-      const i_ales = [...ratios2].reverse().find(i => nr * i <= V.n_lim) || ratios2[0];
+      // largest ratio from the FULL catalog (1- and 2-stage) keeping nmot <= limit
+      const i_ales = [...allRatiosAdopt].reverse().find(i => nr * i <= V.n_lim) || allRatiosAdopt[0];
       return { z, dp, nr, i: i_ales, nmot: nr * i_ales, rred: dp / 2 / i_ales };
     });
-    A.nr = 60 * A.vmax4 / (Math.PI * A.dp_m);
+    // adopted wheel: nmot under the limit AND the reducer inside its peak rating
+    // (1,2·Mout ≤ Mmax); among these the largest nmot (closest to the limit = smallest
+    // rred and reflected inertia), on ties the larger i (better η, smaller rred).
+    const RP60 = CAT.reductoare_RP.find(r => r.tip === 'RP-060');
+    const wheelOk = w => w.nmot <= V.n_lim && 1.2 * Fmax * (w.dp / 1000 / 2) / eta_c <= RP60.Mmax;
+    const pool = A.wheels.filter(wheelOk).length ? A.wheels.filter(wheelOk) : A.wheels.filter(w => w.nmot <= V.n_lim);
+    const best = pool.reduce((a, b) => (b.nmot > a.nmot || (b.nmot === a.nmot && b.i > a.i)) ? b : a);
+    A.z_ales = best.z; A.dp = best.dp; A.dp_m = best.dp / 1000; A.nr = best.nr; A.i = best.i;
     A.nr_full = 60 * kin.vmax / (Math.PI * A.dp_m);
-    // adopted reductor ratio: largest catalog ratio with nr·i <= n_lim (RP-060 2-stage)
-    const allRatiosAdopt = [...CAT.RP_rapoarte['1_treapta'], ...CAT.RP_rapoarte['2_trepte']];
-    A.i = allRatiosAdopt[0];
-    for (const _r of allRatiosAdopt) { if (A.nr * _r <= V.n_lim) A.i = _r; else break; }
     A.i_next = allRatiosAdopt[allRatiosAdopt.indexOf(A.i) + 1] ?? null;   // next larger ratio (for the limit check)
     A.nmot = A.nr * A.i;
     A.nmot_i16 = A.nr * 16;
     A.rred = A.dp_m / 2 / A.i;                              // m
+    A.i_1t = CAT.RP_rapoarte['1_treapta'].includes(A.i);    // one- or two-stage RP
+    A.eta_red = A.i_1t ? eta_red1 : eta_red2;               // 0,97 / 0,94 (tabelul A.4)
+    A.eta = eta_c * A.eta_red;                              // chain η (curea × reductor)
+    A.rp_joc_std = A.i_1t ? 8 : 10;                          // arcmin (tabelul A.4)
+    A.rp_joc_R = CAT.RP_joc_redus_arcmin[A.i_1t ? '1_treapta' : '2_trepte'];
+    A.Jred_input = CAT.reductoare_RP.find(r => r.tip === 'RP-060')[A.i_1t ? 'J1_1e-4' : 'J2_1e-4'] * 1e-4;
+    A.ds_joc_std = A.rp_joc_std / 60 * Math.PI / 180 * (A.dp / 2);
+    A.ds_joc_R = A.rp_joc_R / 60 * Math.PI / 180 * (A.dp / 2);
     A.i_adoptat_ok = A.nmot <= V.n_lim && (A.i_next === null || A.nr * A.i_next > V.n_lim);
     // gearbox checks
     A.Mout_peak = Fmax * (A.dp_m / 2) / eta_c;
@@ -236,9 +247,6 @@ function compute(inp) {
     const ti = { Y: inp.tY / 3, X: inp.tX / 3 }[axisName];
     A.ti = ti;
     A.Mout_ech = Math.sqrt(A.Mout_faze.reduce((s, M) => s + M * M, 0) * ti / V.Tc);
-    // backlash at carriage (10' standard, 5' -R)
-    A.ds_joc_std = 10 / 60 * Math.PI / 180 * (A.dp / 2);
-    A.ds_joc_R = 5 / 60 * Math.PI / 180 * (A.dp / 2);
     // belt: force condition then rigidity at mid-course
     A.F_belt_min = 1.3 * Fmax;
     A.L_mij = (S + 0.3) / 2;
@@ -263,19 +271,171 @@ function compute(inp) {
     A.Jtr_plus_Jc_i2 = (A.Jroti + A.Jcurea + V.Jc) / (A.i ** 2);
     A.mr2_i2_piesa = A.mr2_piesa / (A.i ** 2);
     A.mr2_i2_gol = A.mr2_gol / (A.i ** 2);
+    // unified chain fields (used by loadDiagrams / Jext / templates)
+    A.Jtrans = A.Jtr_plus_Jc_i2;           // (Jtr + Jc)/i² at the motor shaft
     return A;
   };
+
+  // §2.4.2 / §2.4.3 axis on ball screw (trans = 'SB'): mirror of §2.4.1, i = 1
+  // (Îndrumar §2.6.1: pasul cel mai mic care trece de turație și de toate verificările)
+  const fn_i_r = 18.9, fk_i_r = 20.4;      // încastrat–rezemat (tabelul A.7)
+  const screwAxis = (kin, S, m_piesa, m_gol, F, Fmax, ti) => {
+    const A = {};
+    A.tip = 'SB';
+    A.vmax4 = Number(kin.vmax.toFixed(4));
+    A.S = S; A.m_piesa = m_piesa; A.m_gol = m_gol;
+    A.i = 1; A.i_next = null; A.ti = ti;
+    // pitch candidates (ascending); screw per pitch: prefer d0 = 16, else first catalog entry
+    const pitches = [...new Set(CAT.suruburi_SB.map(s => s.P))].sort((a, b) => a - b);
+    const Lc_mm = (S + 0.10) * 1000;
+    A.candidates = pitches.map(P => {
+      const sc = CAT.suruburi_SB.find(s => s.P === P && s.d0 === 16) || CAT.suruburi_SB.find(s => s.P === P);
+      // ns din vmax nerotunjit — ca în exemplu: ns(20) = 3115, nu 3116
+      const ns = 60 * kin.vmax / (P / 1000);
+      const ncr = fn_i_r * sc.dr / (Lc_mm ** 2) * 1e7;
+      const cand = {
+        P, sc, ns, ns_ok: ns <= V.n_lim,
+        d0n: sc.d0 * ns, d0n_ok: sc.d0 * ns <= CAT.constant.limita_d0n,
+        ncr, ncr_adm: 0.8 * ncr, ncr_ok: 0.8 * ncr >= ns,
+        rred_mm: (P / 1000) / (2 * Math.PI) * 1000,
+      };
+      cand.ok = cand.ns_ok && cand.d0n_ok && cand.ncr_ok;
+      return cand;
+    });
+    // provisional: smallest pitch passing the speed (and d0n) check — the narrative demotes
+    // it if the critical-speed check fails; final: smallest passing all five checks
+    A.prov = A.candidates.find(c => c.ns_ok && c.d0n_ok) || A.candidates[A.candidates.length - 1];
+    const alec = A.candidates.find(c => c.ok) || A.candidates[A.candidates.length - 1];
+    A.ales = alec;
+    A.prov_ok = A.prov.P === alec.P;
+    A.surub = alec.sc; A.P = alec.P;
+    A.ns = alec.ns; A.nmot = alec.ns;
+    A.rred = (A.P / 1000) / (2 * Math.PI);
+    A.rred_mm = A.rred * 1000;
+    A.L = S + 0.15; A.Lc = S + 0.10; A.Lc_mm = Lc_mm;
+    A.d0n = A.surub.d0 * A.ns;
+    A.ncr = alec.ncr; A.ncr_adm = alec.ncr_adm;
+    A.Fk = fk_i_r * (A.surub.dr ** 4) / (A.Lc_mm ** 2) * 1e4;
+    A.Fk_adm = 0.5 * A.Fk;
+    A.C0a_adm = A.surub.C0a / 2;
+    A.eta = A.surub.eta;                                   // chain η (screw only, i = 1)
+    // mean speed over the cycle: 2 moves (dus + întoarcere) × 3 portions
+    // lanț rotunjit ca în exemplu: ns, ns/2 și ti rotunjite la valorile afișate
+    // (2·(1246+2492+1246)·0,4333/8,6 = 502,2, nu 502,3)
+    const ns_r = Math.round(A.ns), ramp_r = Math.round(ns_r / 2), ti_r = Number(A.ti.toFixed(4));
+    A.nm = (2 * (ramp_r + ns_r + ramp_r) * ti_r) / V.Tc;
+    // cubic mean force over the 6 portions (|F|³ rotunjit la 0,1 N, n = ns/2, ns, ns/2)
+    const Fkeys = ['dus_acc', 'dus_mu', 'dus_frn', 'int_acc', 'int_mu', 'int_frn'];
+    A.F_faze = Fkeys.map(k => F[k]);
+    const r10 = x => Math.round(x * 10) / 10;
+    const ns_port = [ramp_r, ns_r, ramp_r];
+    let sumF3 = 0, sumnt = 0;
+    A.F_faze.forEach((Fv, i) => {
+      sumF3 += Math.abs(r10(Fv)) ** 3 * ns_port[i % 3] * ti_r;
+      sumnt += ns_port[i % 3] * ti_r;
+    });
+    A.Fm = Math.cbrt(sumF3 / sumnt);
+    A.L10 = (A.surub.Ca / A.Fm) ** 3 * 1e6;                 // rotations
+    A.L10h = A.L10 / (60 * A.nm);                           // hours
+    A.Js = A.surub['Jp_1e-4'] * 1e-4 * A.L;                 // kg·m²
+    // cupla per-axă (Îndrumar §2.6.1 + exemplu): burduf mare, Jc = 0,6·10⁻⁴, pentru capăt de arbore ≥ 25 mm
+    A.Jc = A.surub.d0 >= 25 ? 0.6e-4 : 0.2e-4;
+    A.mr2_piesa = m_piesa * A.rred ** 2;
+    A.mr2_gol = m_gol * A.rred ** 2;
+    A.mr2_i2_piesa = A.mr2_piesa; A.mr2_i2_gol = A.mr2_gol; // i = 1
+    A.Jtr_plus_Jc_i2 = A.Js + A.Jc;                         // (Jtr + Jc)/i² at i = 1
+    A.Jtrans = A.Js + A.Jc;                                  // MJ term (motor shaft)
+    A.Jred_input = 0;                                        // no reducer
+    return A;
+  };
+
+  // §2.4.3 axis on rack & pinion (trans = 'CR'): treated cinematically as a belt with
+  // small dp (Îndrumar §2.6.3): rred = dp/(2i), ηcr = 0,95, Ft,adm from tabelul A.7
+  const rackAxis = (kin, S, m_piesa, m_gol, Fmax, F, ti) => {
+    const A = {};
+    A.tip = 'CR';
+    A.vmax4 = Number(kin.vmax.toFixed(4));
+    A.S = S; A.m_piesa = m_piesa; A.m_gol = m_gol;
+    A.ti = ti;
+    // pinion candidates: largest catalog ratio keeping nmot under the limit (Îndrumar rule)
+    A.candidates = CAT.cremaliera_pinion.map(p => {
+      const [mmod, zstr] = p.tip.split(' ');
+      const z = parseInt(zstr.slice(1), 10);
+      const dp_mm = p.dp_mm, dp_m = dp_mm / 1000;
+      const nr = 60 * A.vmax4 / (Math.PI * dp_m);
+      let i = allRatios[0];
+      for (const r of allRatios) { if (nr * r <= V.n_lim) i = r; else break; }
+      const i_next = allRatios[allRatios.indexOf(i) + 1] ?? null;
+      return { tip: p.tip, mmod, z, dp_mm, dp_m, Ft_adm: p.Ft_adm, nr, i, i_next,
+        nmot: nr * i, rred: dp_m / 2 / i };
+    });
+    // adopted pinion: the one allowing the largest motor speed under the limit
+    let best = A.candidates[0];
+    for (const c of A.candidates) if (c.nmot >= best.nmot) best = c;
+    A.ales = best;
+    A.pinion = best.tip; A.mmod = best.mmod; A.m_num = parseInt(best.mmod.slice(1), 10); A.z_ales = best.z; A.z = best.z;
+    A.dp = best.dp_mm; A.dp_mm = best.dp_mm; A.dp_m = best.dp_m;
+    A.Ft_adm = best.Ft_adm;
+    A.nr = best.nr; A.i = best.i; A.i_next = best.i_next;
+    A.nmot = best.nmot; A.rred = best.rred; A.rred_mm = best.rred * 1000;
+    A.i_1t = CAT.RP_rapoarte['1_treapta'].includes(A.i);     // one- or two-stage RP
+    A.eta_red = A.i_1t ? eta_red1 : eta_red2;
+    A.rp_joc_std = A.i_1t ? 8 : 10;                          // RP-060, arcmin (tabelul A.4)
+    A.rp_joc_R = CAT.RP_joc_redus_arcmin[A.i_1t ? '1_treapta' : '2_trepte'];
+    A.eta = eta_cr * A.eta_red;                              // chain η (cremalieră × reductor)
+    // reducer checks at the output shaft (Îndrumar §2.6.2): peak with 20 % reserve, RMS
+    A.Mout_peak = Fmax * (A.dp_m / 2) / eta_cr;
+    A.Mout_peak_12 = 1.2 * A.Mout_peak;
+    const Mout_of = (Fv) => Fv > 0 ? Fv * (A.dp_m / 2) / eta_cr : Fv * (A.dp_m / 2) * eta_cr;
+    A.Mout_faze = ['dus_acc', 'dus_mu', 'dus_frn', 'int_acc', 'int_mu', 'int_frn'].map(k => Mout_of(F[k]));
+    A.Mout_ech = Math.sqrt(A.Mout_faze.reduce((s, M) => s + M * M, 0) * A.ti / V.Tc);
+    // rack force check (Îndrumar §2.6.3): 1,3·Fmax ≤ Ft,adm
+    A.F_13 = 1.3 * Fmax;
+    A.Ft_ok = A.F_13 <= A.Ft_adm;
+    // backlash at the carriage: reducer angular backlash seen through the pinion radius
+    A.ds_joc_std = A.rp_joc_std / 60 * Math.PI / 180 * (A.dp_mm / 2);
+    A.ds_joc_R = A.rp_joc_R / 60 * Math.PI / 180 * (A.dp_mm / 2);
+    // pinion inertia: solid steel cylinder, width b = 40 mm (≥ 10·m for the module)
+    A.b_pinion = 0.040;
+    A.mr = CAT.constant.rho_otel * Math.PI * (A.dp_m / 2) ** 2 * A.b_pinion;
+    A.Jpinion = 0.5 * A.mr * (A.dp_m / 2) ** 2;
+    A.mr2_piesa = m_piesa * (A.dp_m / 2) ** 2;
+    A.mr2_gol = m_gol * (A.dp_m / 2) ** 2;
+    A.mr2_i2_piesa = A.mr2_piesa / (A.i ** 2);
+    A.mr2_i2_gol = A.mr2_gol / (A.i ** 2);
+    A.Jtr_plus_Jc_i2 = (A.Jpinion + V.Jc) / (A.i ** 2);
+    A.Jtrans = A.Jtr_plus_Jc_i2;                              // (Jtr + Jc)/i² at the motor shaft
+    A.Jred_input = CAT.reductoare_RP.find(r => r.tip === 'RP-060')['J1_1e-4'] * 1e-4;  // at input
+    // per-revolution travel + tooth-meshing frequency (encoder §4.4, SLS §5.4, noise)
+    A.depl_rot = Math.PI * A.dp_mm / A.i;                     // mm per motor revolution
+    A.f_angaj = A.z * A.nr / 60;                              // Hz at vmax
+    A.nr_sls = 60 * 0.25 / (Math.PI * A.dp_m);                // pinion rpm at vSLS = 0,25 m/s
+    A.f_angaj_sls = A.z * A.nr_sls / 60;
+    return A;
+  };
+
   var axisName = 'Y';
-  V.axY = beltAxis(V.kinY, inp.SY, V.mSY_piesa, V.mSY_gol, V.Fmax_Y, V.FfY_piesa, V.FfY_gol, V.F_Y);
+  if ((inp.trans_Y || 'CD') === 'SB') {
+    V.axY = screwAxis(V.kinY, inp.SY, V.mSY_piesa, V.mSY_gol, V.F_Y, V.Fmax_Y, inp.tY / 3);
+  } else {
+    V.axY = beltAxis(V.kinY, inp.SY, V.mSY_piesa, V.mSY_gol, V.Fmax_Y, V.FfY_piesa, V.FfY_gol, V.F_Y);
+  }
   axisName = 'X';
-  V.axX = beltAxis(V.kinX, inp.SX, V.mSX_piesa, V.mSX_gol, V.Fmax_X, V.FfX_piesa, V.FfX_gol, V.F_X);
-  // per-axis belt selection
+  if ((inp.trans_X || 'CD') === 'CR') {
+    V.axX = rackAxis(V.kinX, inp.SX, V.mSX_piesa, V.mSX_gol, V.Fmax_X, V.F_X, inp.tX / 3);
+  } else {
+    V.axX = beltAxis(V.kinX, inp.SX, V.mSX_piesa, V.mSX_gol, V.Fmax_X, V.FfX_piesa, V.FfX_gol, V.F_X);
+  }
+  // per-axis belt selection (runs when at least one axis is belt-driven)
+  if (V.axY.tip === 'CD' || V.axX.tip === 'CD') {
   const _beltY = inp.belt_Y || null;
   const _beltX = inp.belt_X || null;
   let _beltXauto = null;
-  if (!_beltX) {
-    const _accX = CAT.curele_AT10.filter(b => { const fe = V.axX.belt[b.tip].fe_mid; return fe > 15 && fe < 30 && V.axX.belt[b.tip].Fadm >= V.axX.F_belt_min; });
-    _beltXauto = _accX.length ? _accX.reduce((a, b) => V.axX.belt[a.tip].csp > V.axX.belt[b.tip].csp ? a : b).tip : null;
+  if (!_beltX && V.axX.tip === 'CD') {
+    // mersul exemplului: cea mai mică curea care trece pragul fe > 15 Hz la mijloc și forța Fadm ≥ 1,3·Fmax
+    const _okX = CAT.curele_AT10.filter(b => { const fe = V.axX.belt[b.tip].fe_mid; return fe > 15 && V.axX.belt[b.tip].Fadm >= V.axX.F_belt_min; });
+    const _inRange = _okX.length ? _okX : CAT.curele_AT10.filter(b => V.axX.belt[b.tip].Fadm >= V.axX.F_belt_min);
+    _beltXauto = _inRange.length ? _inRange.reduce((a, b) => V.axX.belt[a.tip].csp <= V.axX.belt[b.tip].csp ? a : b).tip : null;
   }
   const _finalBeltX = _beltX || _beltXauto || 'AT10-75';
   const _finalBeltY = _beltY || _finalBeltX;
@@ -283,7 +443,8 @@ function compute(inp) {
   V.belt_X = _finalBeltX;
   V.belt_ales = _finalBeltX;
   // apply per-axis belts (mcurea, Jcurea, c_capat, fe_capat, bw, mp_belt, Jroti, mr)
-  for (const [A, beltTip, S] of [[V.axY, _finalBeltY, inp.SY], [V.axX, _finalBeltX, inp.SX]]) {
+  const beltApply = [[V.axY, _finalBeltY, inp.SY], [V.axX, _finalBeltX, inp.SX]].filter(([A]) => A.tip === 'CD');
+  for (const [A, beltTip, S] of beltApply) {
     const b = A.belt[beltTip];
     A.belt_ales = beltTip;
     const _bw = b.b / 1000;
@@ -299,22 +460,29 @@ function compute(inp) {
     A.bw = b.b / 1000;
     A.mp_belt = b.mp;
   }
-  V.bw = V.axX.bw;
+  V.bw = V.axX.tip === 'CD' ? V.axX.bw : V.axY.bw;
   V.bw_Y = V.axY.bw;
   V.bw_X = V.axX.bw;
-  V.mp_belt = V.axX.mp_belt;
+  V.mp_belt = V.axX.tip === 'CD' ? V.axX.mp_belt : V.axY.mp_belt;
   V.mp_belt_Y = V.axY.mp_belt;
   V.mp_belt_X = V.axX.mp_belt;
-  V.alung_X = V.Fmax_X / (V.axX.belt[V.belt_X].c_mid);
-  V.alung_Y = V.Fmax_Y / (V.axY.belt[V.belt_Y].c_mid);
-  V.alung_X_mm = V.alung_X * 1000;
-  V.alung_Y_mm = V.alung_Y * 1000;
+  if (V.axY.tip === 'CD') {
+    V.alung_Y = V.Fmax_Y / (V.axY.belt[V.belt_Y].c_mid);
+    V.alung_Y_mm = V.alung_Y * 1000;
+  }
+  if (V.axX.tip === 'CD') {
+    V.alung_X = V.Fmax_X / (V.axX.belt[V.belt_X].c_mid);
+    V.alung_X_mm = V.alung_X * 1000;
+  }
   for (const A of [V.axY, V.axX]) {
+    if (A.tip !== 'CD') continue;
     // steel wheel width follows the belt width (b = 32 mm for AT10-32, 75 mm for AT10-75)
     A.mr = CAT.constant.rho_otel * Math.PI * (A.dp_m / 2) ** 2 * A.bw;
     A.Jroti = A.mr * (A.dp_m / 2) ** 2;
     A.Jtr_plus_Jc_i2 = (A.Jroti + A.Jcurea + V.Jc) / (A.i ** 2);
+    A.Jtrans = A.Jtr_plus_Jc_i2;
   }
+  } // end belt block
 
   // ---------- §2.5 reduction to motor shaft ----------
   V.eps_Z = V.kinZ.a / V.rred_Z;
@@ -325,18 +493,19 @@ function compute(inp) {
   V.Omega_X = 2 * Math.PI * V.axX.nmot / 60;
 
   // Jext per axis (motor-independent part) — used for motor preselection
+  // Jred at input is NOT divided by i² (catalog convention); screw axes have no reducer
   V.Jext_Z = V.Js + V.Jc + V.mr2_Z_piesa;                    // i=1 on Z
   V.Jext_Z_gol = V.Js + V.Jc + V.mr2_Z_gol;
-  V.Jext_Y = 0.08e-4 + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_piesa;   // Jred at input (not /i²)
-  V.Jext_Y_gol = 0.08e-4 + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_gol;
-  V.Jext_X = 0.08e-4 + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_piesa;
-  V.Jext_X_gol = 0.08e-4 + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_gol;
+  V.Jext_Y = V.axY.Jred_input + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_piesa;
+  V.Jext_Y_gol = V.axY.Jred_input + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_gol;
+  V.Jext_X = V.axX.Jred_input + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_piesa;
+  V.Jext_X_gol = V.axX.Jred_input + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_gol;
 
   // ---------- §2.6 load diagrams depend on chosen motors → iterate like the document ----------
   // Z axis: phases (12 portions + 2 holds); MF = F·rred/η (motor drives, F>0) or F·rred·η (load drives, F<0)
   const eta_SB = V.surub.eta;
   const MF_Z = F => F > 0 ? F * V.rred_Z / eta_SB : F * V.rred_Z * eta_SB;
-  const MF_H = (F, ax) => F > 0 ? F * ax.rred / V.eta_lant : F * ax.rred * V.eta_lant;
+  const MF_H = (F, ax) => F > 0 ? F * ax.rred / ax.eta : F * ax.rred * ax.eta;
 
   function loadDiagrams(motZ, motY, motX) {
     const D = {};
@@ -357,7 +526,8 @@ function compute(inp) {
     D.Pvarf_Z = D.Mmax_Z * V.Omega_Z;
     // energies: motor phases M>0 (up with piece, up empty, positive portions of down)
     const Om2 = V.Omega_Z / 2;
-    const E_rid = (m1, m2, m3) => m1 * Om2 * tZ + m2 * V.Omega_Z * tZ + m3 * Om2 * tZ;
+    // only portions where the motor drives (M > 0) count toward the energy
+    const E_rid = (m1, m2, m3) => Math.max(m1, 0) * Om2 * tZ + Math.max(m2, 0) * V.Omega_Z * tZ + Math.max(m3, 0) * Om2 * tZ;
     D.E_rid_piesa = E_rid(D.Z[3].M, D.Z[4].M, D.Z[5].M);
     D.E_rid_gol = E_rid(D.Z[9].M, D.Z[10].M, D.Z[11].M);
     D.E_cob_poz = D.Z.filter((r, i) => [0, 1, 2, 6, 7, 8].includes(i)).filter(r => r.M > 0)
@@ -367,7 +537,7 @@ function compute(inp) {
 
     // --- Y ---
     const JrotY = motY['Jr_1e-4'] * 1e-4;
-    D.MJ_Y = (JrotY + 0.08e-4 + V.axY.Jtr_plus_Jc_i2) * V.eps_Y;
+    D.MJ_Y = (JrotY + V.axY.Jred_input + V.axY.Jtrans) * V.eps_Y;
     const Yfaze = ['dus_acc', 'dus_mu', 'dus_frn', 'int_acc', 'int_mu', 'int_frn'];
     D.Y = Yfaze.map(k => { const F = V.F_Y[k]; return { F, MF: MF_H(F, V.axY), MJ: k.endsWith('acc') ? +D.MJ_Y : (k.endsWith('frn') ? -D.MJ_Y : 0) }; });
     D.Y.forEach(r => r.M = r.MF + r.MJ);
@@ -380,7 +550,7 @@ function compute(inp) {
 
     // --- X ---
     const JrotX = motX['Jr_1e-4'] * 1e-4;
-    D.MJ_X = (JrotX + 0.08e-4 + V.axX.Jtr_plus_Jc_i2) * V.eps_X;
+    D.MJ_X = (JrotX + V.axX.Jred_input + V.axX.Jtrans) * V.eps_X;
     D.X = Yfaze.map(k => { const F = V.F_X[k]; return { F, MF: MF_H(F, V.axX), MJ: k.endsWith('acc') ? +D.MJ_X : (k.endsWith('frn') ? -D.MJ_X : 0) }; });
     D.X.forEach(r => r.M = r.MF + r.MJ);
     D.Mech_X = Math.sqrt(D.X.reduce((s2, r) => s2 + r.M ** 2, 0) * V.axX.ti / V.Tc);
@@ -393,10 +563,10 @@ function compute(inp) {
     // JS with the final motors (tabel 2.5)
     D.JS_Z = JrotZ + JtransZ + V.mr2_Z_piesa;
     D.JS_Z_gol = JrotZ + JtransZ + V.mr2_Z_gol;
-    D.JS_Y = JrotY + 0.08e-4 + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_piesa;
-    D.JS_Y_gol = JrotY + 0.08e-4 + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_gol;
-    D.JS_X = JrotX + 0.08e-4 + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_piesa;
-    D.JS_X_gol = JrotX + 0.08e-4 + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_gol;
+    D.JS_Y = JrotY + V.axY.Jred_input + V.axY.Jtrans + V.axY.mr2_i2_piesa;
+    D.JS_Y_gol = JrotY + V.axY.Jred_input + V.axY.Jtrans + V.axY.mr2_i2_gol;
+    D.JS_X = JrotX + V.axX.Jred_input + V.axX.Jtrans + V.axX.mr2_i2_piesa;
+    D.JS_X_gol = JrotX + V.axX.Jred_input + V.axX.Jtrans + V.axX.mr2_i2_gol;
     return D;
   }
 
@@ -414,24 +584,22 @@ function compute(inp) {
     }
     return cands;
   };
-  // full adopt rule — document logic:
-  // eligible = passes heating/overload/speed (+brake) and inertia ratio <= 20, excluding SM-10-150 (incomplete data)
-  // pick smallest eligible; if its ratio is 10–20, try exactly ONE size up in the full motor list —
-  // adopt it only if it is eligible with ratio <= 10; otherwise stay.
+  // eligible = passes heating/overload/speed (+brake) and inertia ratio <= 20
   const passAll = (c, Mech, Mmax, nmot) =>
     Mech <= kamb * c.m.MN && 1.2 * Mmax <= c.m.Mmax && nmot <= c.m.nN && c.brake_ok;
   const eligible = (cands, Mech, Mmax, nmot) =>
-    cands.map((c, i) => ({ ...c, idx: i })).filter(c => c.m.tip !== 'SM-10-150' && passAll(c, Mech, Mmax, nmot) && c.rap <= 20);
+    cands.map((c, i) => ({ ...c, idx: i })).filter(c => passAll(c, Mech, Mmax, nmot) && c.rap <= 20);
   const pickMotor = (cands, Mech, Mmax, nmot) => {
     const ok = eligible(cands, Mech, Mmax, nmot);
     const first = ok[0];
     if (!first) return null;
-    // step up through the FULL list while ratio > 10, adopting the first with rap <= 10
+    // step up through the list while ratio > 10, adopting the first with rap <= 10;
+    // stop if the next motor fails a check
     let cur = first;
     while (cur.rap > 10) {
       const nextIdx = cur.idx + 1;
       const next = cands[nextIdx];
-      if (!next || next.m.tip === 'SM-10-150' || !passAll(next, Mech, Mmax, nmot)) break;
+      if (!next || !passAll(next, Mech, Mmax, nmot)) break;
       cur = { ...next, idx: nextIdx };
     }
     return cur;
@@ -458,6 +626,17 @@ function compute(inp) {
     if (pickX) motX = pickX.m;
   }
   V.motZ = motZ; V.motY = motY; V.motX = motX;
+  // cupla: un motor cu flanșă mare are arbore gros -> Jc = 0,6·10⁻⁴ (Îndrumar §2.6.1)
+  for (const [A, mot] of [[V.axY, V.motY], [V.axX, V.motX]]) {
+    if (A.tip !== 'CD' || mot.flansa < 130) continue;
+    A.Jc = 0.6e-4;
+    A.Jtr_plus_Jc_i2 = (A.Jroti + A.Jcurea + A.Jc) / (A.i ** 2);
+    A.Jtrans = A.Jtr_plus_Jc_i2;
+  }
+  V.Jext_Y = V.axY.Jred_input + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_piesa;
+  V.Jext_Y_gol = V.axY.Jred_input + V.axY.Jtr_plus_Jc_i2 + V.axY.mr2_i2_gol;
+  V.Jext_X = V.axX.Jred_input + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_piesa;
+  V.Jext_X_gol = V.axX.Jred_input + V.axX.Jtr_plus_Jc_i2 + V.axX.mr2_i2_gol;
   // allow per-variant motor overrides
   if (inp.motZ) V.motZ = CAT.motoare_SM.find(m => m.tip === inp.motZ);
   if (inp.motY) V.motY = CAT.motoare_SM.find(m => m.tip === inp.motY);
@@ -488,15 +667,19 @@ function compute(inp) {
   V.convZ = conv(V.D.Mech_Z, V.D.Mmax_Z, V.motZ.kM);
   V.convY = conv(V.D.Mech_Y, V.D.Mmax_Y, V.motY.kM);
   V.convX = conv(V.D.Mech_X, V.D.Mmax_X, V.motX.kM);
-  // pick smallest SC of the variant's supply family with Iech <= IN and 1.2Iv <= Imax and Pmotor >= PN
-  V.conv_ales = CAT.servoconvertoare_SC.find(c => c.alim === V.alim_cat &&
-    Math.max(V.convZ.Iech, V.convY.Iech, V.convX.Iech) <= c.IN &&
-    Math.max(V.convZ.Iv12, V.convY.Iv12, V.convX.Iv12) <= c.Imax &&
-    Math.max(V.motZ.PN_kW, V.motY.PN_kW, V.motX.PN_kW) <= c.Pmotor_max_kW);
-  V.kM_Imax_Y = V.motY.kM * V.conv_ales.Imax;
-  V.kM_Imax_X = V.motX.kM * V.conv_ales.Imax;
-  V.kM_Imax_Z = V.motZ.kM * V.conv_ales.Imax;
-  V.pct_conv_X = 100 * V.convX.Iech / V.conv_ales.IN;
+  // per-axis selection (Îndrumar, pasul 4.2): each axis gets the smallest SC of the
+  // variant's supply family with Iech <= IN, 1.2 Iv <= Imax and Pmotor >= PN
+  const pickConv = (cv, mot) => CAT.servoconvertoare_SC.find(c => c.alim === V.alim_cat &&
+    cv.Iech <= c.IN && cv.Iv12 <= c.Imax && mot.PN_kW <= c.Pmotor_max_kW);
+  V.conv_ales_Z = pickConv(V.convZ, V.motZ);
+  V.conv_ales_Y = pickConv(V.convY, V.motY);
+  V.conv_ales_X = pickConv(V.convX, V.motX);
+  // legacy single converter (largest of the three) — network-module / braking sizing
+  V.conv_ales = [V.conv_ales_Z, V.conv_ales_Y, V.conv_ales_X].reduce((a, b) => b.IN > a.IN ? b : a);
+  V.kM_Imax_Y = V.motY.kM * V.conv_ales_Y.Imax;
+  V.kM_Imax_X = V.motX.kM * V.conv_ales_X.Imax;
+  V.kM_Imax_Z = V.motZ.kM * V.conv_ales_Z.Imax;
+  V.pct_conv_X = 100 * V.convX.Iech / V.conv_ales_X.IN;
 
   // ---------- §4.3 braking resistor ----------
   V.Egen_Z_piesa = V.FG_piesa * inp.hZ + 0.5 * V.mSZ_piesa * V.kinZ.vmax ** 2;
@@ -516,12 +699,28 @@ function compute(inp) {
   // ---------- §4.4 encoders ----------
   V.ds_rez_cerut = inp.ds / 5;                               // mm
   V.dsr_Z = V.surub.P / 1048576;                             // mm
-  V.dsr_XY = Math.PI * V.axY.dp / Math.min(V.axY.i, V.axX.i) / 1048576;  // mm — worst case (smaller i ⇒ larger travel per rev)
-  V.depl_rot_XY = Math.PI * V.axY.dp / V.axY.i;              // mm/rot
-  V.alung_X = V.Fmax_X / (V.axX.belt[V.belt_ales].c_mid);    // m, with the chosen belt
-  V.alung_Y = V.Fmax_Y / (V.axY.belt[V.belt_ales].c_mid);
-  V.alung_X_mm = V.alung_X * 1000;
-  V.alung_Y_mm = V.alung_Y * 1000;
+  if (V.axY.tip === 'SB') {
+    V.dsr_Y = V.axY.P / 1048576;                             // mm per motor rev (screw, i = 1)
+    V.depl_rot_Y = V.axY.P;                                  // mm/rot
+  } else {
+    V.dsr_Y = Math.PI * V.axY.dp / V.axY.i / 1048576;
+    V.depl_rot_Y = Math.PI * V.axY.dp / V.axY.i;             // mm/rot
+  }
+  if (V.axX.tip === 'CR') {
+    V.dsr_X = V.axX.depl_rot / 1048576;                      // mm (pinion per motor rev)
+    V.depl_rot_X = V.axX.depl_rot;                           // mm/rot
+  } else {
+    V.dsr_X = Math.PI * V.axX.dp / V.axX.i / 1048576;
+    V.depl_rot_X = Math.PI * V.axX.dp / V.axX.i;             // mm/rot
+  }
+  V.dsr_XY = Math.max(V.dsr_Y, V.dsr_X);                     // mm — worst case (larger travel per rev)
+  V.depl_rot_XY = Math.max(V.depl_rot_Y, V.depl_rot_X);      // mm/rot
+  if (V.axY.tip === 'CD' && V.axX.tip === 'CD') {            // belt stretch (belt variants only)
+    V.alung_X = V.Fmax_X / (V.axX.belt[V.belt_ales].c_mid);  // m, with the chosen belt
+    V.alung_Y = V.Fmax_Y / (V.axY.belt[V.belt_ales].c_mid);
+    V.alung_X_mm = V.alung_X * 1000;
+    V.alung_Y_mm = V.alung_Y * 1000;
+  }
 
   // ---------- §4.5 supply ----------
   V.S_aparent = V.Pinst_W / (0.85 * 0.9) * 0.7;
@@ -539,23 +738,35 @@ function compute(inp) {
   V.sfr_Z = V.kinZ.vmax ** 2 / (2 * V.kinZ.a);
   V.sfr_Y = V.kinY.vmax ** 2 / (2 * V.kinY.a);
   V.sfr_X = V.kinX.vmax ** 2 / (2 * V.kinX.a);
-  V.aqs_X = (V.motX.kM * V.conv_ales.Imax) * V.axX.rred / V.D.JS_X;
+  V.aqs_X = (V.motX.kM * V.conv_ales_X.Imax) * V.axX.rred / V.D.JS_X;
   V.sfr_qs_X = V.kinX.vmax ** 2 / (2 * V.aqs_X);
   V.marja_X = V.sfr_qs_X + 0.03;
   V.rap_aqs_a_X = V.aqs_X / V.kinX.a;
-  V.aqs_Y = (V.motY.kM * V.conv_ales.Imax) * V.axY.rred / V.D.JS_Y;
+  V.aqs_Y = (V.motY.kM * V.conv_ales_Y.Imax) * V.axY.rred / V.D.JS_Y;
   V.sfr_qs_Y = V.kinY.vmax ** 2 / (2 * V.aqs_Y);
   V.SLS_n_Z = 60 * 0.25 / (V.surub.P / 1000);
-  V.SLS_nr = 60 * 0.25 / (Math.PI * V.axY.dp_m);
-  V.SLS_nmot = V.SLS_nr * V.axY.i;
-  V.SLS_nmot_X = V.SLS_nr * V.axX.i;
+  // SLS speeds (v = 0,25 m/s) per transmission
+  if (V.axY.tip === 'SB') {
+    V.SLS_nr = 60 * 0.25 / (V.axY.P / 1000);                 // screw rpm = motor rpm (i = 1)
+    V.SLS_nmot = V.SLS_nr;
+  } else {
+    V.SLS_nr = 60 * 0.25 / (Math.PI * V.axY.dp_m);
+    V.SLS_nmot = V.SLS_nr * V.axY.i;
+  }
+  if (V.axX.tip === 'CR') {
+    V.SLS_nr_X = V.axX.nr_sls;
+    V.SLS_nmot_X = V.axX.nr_sls * V.axX.i;
+  } else {
+    V.SLS_nr_X = 60 * 0.25 / (Math.PI * V.axX.dp_m);   // turația roții X la vSLS
+    V.SLS_nmot_X = V.SLS_nr_X * V.axX.i;
+  }
 
   // ---------- §6 protections ----------
   V.lim_Z = 1.5 * V.D.Mmax_Z;
   V.lim_Y = 1.5 * V.D.Mmax_Y;
   V.lim_X = 1.5 * V.D.Mmax_X;
-  V.Mout_lim_X = V.lim_X * V.axX.i * 0.94;
-  V.Mout_lim_Y = V.lim_Y * V.axY.i * 0.94;
+  V.Mout_lim_X = V.lim_X * V.axX.i * V.axX.eta_red;
+  V.Mout_lim_Y = V.lim_Y * V.axY.i * (V.axY.eta_red || 0.94);
   V.test_fruna = 1.3 * V.D.Mhold_p;
   V.rezerva_fruna = V.motZ.Mfr / V.D.Mhold_p;
   V.rap_kMImax_Mmax_X = V.kM_Imax_X / V.D.Mmax_X;
@@ -615,28 +826,44 @@ function compute(inp) {
   // §4.1 stepper argument
   V.rap_red_pas = V.axX.nmot / 600;
   V.Jref_pas_e4 = V.Jext_X * (V.axX.nmot / 600) ** 2 / 1e-4;
-  // §3.3 alternative z=40, i=16 (X and Y)
-  const dp40 = 40 * 10 / Math.PI / 1000;
-  const mr40 = CAT.constant.rho_otel * Math.PI * (dp40 / 2) ** 2 * V.bw;
-  const Jroti40 = mr40 * (dp40 / 2) ** 2;
-  const belt40 = (vmax, S, mPiesa, mGol) => {
-    const Jcurea40 = (2 * (S + 0.3) * V.mp_belt) * (dp40 / 2) ** 2;
-    const Jtri2 = (Jroti40 + Jcurea40 + V.Jc) / 256;
-    return {
-      nr: 60 * Number(vmax.toFixed(4)) / (Math.PI * dp40),
-      Jext: 0.08e-4 + Jtri2 + mPiesa * (dp40 / 2) ** 2 / 256,
-      Jext_gol: 0.08e-4 + Jtri2 + mGol * (dp40 / 2) ** 2 / 256,
-      Mout_peak: V.Fmax_X * (dp40 / 2) / CAT.constant.eta_curea,
+  // §3.3 alternative: z=40, i=16 (belt variants) / pinion m4 z20 (rack variants)
+  if (V.axX.tip === 'CD') {
+    const dp40 = 40 * 10 / Math.PI / 1000;
+    const mr40 = CAT.constant.rho_otel * Math.PI * (dp40 / 2) ** 2 * V.bw;
+    const Jroti40 = mr40 * (dp40 / 2) ** 2;
+    const belt40 = (vmax, S, mPiesa, mGol) => {
+      const Jcurea40 = (2 * (S + 0.3) * V.mp_belt) * (dp40 / 2) ** 2;
+      const Jtri2 = (Jroti40 + Jcurea40 + V.Jc) / 256;
+      return {
+        nr: 60 * Number(vmax.toFixed(4)) / (Math.PI * dp40),
+        Jext: 0.08e-4 + Jtri2 + mPiesa * (dp40 / 2) ** 2 / 256,
+        Jext_gol: 0.08e-4 + Jtri2 + mGol * (dp40 / 2) ** 2 / 256,
+        Mout_peak: V.Fmax_X * (dp40 / 2) / CAT.constant.eta_curea,
+      };
     };
-  };
-  const bX40 = belt40(V.kinX.vmax, inp.SX, V.mSX_piesa, V.mSX_gol);
-  const bY40 = belt40(V.kinY.vmax, inp.SY, V.mSY_piesa, V.mSY_gol);
-  V.alt_z40 = {
-    dp_mm: dp40 * 1000,
-    rred_mm: dp40 / 2 / 16 * 1000,
-    X: { nr: bX40.nr, nmot16: bX40.nr * 16, ok: bX40.nr * 16 <= V.n_lim, Jext_e4: bX40.Jext / 1e-4, rap: bX40.Jext / (V.motX['Jr_1e-4'] * 1e-4), Mout_peak: bX40.Mout_peak, Mout12: 1.2 * bX40.Mout_peak },
-    Y: { nr: bY40.nr, nmot16: bY40.nr * 16, ok: bY40.nr * 16 <= V.n_lim },
-  };
+    const bX40 = belt40(V.kinX.vmax, inp.SX, V.mSX_piesa, V.mSX_gol);
+    const bY40 = belt40(V.kinY.vmax, inp.SY, V.mSY_piesa, V.mSY_gol);
+    V.alt_z40 = {
+      dp_mm: dp40 * 1000,
+      rred_mm: dp40 / 2 / 16 * 1000,
+      X: { nr: bX40.nr, nmot16: bX40.nr * 16, ok: bX40.nr * 16 <= V.n_lim, Jext_e4: bX40.Jext / 1e-4, rap: bX40.Jext / (V.motX['Jr_1e-4'] * 1e-4), Mout_peak: bX40.Mout_peak, Mout12: 1.2 * bX40.Mout_peak },
+      Y: { nr: bY40.nr, nmot16: bY40.nr * 16, ok: bY40.nr * 16 <= V.n_lim },
+    };
+  } else {
+    // rack alternative: the next pinion up, m4 z20 (dp = 80 mm, Ft,adm = 9500 N)
+    const c80 = V.axX.candidates.find(c => c.z === 20 && c.mmod === 'm4');
+    if (c80) {
+      const mr80 = CAT.constant.rho_otel * Math.PI * (c80.dp_m / 2) ** 2 * V.axX.b_pinion;
+      const Jpin80 = 0.5 * mr80 * (c80.dp_m / 2) ** 2;
+      const Jext80 = V.axX.Jred_input + (Jpin80 + V.Jc) / (c80.i ** 2) + V.mSX_piesa * (c80.dp_m / 2) ** 2 / (c80.i ** 2);
+      V.alt_m4z20 = {
+        tip: c80.tip, dp_mm: c80.dp_mm, i: c80.i, nr: c80.nr, nmot: c80.nmot,
+        rred_mm: c80.rred * 1000, Ft_adm: c80.Ft_adm,
+        Mout_peak: V.Fmax_X * (c80.dp_m / 2) / eta_cr, Mout12: 1.2 * V.Fmax_X * (c80.dp_m / 2) / eta_cr,
+        Jext_e4: Jext80 / 1e-4, rap: Jext80 / (V.motX['Jr_1e-4'] * 1e-4),
+      };
+    }
+  }
 
   // conclusions: what-if productivity (+30 %)
   V.Tc_whatif = V.Tc / 1.3;
@@ -650,7 +877,7 @@ function compute(inp) {
   V.N_fez = 3600 / V.Tc_fez;
   V.pct_N_fez = 100 * (V.N_fez - V.N_cicluri) / V.N_cicluri;
   V.F_fez = V.mSX_piesa * V.a_fez + V.FfX_piesa;
-  V.M_fez = V.F_fez * V.axX.rred / V.eta_lant + V.D.MJ_X * (V.a_fez / V.kinX.a);
+  V.M_fez = V.F_fez * V.axX.rred / V.axX.eta + V.D.MJ_X * (V.a_fez / V.kinX.a);
   return V;
 }
 
